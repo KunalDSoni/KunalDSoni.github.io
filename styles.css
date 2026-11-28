@@ -1400,3 +1400,9 @@ body > main{min-width:0;width:100%}
 /* Work: Botim letters in the text colour (black by day, white at night) with lavender dots */
 .brand--botim-lavender{--colour:url(assets/botim-dots-lavender.svg)}
 [data-time="night"] .brand--botim-lavender .brand__colour{filter:none}
+
+/* Work timeline: room around the dot - its pulse ring and hover glow never touch the year or the logo */
+@media (min-width:761px){
+  .role{gap:64px;--rail:202px}
+  .role__year::after,.role:first-child:not(.role--edu) .role__year::before{left:calc(100% + 27px)}
+}
