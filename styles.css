@@ -1397,8 +1397,10 @@ body > main{min-width:0;width:100%}
 /* Work: year sits right beside its dot - no empty gap across the year column */
 @media (min-width:761px){.role__year{text-align:right}}
 
-/* Work: Botim letters in the text colour (black by day, white at night) with lavender dots */
+/* Work: Botim never black - brand blue letters on the cream day themes, white at night; lavender dots */
 .brand--botim-lavender{--colour:url(assets/botim-dots-lavender.svg)}
+.brand--botim-lavender .brand__ink{background:#012fcf}
+[data-time="night"] .brand--botim-lavender .brand__ink{background:#fff}
 [data-time="night"] .brand--botim-lavender .brand__colour{filter:none}
 
 /* Work timeline: room around the dot - its pulse ring and hover glow never touch the year or the logo */
