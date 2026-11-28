@@ -1383,3 +1383,6 @@ body > main{min-width:0;width:100%}
   .role::before{left:4px}
   .role__year::after{left:-24px}
 }
+
+/* Work: year sits right beside its dot - no empty gap across the year column */
+@media (min-width:761px){.role__year{text-align:right}}
