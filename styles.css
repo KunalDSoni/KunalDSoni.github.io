@@ -1372,16 +1372,26 @@ body > main{min-width:0;width:100%}
   .role--edu .role__when{margin-top:.5px}
 }
 
-/* Work: a standing line with a blue dot beside each year (same feel as the old Story timeline) */
+/* Work: a standing line with a blue dot beside each year (same feel as the old Story timeline).
+   --dot-y is the year's vertical centre inside a row, so the line runs from the first dot to the last. */
 .roles{border-top:0}
-.role{position:relative;border-bottom:0}
-.role::before{content:"";position:absolute;left:184px;top:0;bottom:0;width:1px;background:var(--line)}
+.role{--rail:184px;--dot-y:46px;position:relative;border-bottom:0}
+.role--edu{--dot-y:34px}
+.role::before{content:"";position:absolute;left:var(--rail);top:0;bottom:0;width:1px;background:var(--line)}
+.role:first-child::before{top:var(--dot-y)}
+.role:last-child::before{bottom:auto;height:var(--dot-y)}
+.role:only-child::before{display:none}
 .role__year{position:relative}
-.role__year::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent)}
+.role__year::after{content:"";position:absolute;z-index:1;left:calc(100% + 9px);top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s ease}
+.role:hover .role__year::after,.role:focus-within .role__year::after{transform:scale(1.35);box-shadow:0 0 0 4px var(--paper),0 0 0 9px color-mix(in srgb,var(--accent) 16%,transparent)}
+/* the current role: a soft ring that breathes outward */
+.role:first-child:not(.role--edu) .role__year::before{content:"";position:absolute;left:calc(100% + 9px);top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--accent);opacity:.35;animation:role-now 2.4s ease-out infinite}
+@keyframes role-now{0%{transform:scale(1);opacity:.35}80%,100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.role__year::after{transition:none}.role__year::before{animation:none!important;display:none}}
 @media (max-width:760px){
-  .role{padding-left:24px}
-  .role::before{left:4px}
-  .role__year::after{left:-24px}
+  .role{--rail:5px;--dot-y:39px;padding-left:26px}
+  .role--edu{--dot-y:31px}
+  .role__year::after,.role:first-child:not(.role--edu) .role__year::before{left:-26px}
 }
 
 /* Work: year sits right beside its dot - no empty gap across the year column */
