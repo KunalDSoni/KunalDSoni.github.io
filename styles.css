@@ -1429,6 +1429,3 @@ body > main{min-width:0;width:100%}
 
 /* Work: quieter years - smaller, lighter, soft grey; the logos lead the row */
 .role__year{font-size:17px;font-weight:600;letter-spacing:0;color:var(--muted)}
-
-/* Home: "a Software Engineer" in handwriting, just above the intro (moved from under the name) */
-.work-min__role{margin:0 0 6px;font-family:'Caveat',cursive;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:var(--script);transform:rotate(-2deg);transform-origin:left center}
