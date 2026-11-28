@@ -1232,8 +1232,12 @@ body > main{flex:1 0 auto}
 .role__co span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px}
 .role__co .brand,.role__co .brand span,.role__co .role__place,.role__co [class^="wordmark"]{font-size:inherit;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit}
 .role__co .role__place{font-weight:700;letter-spacing:-.01em}
-.role__co:has(.wordmark-abudhabi){display:flex;align-items:center;flex-wrap:wrap}
-.role__co .wordmark-abudhabi{height:2.4em;margin:-.6em 0 0 .25em;vertical-align:0}
+/* Abu Dhabi rows: everything sits on one baseline (offsets measured from each logo file) */
+.role__co:has(.wordmark-abudhabi){display:flex;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.role__co:has(.wordmark-abudhabi) .brand{margin-top:0}
+.role__co:has(.wordmark-abudhabi) .brand--dopay{margin-bottom:-.24em}
+.role__co .role__sep{line-height:1;margin:0 0 -.19em;color:inherit;font-size:inherit;font-weight:800}
+.role__co .wordmark-abudhabi{height:2.6em;margin:-.85em 0 -.463em .3em}
 .role__co .brand .brand__go{font-size:.55em;font-weight:600;color:var(--brand)}
 .role__year{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:4px}
 .role__title{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--accent)}
@@ -1365,3 +1369,10 @@ body > main{min-width:0;width:100%}
 .role--edu .role__co{font-size:20px;margin-bottom:6px}
 .role__uni{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
 .role__uni:hover,.role__uni:focus-visible{color:var(--ink);border-color:currentColor}
+
+/* Work: year and heading share one baseline (desktop two-column layout) */
+@media (min-width:761px){
+  .role .role__when{margin-top:5px}
+  .role:has(.wordmark-abudhabi) .role__when{margin-top:10.4px}
+  .role--edu .role__when{margin-top:.5px}
+}
