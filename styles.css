@@ -1445,7 +1445,7 @@ body > main{min-width:0;width:100%}
 
 /* Work: phone peek - on wide screens the app's real screens rise beside the role you're reading */
 .peek{display:none}
-@media (min-width:1240px) and (hover:hover){
+@media (min-width:1180px) and (hover:hover){
   .role .role__body{position:relative}
   .peek{display:block;position:absolute;z-index:2;top:-6px;left:calc(100% + 44px);width:128px;padding:5px;border-radius:24px;background:var(--ink);
     box-shadow:0 24px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) rotate(2deg);pointer-events:none;
@@ -1464,4 +1464,10 @@ body > main{min-width:0;width:100%}
   .peek{transition:opacity .2s!important;transform:none!important}
   .peek__screen img{animation:none!important}
   .peek__screen img:first-child{opacity:1!important}
+}
+
+/* Work: everything on one left edge - the page lines up with the nav, years sit at that edge beside their dot */
+.page__main.work-min{margin-left:0}
+@media (min-width:761px){
+  .role{grid-template-columns:46px 1fr;--rail:78px}
 }
