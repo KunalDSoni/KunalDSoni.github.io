@@ -1135,6 +1135,8 @@ body > main{flex:1 0 auto}
 .year::after{content:"";position:absolute;left:92px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .year__num{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .year__text{margin:-.09em 0 0;font-size:14px;line-height:1.55;color:var(--ink)}
+.year__more{margin-left:.6em;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
+.year__more:hover,.year__more:focus-visible{color:var(--ink);border-color:currentColor}
 .wordmark-abudhabi{display:inline-block;height:1.25em;aspect-ratio:424/76;vertical-align:-0.03em;background-color:currentColor;-webkit-mask:url(assets/abu-dhabi.svg) center/contain no-repeat;mask:url(assets/abu-dhabi.svg) center/contain no-repeat}
 .wordmark-dubai{display:inline-block;height:1.2em;aspect-ratio:794/302;vertical-align:-0.15em;background-color:currentColor;-webkit-mask:url(assets/dubai.svg) center/contain no-repeat;mask:url(assets/dubai.svg) center/contain no-repeat}
 .wordmark-abudhabi,.wordmark-dubai{margin-top:-.3em}
