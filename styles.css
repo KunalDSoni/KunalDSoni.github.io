@@ -1138,7 +1138,10 @@ body > main{flex:1 0 auto}
 .year__link{color:inherit;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat;padding-bottom:2px;transition:color .25s,background-size .35s cubic-bezier(.3,1,.4,1)}
 .year__link:hover,.year__link:focus-visible{color:var(--accent);background-size:100% 2px,100% 1px;outline:none}
 .year:has(.year__link:hover,.year__link:focus-visible)::after{transform:scale(1.6);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s ease}
-.wordmark-abudhabi{display:inline-block;height:1.25em;aspect-ratio:424/76;vertical-align:-0.03em;background-color:currentColor;-webkit-mask:url(assets/abu-dhabi.svg) center/contain no-repeat;mask:url(assets/abu-dhabi.svg) center/contain no-repeat}
+.wordmark-abudhabi{position:relative;display:inline-block;height:1.5em;aspect-ratio:164/64;vertical-align:-.38em}
+.wordmark-abudhabi::before,.wordmark-abudhabi::after{content:"";position:absolute;inset:0}
+.wordmark-abudhabi::before{background-color:currentColor;-webkit-mask:url(assets/abu-dhabi-ink.svg) center/contain no-repeat;mask:url(assets/abu-dhabi-ink.svg) center/contain no-repeat}
+.wordmark-abudhabi::after{background:url(assets/abu-dhabi-mark.svg) center/contain no-repeat}
 .wordmark-dubai{display:inline-block;height:1.2em;aspect-ratio:794/302;vertical-align:-0.15em;background-color:currentColor;-webkit-mask:url(assets/dubai.svg) center/contain no-repeat;mask:url(assets/dubai.svg) center/contain no-repeat}
 .wordmark-abudhabi,.wordmark-dubai{margin-top:-.3em}
 .surprise-box{display:inline-block;height:1.6em;width:auto;vertical-align:-.1em;margin-top:-.6em}
@@ -1231,7 +1234,7 @@ body > main{flex:1 0 auto}
 .role__co span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:6px}
 .role__co .brand,.role__co .brand span,.role__co .role__place,.role__co [class^="wordmark"]{font-size:inherit;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit}
 .role__co .role__place{font-weight:700;letter-spacing:-.01em}
-.role__co .wordmark-abudhabi{height:1em;vertical-align:-.02em}
+.role__co .wordmark-abudhabi{height:1.8em;vertical-align:-.12em;margin:-.5em 0}
 .role__co .brand .brand__go{font-size:.55em;font-weight:600;color:var(--brand)}
 .role__year{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:4px}
 .role__title{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--accent)}
