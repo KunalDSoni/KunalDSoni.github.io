@@ -1233,6 +1233,7 @@ body > main{flex:1 0 auto}
 .role__year{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:4px}
 .role__title{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--accent)}
 .role__line{margin:0 0 14px;font-size:16px;line-height:1.6;color:var(--muted);max-width:620px}
+.role__body > :last-child{margin-bottom:0}
 .role__nums{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .role__nums li{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 .role__nums b{color:var(--ink);font-weight:700}
