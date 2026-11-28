@@ -1135,8 +1135,9 @@ body > main{flex:1 0 auto}
 .year::after{content:"";position:absolute;left:92px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .year__num{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .year__text{margin:-.09em 0 0;font-size:14px;line-height:1.55;color:var(--ink)}
-.year__more{margin-left:.6em;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
-.year__more:hover,.year__more:focus-visible{color:var(--ink);border-color:currentColor}
+.year__link{color:inherit;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat;padding-bottom:2px;transition:color .25s,background-size .35s cubic-bezier(.3,1,.4,1)}
+.year__link:hover,.year__link:focus-visible{color:var(--accent);background-size:100% 2px,100% 1px;outline:none}
+.year:has(.year__link:hover,.year__link:focus-visible)::after{transform:scale(1.6);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s ease}
 .wordmark-abudhabi{display:inline-block;height:1.25em;aspect-ratio:424/76;vertical-align:-0.03em;background-color:currentColor;-webkit-mask:url(assets/abu-dhabi.svg) center/contain no-repeat;mask:url(assets/abu-dhabi.svg) center/contain no-repeat}
 .wordmark-dubai{display:inline-block;height:1.2em;aspect-ratio:794/302;vertical-align:-0.15em;background-color:currentColor;-webkit-mask:url(assets/dubai.svg) center/contain no-repeat;mask:url(assets/dubai.svg) center/contain no-repeat}
 .wordmark-abudhabi,.wordmark-dubai{margin-top:-.3em}
