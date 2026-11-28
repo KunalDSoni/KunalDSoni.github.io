@@ -1356,3 +1356,10 @@ body > main{min-width:0;width:100%}
 .citizen{margin:auto 0 0;padding:24px 20px 0;text-align:center;font-size:15px;font-weight:600;line-height:0}
 .citizen a{display:inline-flex;align-items:flex-end;gap:10px;color:var(--ink);text-decoration:none;line-height:1.2}
 .emblem-india{height:48px;width:auto}
+
+/* Work: education block */
+.work-min__head{margin:56px 0 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);scroll-margin-top:100px}
+.role--edu{padding:20px 0}
+.role--edu .role__co{font-size:20px;margin-bottom:6px}
+.role__uni{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+.role__uni:hover,.role__uni:focus-visible{color:var(--ink);border-color:currentColor}
