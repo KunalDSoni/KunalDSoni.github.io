@@ -1161,6 +1161,7 @@ body > main{flex:1 0 auto}
 .brand--pedagogy{--h:1.91em;--ar:3.6757;--va:-.52em;--brand:#e26a2c;--ink:url(assets/pedagogy-ink.svg);--colour:url(assets/pedagogy-colour.png);margin-bottom:-.7em}
 .brand--botim{--h:1.1em;--ar:3.5;--va:-.035em;--brand:#2b3be6;--ink:url(assets/botim-ink.svg);--colour:url(assets/botim-colour.svg)}
 .brand--dopay{--h:1.19em;--ar:3.2787;--va:-.237em;--brand:#6e37cc;--colour:url(assets/dopay.svg)}
+[data-time="night"] .wordmark-abudhabi{background-image:url(assets/abu-dhabi-logo-night.svg)}
 [data-time="night"] .brand--novo{--brand:#7a80ff}
 [data-time="night"] .brand--botim{--brand:#8a93ff}
 [data-time="night"] .brand--dopay{--brand:#b58cff}
