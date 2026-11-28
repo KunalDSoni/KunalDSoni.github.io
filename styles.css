@@ -1368,8 +1368,8 @@ body > main{min-width:0;width:100%}
 
 /* Work: year and heading share one baseline (desktop two-column layout) */
 @media (min-width:761px){
-  .role .role__when{margin-top:5px}
-  .role--edu .role__when{margin-top:.5px}
+  .role .role__when{margin-top:11px}
+  .role--edu .role__when{margin-top:6.5px}
 }
 
 /* Work: a standing line with a blue dot beside each year (same feel as the old Story timeline).
@@ -1405,7 +1405,8 @@ body > main{min-width:0;width:100%}
 
 /* Work timeline: room around the dot - its pulse ring and hover glow never touch the year or the logo */
 @media (min-width:761px){
-  .role{gap:64px;--rail:202px}
+  .role{gap:64px;--rail:202px;--dot-y:48.3px}
+  .role--edu{--dot-y:35.8px}
   .role__year::after,.role:first-child:not(.role--edu) .role__year::before{left:calc(100% + 27px)}
 }
 
@@ -1415,3 +1416,12 @@ body > main{min-width:0;width:100%}
 .role__co .place-link .place-link__go{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:.55em;font-weight:600;letter-spacing:0;color:var(--brand);opacity:0;transition:max-width .35s ease,opacity .25s,margin .35s}
 .place-link:hover .place-link__go,.place-link:focus-visible .place-link__go{max-width:11em;opacity:1;margin-right:.6em}
 @media (prefers-reduced-motion:reduce){.place-link *{transition:none!important}}
+
+/* Education: the degree links to its university - hover slides the university name out, like the company logos */
+.degree-link{display:inline-flex;align-items:baseline;color:inherit;text-decoration:none;border-radius:4px;outline-offset:3px}
+.degree-link__go{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:.65em;font-weight:600;letter-spacing:0;color:var(--accent);opacity:0;transition:max-width .35s ease,opacity .25s,margin .35s}
+.degree-link:hover .degree-link__go,.degree-link:focus-visible .degree-link__go{max-width:22em;opacity:1;margin-left:.6em}
+@media (prefers-reduced-motion:reduce){.degree-link *{transition:none!important}}
+
+/* Work: quieter years - smaller, lighter, soft grey; the logos lead the row */
+.role__year{font-size:17px;font-weight:600;letter-spacing:0;color:var(--muted)}
