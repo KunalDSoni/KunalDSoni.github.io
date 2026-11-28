@@ -1401,6 +1401,10 @@ body > main{min-width:0;width:100%}
 .brand--botim-lavender{--colour:url(assets/botim-dots-lavender.svg)}
 .brand--botim-lavender .brand__ink{background:#012fcf}
 [data-time="night"] .brand--botim-lavender .brand__ink{background:#fff}
+/* Botim bounces like the other logos - letters and dots lift together */
+.brand--botim-lavender .brand__logo{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.brand--botim-lavender:hover .brand__logo,.brand--botim-lavender:focus-visible .brand__logo{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.brand--botim-lavender .brand__logo{transition:none}}
 [data-time="night"] .brand--botim-lavender .brand__colour{filter:none}
 
 /* Work timeline: room around the dot - its pulse ring and hover glow never touch the year or the logo */
