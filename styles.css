@@ -1472,3 +1472,7 @@ body > main{min-width:0;width:100%}
 @media (min-width:761px){
   .role{grid-template-columns:46px 1fr;--rail:78px}
 }
+/* Work, wide screens: the phone's lane is part of the centred block, so the space left of the years equals the space right of the phone */
+@media (min-width:1240px) and (hover:hover){
+  .page__main.work-min{max-width:1072px;padding-right:212px}
+}
