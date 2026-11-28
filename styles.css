@@ -1386,3 +1386,7 @@ body > main{min-width:0;width:100%}
 
 /* Work: year sits right beside its dot - no empty gap across the year column */
 @media (min-width:761px){.role__year{text-align:right}}
+
+/* Work: Botim as its blue tile (white letters, lavender dots); baseline = 70.6% down the tile */
+.brand--botim-tile{--h:2.2em;--ar:530/288;--va:-.647em;--brand:#012fcf;--colour:url(assets/botim-tile.svg)}
+.brand--botim-tile:hover .brand__colour,.brand--botim-tile:focus-visible .brand__colour{transform:none}
