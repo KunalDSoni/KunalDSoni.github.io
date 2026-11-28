@@ -8,9 +8,9 @@ Personal site of Kunal D Soni - a software engineer. Life first (travel, food, b
 
 | File | Page |
 | --- | --- |
-| `work.html` | Home (root `index.html` redirects here): roles at Astratech/BOTIM, Dopay, Mintoak, Novo, Pedagogy, with key results |
+| `index.html` | Home: roles at Astratech/BOTIM, Dopay, Mintoak, Novo, Pedagogy, with key results |
 | `life.html` | Travel, food, books |
-| `startups.html`, `products.html`, `impact.html`, `case-*.html` | Redirects to `work.html` (old links keep working) |
+| `startups.html`, `products.html`, `impact.html`, `case-*.html` | Redirect to the home page, as does `work.html` (old links keep working) |
 | `404.html` | Not-found page (GitHub Pages serves it automatically) |
 | `styles.css`, `script.js` | Shared styles and scripts |
 | `assets/` | Web-optimised images, logos and MP4 videos |
