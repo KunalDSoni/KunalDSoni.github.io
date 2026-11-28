@@ -1429,3 +1429,39 @@ body > main{min-width:0;width:100%}
 
 /* Work: quieter years - smaller, lighter, soft grey; the logos lead the row */
 .role__year{font-size:17px;font-weight:600;letter-spacing:0;color:var(--muted)}
+
+/* Work: the apps behind each role - a quiet chip with the real icon and both store links */
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.app{display:inline-flex;align-items:center;gap:11px;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .25s ease}
+.app:hover,.app:focus-within{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.app__icon{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.app:hover .app__icon,.app:focus-within .app__icon{transform:translateY(-3px)}
+.app__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.app__name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.2}
+.app__stores{display:flex;gap:12px;font-size:12px;font-weight:600}
+.app__stores a{color:var(--muted);text-decoration:none;border-radius:3px;outline-offset:2px;transition:color .2s}
+.app__stores a:hover,.app__stores a:focus-visible{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.app__icon{transition:none}}
+
+/* Work: phone peek - on wide screens the app's real screens rise beside the role you're reading */
+.peek{display:none}
+@media (min-width:1240px) and (hover:hover){
+  .role .role__body{position:relative}
+  .peek{display:block;position:absolute;z-index:2;top:-6px;left:calc(100% + 44px);width:128px;padding:5px;border-radius:24px;background:var(--ink);
+    box-shadow:0 24px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) rotate(2deg);pointer-events:none;
+    transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
+  [data-time="night"] .peek{background:#2a2e3a;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+  .peek__screen{position:relative;aspect-ratio:300/650;border-radius:19px;overflow:hidden;background:var(--paper)}
+  .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+  .peek__screen img:first-child{opacity:1}
+  .role:hover .peek{opacity:1;transform:translateY(0) rotate(0)}
+  .role:hover .peek__screen img{animation:peek-cycle 7.5s infinite}
+  .role:hover .peek__screen img:nth-child(2){animation-delay:2.5s}
+  .role:hover .peek__screen img:nth-child(3){animation-delay:5s}
+}
+@keyframes peek-cycle{0%{opacity:0}4%,33%{opacity:1}37%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .peek{transition:opacity .2s!important;transform:none!important}
+  .peek__screen img{animation:none!important}
+  .peek__screen img:first-child{opacity:1!important}
+}
