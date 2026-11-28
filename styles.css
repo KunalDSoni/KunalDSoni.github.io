@@ -1445,7 +1445,7 @@ body > main{min-width:0;width:100%}
 
 /* Work: phone peek - on wide screens the app's real screens rise beside the role you're reading */
 .peek{display:none}
-@media (min-width:1180px) and (hover:hover){
+@media (min-width:1240px) and (hover:hover){
   .role .role__body{position:relative}
   .peek{display:block;position:absolute;z-index:2;top:-6px;left:calc(100% + 44px);width:128px;padding:5px;border-radius:24px;background:var(--ink);
     box-shadow:0 24px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) rotate(2deg);pointer-events:none;
@@ -1454,7 +1454,9 @@ body > main{min-width:0;width:100%}
   .peek__screen{position:relative;aspect-ratio:300/650;border-radius:19px;overflow:hidden;background:var(--paper)}
   .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
   .peek__screen img:first-child{opacity:1}
-  .role:hover .peek{opacity:1;transform:translateY(0) rotate(0)}
+  .role:hover .peek{opacity:1;transform:translateY(0) rotate(0);pointer-events:auto}
+  /* an invisible bridge over the gap, so moving the mouse from the role onto the phone keeps it open */
+  .peek::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:48px}
   .role:hover .peek__screen img{animation:peek-cycle 7.5s infinite}
   .role:hover .peek__screen img:nth-child(2){animation-delay:2.5s}
   .role:hover .peek__screen img:nth-child(3){animation-delay:5s}
@@ -1466,8 +1468,7 @@ body > main{min-width:0;width:100%}
   .peek__screen img:first-child{opacity:1!important}
 }
 
-/* Work: everything on one left edge - the page lines up with the nav, years sit at that edge beside their dot */
-.page__main.work-min{margin-left:0}
+/* Work: a centred column - intro, years and headings share one left edge inside it, years tight beside their dot */
 @media (min-width:761px){
   .role{grid-template-columns:46px 1fr;--rail:78px}
 }
