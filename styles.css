@@ -1590,3 +1590,9 @@ html.lb-lock{overflow:hidden}
 .docu__poster .docu__tag{left:8cqw}
 @media (max-width:700px){.life-year--hero .docs-cards{grid-template-columns:1fr;gap:28px}}
 .life-year--strip .docs-cards{margin-top:20px}
+/* linked headings: small ↗ so visitors know they can tap through */
+.life-mark-link{position:relative;display:inline-flex;align-items:flex-start;gap:.18em;text-decoration:none}
+.life-mark-link::after{content:"↗";font:600 .32em/1 'Archivo',sans-serif;color:var(--script,#3b3bd6);
+  opacity:.75;transform:translate(0,.1em);transition:transform .25s var(--ease),opacity .2s;flex:none}
+.life-mark-link::after,.life-year__num--mark.life-mark-link::after{font-size:20px}
+.life-mark-link:hover::after{transform:translate(.15em,-.05em);opacity:1}
