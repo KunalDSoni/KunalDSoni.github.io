@@ -1501,3 +1501,7 @@ body > main{min-width:0;width:100%}
   .life-year__num--mark .wordmark-dubai{height:52px}
   .life-year__num--mark .wordmark-abudhabi{height:30px}
 }
+.wordmark-louvre{display:inline-block;height:56px;aspect-ratio:947/226;max-width:100%;background-color:currentColor;-webkit-mask:url(assets/louvre-abu-dhabi.png) left center/contain no-repeat;mask:url(assets/louvre-abu-dhabi.png) left center/contain no-repeat}
+.life-mark-link{color:var(--ink);transition:opacity .2s}
+.life-mark-link:hover{opacity:.7}
+@media (max-width:760px){.wordmark-louvre{height:44px}}
