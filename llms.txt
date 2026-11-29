@@ -6,4 +6,4 @@
 ## Pages
 
 - [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM Ultra), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results
-- [Life](https://kunaldsoni.github.io/life.html): Travel, food, and books
+- [Life](https://kunaldsoni.github.io/life.html): Travel, food, books, and documentaries

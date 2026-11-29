@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://kunaldsoni.github.io/og-image.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=dccc88c1">
+<link rel="stylesheet" href="styles.css?v=10678abd">
 <script>
   /* Colour mode follows the visitor's clock: morning 5-11, noon 11-16, evening 16-20, night 20-5 */
   (function(){var h=new Date().getHours(),t=h>=5&&h<11?'morning':h<16&&h>=11?'noon':h>=16&&h<20?'evening':'night',p=null;
@@ -48,7 +48,7 @@
   <nav class="nav__links nav__links--left" id="navLeft" aria-label="Main">
     <span class="has-submenu has-submenu--left">
       <a href="life.html" class="active" aria-current="page">Life</a>
-      <span class="submenu"><a href="life.html#travel"><span class="submenu__num">01</span><span class="submenu__word">Travel</span></a><a href="life.html#food"><span class="submenu__num">02</span><span class="submenu__word">Food</span></a><a href="life.html#books"><span class="submenu__num">03</span><span class="submenu__word">Books</span></a></span>
+      <span class="submenu"><a href="life.html#travel"><span class="submenu__num">01</span><span class="submenu__word">Travel</span></a><a href="life.html#food"><span class="submenu__num">02</span><span class="submenu__word">Food</span></a><a href="life.html#books"><span class="submenu__num">03</span><span class="submenu__word">Books</span></a><a href="life.html#documentary"><span class="submenu__num">04</span><span class="submenu__word">Documentary</span></a></span>
     </span>
   </nav>
   <button type="button" class="time-chip" id="timeChip" aria-label="Colour mode: follows your clock. Click to try another.">
@@ -481,6 +481,39 @@
     </article>
   </section>
 
+  <section class="life" id="documentary">
+    <article class="life-year life-year--hero life-year--strip">
+      <header class="life-year__head life-year__head--hero">
+        <span class="life-year__num">Documentary</span>
+        <span class="life-year__note">on my screen</span>
+      </header>
+      <div class="docs-cards">
+        <figure class="life-photo docu" style="--rot:-1.5deg">
+          <div class="life-photo__frame docu__frame">
+            <button class="docu__play docu__play--yt" type="button" data-yt="CM6q9EJ58ps" aria-label="Play documentary on YouTube">
+              <img src="https://i.ytimg.com/vi/CM6q9EJ58ps/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+              <span class="docu__btn" aria-hidden="true"></span>
+              <span class="docu__tag">YouTube</span>
+            </button>
+          </div>
+          <figcaption class="docu__title" data-yt-title="CM6q9EJ58ps"><a href="https://youtu.be/CM6q9EJ58ps" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+        </figure>
+        <figure class="life-photo docu" style="--rot:1.5deg">
+          <div class="life-photo__frame docu__frame">
+            <a class="docu__play docu__poster" href="https://www.netflix.com/title/81770824" target="_blank" rel="noopener" aria-label="Watch The New Yorker at 100 on Netflix (opens in a new tab)">
+              <span class="docu__poster-kicker">A documentary</span>
+              <span class="docu__poster-title">The New Yorker<br>at 100</span>
+              <span class="docu__poster-rule" aria-hidden="true"></span>
+              <span class="docu__btn" aria-hidden="true"></span>
+              <span class="docu__tag">Netflix</span>
+            </a>
+          </div>
+          <figcaption class="docu__title"><a href="https://www.netflix.com/title/81770824" target="_blank" rel="noopener">The New Yorker at 100</a></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -495,6 +528,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=c27ce0bd"></script>
+<script src="script.js?v=3d917526"></script>
 </body>
 </html>

@@ -481,3 +481,35 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     return api;
   }
 })();
+
+// ---------------------------------------------------------------------------
+// Documentary: lightweight YouTube facade (loads the player only on tap)
+// ---------------------------------------------------------------------------
+(function(){
+  document.querySelectorAll('.docu__play--yt[data-yt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.yt;
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      iframe.title = btn.getAttribute('aria-label') || 'YouTube video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      btn.replaceWith(iframe);
+      iframe.closest('.docu')?.classList.add('is-playing');
+    }, { once: true });
+  });
+  // Fill in the YouTube title (no API key needed); keep the fallback if it fails
+  document.querySelectorAll('[data-yt-title]').forEach(cap => {
+    const id = cap.dataset.ytTitle;
+    fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then(r => r.json())
+      .then(d => {
+        if (!d || !d.title) return;
+        const a = cap.querySelector('a');
+        if (a) a.textContent = d.title;
+        const b = document.querySelector('.docu__play--yt[data-yt="' + id + '"]');
+        if (b) b.setAttribute('aria-label', 'Play “' + d.title + '” on YouTube');
+      })
+      .catch(() => {});
+  });
+})();
