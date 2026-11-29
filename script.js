@@ -228,3 +228,256 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   const reveal = document.getElementById(box.getAttribute('aria-controls'));
   box.hidden = true; reveal.hidden = false; reveal.focus({ preventScroll: true });
 }));
+
+// ---------------------------------------------------------------------------
+// Photo strips: calm auto-drift + grab / swipe with momentum + tap to enlarge
+// ---------------------------------------------------------------------------
+(function(){
+  const strips = document.querySelectorAll('.photo-marquee');
+  if (!strips.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RESUME_AFTER = 1800;   // ms of stillness before the drift returns
+  const FRICTION = 3.2;        // momentum decay (per second, exponential)
+  const DRAG_THRESHOLD = 6;    // px before a press becomes a drag
+
+  strips.forEach(initStrip);
+
+  function initStrip(strip){
+    const track = strip.querySelector('.photo-marquee__track');
+    if (!track) return;
+
+    // Read the designer-set speed from the CSS animation before we take over
+    const cs = getComputedStyle(track);
+    const durationS = parseFloat(cs.animationDuration) || 45;
+    strip.classList.add('is-interactive');
+    strip.setAttribute('tabindex', '0');
+    strip.setAttribute('aria-roledescription', 'carousel');
+    strip.title = 'Drag to browse, click a photo to enlarge';
+    track.querySelectorAll('img').forEach(img => { img.draggable = false; });
+
+    let half = 0, autoSpeed = 0;           // px of one loop, px/s drift
+    const measure = () => {
+      half = track.scrollWidth / 2;
+      autoSpeed = half / durationS;
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    track.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', measure, { once: true }); });
+
+    let x = 0;               // current offset (px, negative = moved left)
+    let throwV = 0;          // momentum velocity (px/s)
+    let drift = reduce ? 0 : 1, driftTarget = drift;
+    let hovering = false, dragging = false, visible = true;
+    let lastInteract = 0;
+    let pointerId = null, startX = 0, startY = 0, lastX = 0, lastT = 0, moved = false, decided = false;
+    let suppressClick = false;
+
+    const wrap = () => {
+      if (!half) return;
+      while (x <= -half) x += half;
+      while (x > 0) x -= half;
+    };
+    const render = () => { track.style.transform = 'translate3d(' + x + 'px,0,0)'; };
+
+    let prev = performance.now();
+    function frame(now){
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (visible && !document.hidden){
+        if (!dragging){
+          const idle = now - lastInteract > RESUME_AFTER;
+          driftTarget = (reduce || hovering || !idle) ? 0 : 1;
+          // ease drift in/out so it glides rather than snaps
+          drift += (driftTarget - drift) * Math.min(1, dt * (driftTarget ? 1.2 : 4));
+          throwV *= Math.exp(-FRICTION * dt);
+          if (Math.abs(throwV) < 2) throwV = 0;
+          x += (-autoSpeed * drift + throwV) * dt;
+          wrap();
+          render();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(strip);
+    }
+
+    // Hover (mouse only) gently pauses
+    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+
+    // Grab / swipe
+    strip.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      pointerId = e.pointerId;
+      startX = lastX = e.clientX; startY = e.clientY;
+      lastT = performance.now();
+      moved = false; decided = false;
+      throwV = 0;
+    });
+    strip.addEventListener('pointermove', e => {
+      if (e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!decided){
+        if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return;
+        decided = true;
+        // Vertical intent on touch: let the page scroll
+        if (Math.abs(dy) > Math.abs(dx) && e.pointerType !== 'mouse'){ pointerId = null; return; }
+        moved = true; dragging = true;
+        strip.classList.add('is-dragging');
+        try { strip.setPointerCapture(e.pointerId); } catch(_){}
+      }
+      if (!dragging) return;
+      const now = performance.now();
+      const step = e.clientX - lastX;
+      const dts = Math.max(1, now - lastT) / 1000;
+      // smoothed release velocity
+      throwV = throwV * 0.6 + (step / dts) * 0.4;
+      x += step; wrap(); render();
+      lastX = e.clientX; lastT = now;
+      lastInteract = now;
+      drift = 0;
+    });
+    const end = e => {
+      if (e.pointerId !== pointerId) return;
+      pointerId = null;
+      if (dragging){
+        dragging = false;
+        strip.classList.remove('is-dragging');
+        // If the finger rested before lifting, don't fling
+        if (performance.now() - lastT > 90) throwV = 0;
+        throwV = Math.max(-4000, Math.min(4000, throwV));
+        lastInteract = performance.now();
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+    };
+    strip.addEventListener('pointerup', end);
+    strip.addEventListener('pointercancel', end);
+
+    // Keyboard: arrows nudge one photo
+    strip.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const w = (track.querySelector('.life-photo') || {}).offsetWidth || 300;
+      throwV = (e.key === 'ArrowLeft' ? 1 : -1) * w * FRICTION;
+      lastInteract = performance.now();
+      drift = 0;
+    });
+
+    // Tap / click to enlarge
+    strip.addEventListener('click', e => {
+      if (suppressClick || moved){ e.preventDefault(); moved = false; return; }
+      const fig = e.target.closest('.life-photo');
+      if (!fig) return;
+      const imgs = uniqueImages(track);
+      const img = fig.querySelector('img');
+      const i = Math.max(0, imgs.findIndex(o => o.key === keyOf(img)));
+      lastInteract = performance.now() + 1e9; // stay still while open
+      openLightbox(imgs, i, strip.getAttribute('aria-label') || '', () => { lastInteract = performance.now(); });
+    });
+  }
+
+  function keyOf(img){ return img.getAttribute('src'); }
+  function bestSrc(img){
+    const ss = img.getAttribute('srcset');
+    if (!ss) return img.currentSrc || img.src;
+    let best = null, bw = 0;
+    ss.split(',').forEach(p => {
+      const [u, w] = p.trim().split(/\s+/);
+      const n = parseInt(w, 10) || 0;
+      if (n >= bw){ bw = n; best = u; }
+    });
+    return best || img.src;
+  }
+  function uniqueImages(track){
+    const seen = new Set(), out = [];
+    track.querySelectorAll('.life-photo img').forEach(img => {
+      const k = keyOf(img);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push({ key: k, src: bestSrc(img), alt: img.alt || '' });
+    });
+    return out;
+  }
+
+  // ---- Lightbox ----
+  let lb = null;
+  function openLightbox(items, index, label, onClose){
+    if (!lb) lb = buildLightbox();
+    const { root, img, cap, count } = lb.els;
+    let i = index;
+    const show = () => {
+      const it = items[i];
+      root.classList.add('is-swapping');
+      const pre = new Image();
+      pre.onload = pre.onerror = () => {
+        img.src = it.src; img.alt = it.alt;
+        root.classList.remove('is-swapping');
+      };
+      pre.src = it.src;
+      cap.textContent = it.alt;
+      count.textContent = (i + 1) + ' / ' + items.length;
+    };
+    const go = d => { i = (i + d + items.length) % items.length; show(); };
+    const close = () => {
+      root.classList.remove('is-open');
+      document.documentElement.classList.remove('lb-lock');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(() => { root.hidden = true; }, 250);
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+      onClose && onClose();
+    };
+    const onKey = e => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+    };
+    const lastFocus = document.activeElement;
+    lb.handlers = { go, close };
+    root.setAttribute('aria-label', label ? label + ' — enlarged photo' : 'Enlarged photo');
+    root.hidden = false;
+    show();
+    requestAnimationFrame(() => root.classList.add('is-open'));
+    document.documentElement.classList.add('lb-lock');
+    document.addEventListener('keydown', onKey);
+    lb.els.closeBtn.focus({ preventScroll: true });
+  }
+  function buildLightbox(){
+    const root = document.createElement('div');
+    root.className = 'lightbox';
+    root.hidden = true;
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.innerHTML =
+      '<button class="lightbox__close" type="button" aria-label="Close">&times;</button>' +
+      '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>' +
+      '<figure class="lightbox__figure"><img class="lightbox__img" alt=""><figcaption class="lightbox__cap"><span class="lightbox__text"></span><span class="lightbox__count"></span></figcaption></figure>' +
+      '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">&#8250;</button>';
+    document.body.appendChild(root);
+    const els = {
+      root,
+      img: root.querySelector('.lightbox__img'),
+      cap: root.querySelector('.lightbox__text'),
+      count: root.querySelector('.lightbox__count'),
+      closeBtn: root.querySelector('.lightbox__close')
+    };
+    const api = { els, handlers: null };
+    els.closeBtn.addEventListener('click', () => api.handlers.close());
+    root.querySelector('.lightbox__nav--prev').addEventListener('click', e => { e.stopPropagation(); api.handlers.go(-1); });
+    root.querySelector('.lightbox__nav--next').addEventListener('click', e => { e.stopPropagation(); api.handlers.go(1); });
+    root.addEventListener('click', e => { if (e.target === root) api.handlers.close(); });
+    // swipe left/right to browse, down to close
+    let sx = 0, sy = 0, tracking = false;
+    root.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; tracking = true; sx = e.clientX; sy = e.clientY; });
+    root.addEventListener('pointerup', e => {
+      if (!tracking) return; tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) api.handlers.go(dx < 0 ? 1 : -1);
+      else if (dy > 80) api.handlers.close();
+    });
+    return api;
+  }
+})();
