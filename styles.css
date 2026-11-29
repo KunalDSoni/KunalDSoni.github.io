@@ -1493,3 +1493,11 @@ body > main{min-width:0;width:100%}
   .nav .submenu a{opacity:1;transform:none;font-size:17px;padding:9px 0;color:var(--muted)}
   .nav .submenu__num{display:inline;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
 }
+/* Life page: Dubai / Abu Dhabi headings shown as hand-lettered city wordmarks */
+.life-year__num--mark{display:inline-flex;align-items:center;line-height:1}
+.life-year__num--mark .wordmark-dubai{height:72px;max-width:100%;margin:0}
+.life-year__num--mark .wordmark-abudhabi{height:35px;max-width:100%;margin:0}
+@media (max-width:760px){
+  .life-year__num--mark .wordmark-dubai{height:52px}
+  .life-year__num--mark .wordmark-abudhabi{height:30px}
+}
