@@ -840,7 +840,7 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Archivo',sans-ser
 .books-cards .life-photo--book figcaption{font-size:22px}
 /* bookmark ribbon */
 .books-cards .life-photo--book::before{
-  content:"";position:absolute;top:0;right:24px;width:14px;height:54px;
+  content:"";position:absolute;top:-18px;right:18px;width:14px;height:40px;
   background:linear-gradient(180deg,#e63946 0%,#c92a39 100%);
   clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
   box-shadow:0 2px 6px rgba(0,0,0,.18);
@@ -848,7 +848,7 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Archivo',sans-ser
   transition:transform .35s var(--ease),height .35s var(--ease);
   z-index:3;
 }
-.books-cards .life-photo--book:hover::before{transform:translateY(6px);height:68px}
+.books-cards .life-photo--book:hover::before{transform:translateY(-4px);height:44px}
 /* last odd item centers across the grid */
 .books-cards .life-photo--book:nth-child(7):nth-last-child(1){grid-column:2}
 @media (max-width:900px){
@@ -1111,6 +1111,10 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
   .books-cards .life-photo--book:nth-child(7):nth-last-child(1){grid-column:2;max-width:none}
   .books-cards .life-photo--book .life-photo__frame{padding:5px}
   .books-cards .life-photo--book figcaption{font-size:14px}
+  /* smaller bookmark that peeks above the book instead of covering the title */
+  .books-cards{row-gap:28px;padding-top:12px}
+  .books-cards .life-photo--book::before{top:-12px;right:8px;width:8px;height:24px}
+  .books-cards .life-photo--book:hover::before{transform:translateY(-2px);height:26px}
 }
 @media (max-width:560px){
   .travel-videos.travel-videos--single{grid-template-columns:1fr}
