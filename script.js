@@ -499,28 +499,32 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     const stage = look.querySelector('.look__stage');
     const url = look.querySelector('.look__url');
     if (canVT) look.classList.add('look--vt');
-    let cur = Math.max(0, items.findIndex(li => li.classList.contains('is-open')));
+    // nothing is open until a pill is clicked; the first site shows in the window meanwhile
+    let cur = items.findIndex(li => li.classList.contains('is-open'));
+    let shown = Math.max(0, cur);
     let leaveTimer;
     const apply = (i, from) => {
+      const s = Math.max(0, i);
       items.forEach((li, k) => {
         li.classList.toggle('is-open', k === i);
         li.querySelector('.look__pill').setAttribute('aria-expanded', String(k === i));
       });
       shots.forEach(s => s.classList.remove('is-leaving'));
-      if (from !== undefined && from !== i) {
-        stage.dataset.dir = i > from ? 'next' : 'prev';
+      if (from !== undefined && from !== s) {
+        stage.dataset.dir = s > from ? 'next' : 'prev';
         shots[from].classList.add('is-leaving');
         clearTimeout(leaveTimer);
         leaveTimer = setTimeout(() => shots[from].classList.remove('is-leaving'), 750);
       }
-      shots.forEach((s, k) => s.classList.toggle('is-active', k === i));
-      if (shots[i]) { look.style.setProperty('--look-glow', shots[i].dataset.glow); url.textContent = shots[i].dataset.domain; }
-      prev.disabled = i === 0;
+      shots.forEach((el, k) => el.classList.toggle('is-active', k === s));
+      shown = s;
+      look.style.setProperty('--look-glow', shots[s].dataset.glow); url.textContent = shots[s].dataset.domain;
+      prev.disabled = i <= 0;
       next.disabled = i === items.length - 1;
     };
     const open = (i, focus) => {
       if (i === cur) return;
-      const from = cur;
+      const from = shown;
       cur = i;
       const done = () => { if (focus) items[i].querySelector('.look__card a')?.focus({ preventScroll: true }); };
       if (!canVT) { apply(i, from); done(); return; }
