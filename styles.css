@@ -1759,7 +1759,13 @@ html.lb-lock{overflow:hidden}
 /* the section breaks out of the page column to use the whole screen; on wide screens the column is shifted left by its 212px phone lane */
 @media (min-width:1240px) and (hover:hover){.look{margin-left:calc(50% + 86px - 50vw + var(--look-g))}}
 html:has(.look){overflow-x:clip}
-.look__body{width:100%;display:grid;grid-template-columns:40px minmax(240px,340px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.look__body{position:relative;width:100%;display:grid;grid-template-columns:40px minmax(240px,340px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(56px,6vw,88px) clamp(24px,4vw,64px);border-radius:32px;background:color-mix(in srgb,var(--ink) 2.5%,var(--paper));box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 4%,transparent)}
+/* close: folds the open project back into its pill */
+.look__close{position:absolute;top:20px;right:20px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);transition:background-color .2s,opacity .2s,transform .2s}
+.look__close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.look__close:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 13%,transparent);transform:rotate(90deg)}
+.look__close:disabled{opacity:.35;cursor:default}
+.look__close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .look__nav{display:flex;flex-direction:column;gap:12px}
 .look__arrow{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);transition:background-color .2s,opacity .2s}
 .look__arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1802,6 +1808,13 @@ html:has(.look){overflow-x:clip}
 .look__url::before{content:"";display:inline-block;width:7px;height:8px;margin-right:6px;border:1.4px solid currentColor;border-top-width:3px;border-radius:2px;vertical-align:-1px;opacity:.7}
 .look__screen{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:size;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
 .look__shot{position:absolute;inset:0;visibility:hidden}
+/* Before a project is picked the window is a blank page with the AI story */
+.look__story{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:0 9cqw;background:var(--paper)}
+.look--idle .look__story{display:flex;animation:look-story .6s var(--ease)}
+.look__story-eyebrow{margin:0 0 2.2cqh;font-size:clamp(11px,1.5cqw,14px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.look__story-head{margin:0 0 3cqh;font-size:clamp(26px,6cqw,60px);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.look__story-text{margin:0;max-width:34em;font-size:clamp(14px,2cqw,19px);line-height:1.55;color:var(--muted)}
+@keyframes look-story{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .look__shot.is-active,.look__shot.is-leaving{visibility:visible}
 .look__shot.is-leaving{z-index:1}
 /* slide: next comes up from below, previous comes down from above */
@@ -1830,7 +1843,8 @@ html:has(.look){overflow-x:clip}
 @media (max-width:760px){
   .look{display:block;min-height:0}
   .look__stage{max-width:none}
-  .look__body{grid-template-columns:1fr;gap:20px}
+  .look__body{grid-template-columns:1fr;gap:20px;padding:64px 16px 20px;border-radius:24px}
+  .look__close{top:12px;right:12px}
   .look__nav{display:none}
   .look__stage{order:-1}
   .look__card{padding:18px 20px}

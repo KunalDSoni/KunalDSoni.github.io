@@ -498,19 +498,22 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     const next = look.querySelector('[data-look-next]');
     const stage = look.querySelector('.look__stage');
     const url = look.querySelector('.look__url');
+    const close = look.querySelector('[data-look-close]');
     if (canVT) look.classList.add('look--vt');
-    // nothing is open until a pill is clicked; the first site shows in the window meanwhile
+    // nothing is open until a pill is clicked; the window shows the AI story meanwhile
+    const idleUrl = url.textContent;
+    const idleGlow = look.style.getPropertyValue('--look-glow');
     let cur = items.findIndex(li => li.classList.contains('is-open'));
-    let shown = Math.max(0, cur);
+    let shown = cur;
     let leaveTimer;
     const apply = (i, from) => {
-      const s = Math.max(0, i);
+      const s = i;
       items.forEach((li, k) => {
         li.classList.toggle('is-open', k === i);
         li.querySelector('.look__pill').setAttribute('aria-expanded', String(k === i));
       });
       shots.forEach(s => s.classList.remove('is-leaving'));
-      if (from !== undefined && from !== s) {
+      if (from !== undefined && from >= 0 && from !== s) {
         stage.dataset.dir = s > from ? 'next' : 'prev';
         shots[from].classList.add('is-leaving');
         clearTimeout(leaveTimer);
@@ -518,15 +521,18 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       }
       shots.forEach((el, k) => el.classList.toggle('is-active', k === s));
       shown = s;
-      look.style.setProperty('--look-glow', shots[s].dataset.glow); url.textContent = shots[s].dataset.domain;
+      look.classList.toggle('look--idle', s < 0);
+      look.style.setProperty('--look-glow', s < 0 ? idleGlow : shots[s].dataset.glow);
+      url.textContent = s < 0 ? idleUrl : shots[s].dataset.domain;
       prev.disabled = i <= 0;
       next.disabled = i === items.length - 1;
+      if (close) close.disabled = i < 0;
     };
     const open = (i, focus) => {
       if (i === cur) return;
       const from = shown;
       cur = i;
-      const done = () => { if (focus) items[i].querySelector('.look__card a')?.focus({ preventScroll: true }); };
+      const done = () => { if (focus && items[i]) items[i].querySelector('.look__card a')?.focus({ preventScroll: true }); };
       if (!canVT) { apply(i, from); done(); return; }
       items.forEach((li, k) => { li.style.viewTransitionName = 'look-li-' + k; li.style.viewTransitionClass = 'look-li'; });
       const vt = document.startViewTransition(() => apply(i, from));
@@ -535,6 +541,8 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     items.forEach((li, i) => li.querySelector('.look__pill').addEventListener('click', () => open(i, true)));
     prev.addEventListener('click', () => cur > 0 && open(cur - 1));
     next.addEventListener('click', () => cur < items.length - 1 && open(cur + 1));
+    // close folds the open project back into its pill and brings back the AI story
+    if (close) close.addEventListener('click', () => cur >= 0 && open(-1));
     apply(cur);
   });
 })();
