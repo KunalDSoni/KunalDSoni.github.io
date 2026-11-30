@@ -485,3 +485,52 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       .catch(() => {});
   });
 })();
+
+// AI Agents "take a closer look": one project open at a time, arrows step through.
+// The pill grows into its card, the site slides in (up for next, down for previous) and the glow and card take the project's colour.
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canVT = !reduce && typeof document.startViewTransition === 'function';
+  document.querySelectorAll('[data-look]').forEach(look => {
+    const items = [...look.querySelectorAll('.look__item')];
+    const shots = [...look.querySelectorAll('.look__shot')];
+    const prev = look.querySelector('[data-look-prev]');
+    const next = look.querySelector('[data-look-next]');
+    const stage = look.querySelector('.look__stage');
+    const url = look.querySelector('.look__url');
+    if (canVT) look.classList.add('look--vt');
+    let cur = Math.max(0, items.findIndex(li => li.classList.contains('is-open')));
+    let leaveTimer;
+    const apply = (i, from) => {
+      items.forEach((li, k) => {
+        li.classList.toggle('is-open', k === i);
+        li.querySelector('.look__pill').setAttribute('aria-expanded', String(k === i));
+      });
+      shots.forEach(s => s.classList.remove('is-leaving'));
+      if (from !== undefined && from !== i) {
+        stage.dataset.dir = i > from ? 'next' : 'prev';
+        shots[from].classList.add('is-leaving');
+        clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(() => shots[from].classList.remove('is-leaving'), 750);
+      }
+      shots.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      if (shots[i]) { look.style.setProperty('--look-glow', shots[i].dataset.glow); url.textContent = shots[i].dataset.domain; }
+      prev.disabled = i === 0;
+      next.disabled = i === items.length - 1;
+    };
+    const open = (i, focus) => {
+      if (i === cur) return;
+      const from = cur;
+      cur = i;
+      const done = () => { if (focus) items[i].querySelector('.look__card a')?.focus({ preventScroll: true }); };
+      if (!canVT) { apply(i, from); done(); return; }
+      items.forEach((li, k) => { li.style.viewTransitionName = 'look-li-' + k; li.style.viewTransitionClass = 'look-li'; });
+      const vt = document.startViewTransition(() => apply(i, from));
+      vt.finished.finally(() => { items.forEach(li => { li.style.viewTransitionName = ''; li.style.viewTransitionClass = ''; }); done(); });
+    };
+    items.forEach((li, i) => li.querySelector('.look__pill').addEventListener('click', () => open(i, true)));
+    prev.addEventListener('click', () => cur > 0 && open(cur - 1));
+    next.addEventListener('click', () => cur < items.length - 1 && open(cur + 1));
+    apply(cur);
+  });
+})();
