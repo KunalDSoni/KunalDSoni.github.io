@@ -1867,7 +1867,7 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 
 /* Home: every outside link works like the Dubai link on Life - on hover the link lifts 3px
    and its plain blue "domain ↗" fades in, centred just below it (no pill, no sideways slide) */
-:is(.story-link,.tag-link,.brand,.place-link,.degree-link,.store-link,.foot-link){position:relative}
+:is(.story-link,.tag-link,.brand,.place-link,.degree-link,.store-link){position:relative}
 :is(.story-link__go,.tag-link__go,.brand__go,.place-link__go,.degree-link__go,.store-link__go),
 .role__co :is(.brand,.place-link) :is(.brand__go,.place-link__go){
   position:absolute;z-index:3;top:100%;bottom:auto;left:50%;display:block;max-width:none;margin:0;padding:1px 4px;overflow:visible;
@@ -1877,16 +1877,11 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 :is(.story-link,.tag-link,.brand,.place-link,.degree-link,.store-link):is(:hover,:focus-visible) :is(.story-link__go,.tag-link__go,.brand__go,.place-link__go,.degree-link__go,.store-link__go){
   max-width:none;margin:0;opacity:1;transform:translate(-50%,4px)}
 /* the lift: inline text links rise as a whole and keep their own colour, like the Dubai mark */
-:is(.story-link,.tag-link,.degree-link,.store-link,.foot-link){display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+:is(.story-link,.tag-link,.degree-link,.store-link){display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 :is(.story-link,.tag-link):is(:hover,:focus-visible){transform:translateY(-3px);color:var(--ink)}
 .story-link:is(:hover,:focus-visible){border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-:is(.degree-link,.store-link,.foot-link):is(:hover,:focus-visible){transform:translateY(-3px)}
+:is(.degree-link,.store-link):is(:hover,:focus-visible){transform:translateY(-3px)}
 .app__stores .store-link:is(:hover,:focus-visible){color:var(--muted)}
 .place-link [class^="wordmark"]{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .place-link:is(:hover,:focus-visible) [class^="wordmark"]{transform:translateY(-3px)}
-/* footer icons sit at the very bottom, so their label shows just above the blue bar, in the same plain blue */
-.foot-link__go{position:absolute;bottom:100%;left:50%;padding:1px 4px;border-radius:3px;background:var(--paper);white-space:nowrap;font-family:'Archivo',sans-serif;font-size:14px;font-weight:600;line-height:1.2;color:var(--accent);
-  opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .25s,transform .35s ease}
-.foot .foot-link:hover{transform:translateY(-3px);text-decoration:none}
-.foot-link:is(:hover,:focus-visible) .foot-link__go{opacity:1;transform:translate(-50%,-16px)}
-@media (prefers-reduced-motion:reduce){:is(.story-link,.tag-link,.degree-link,.store-link,.foot-link,.place-link) *,:is(.story-link,.tag-link,.degree-link,.store-link,.foot-link){transition:none!important}}
+@media (prefers-reduced-motion:reduce){:is(.story-link,.tag-link,.degree-link,.store-link,.place-link) *,:is(.story-link,.tag-link,.degree-link,.store-link){transition:none!important}}
