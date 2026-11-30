@@ -177,7 +177,14 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
     big.src = largest(img);
     big.alt = img.alt;
     const fc = img.closest('figure')?.querySelector('figcaption');
-    cap.textContent = fc ? fc.textContent.trim() : '';
+    // caption = the place's name only: drop the hover-only "domain ↗" and the screen-reader "(opens … in a new tab)"
+    let text = '';
+    if (fc) {
+      const c = fc.cloneNode(true);
+      c.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+      text = c.textContent.replace(/\s*\(opens [^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    }
+    cap.textContent = text;
     dlg.showModal();
   }
   imgs.forEach(img => {
