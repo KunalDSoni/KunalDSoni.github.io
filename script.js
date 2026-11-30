@@ -486,74 +486,129 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   });
 })();
 
-// Home: years slider - drag to jump between roles, follows the page as you scroll
+// Home: the timeline line is the years slider - drag the blue pill along it, it follows the page as you scroll
 (function(){
-  const box = document.getElementById('yearSlide');
-  if (!box) return;
-  const roles = [...document.querySelectorAll('#main .role')].filter(r => r.querySelector('.role__year'));
+  const main = document.querySelector('.work-min');
+  if (!main || !document.getElementById('astratech')) return;
+  const roles = [...main.querySelectorAll('.role')].filter(r => r.querySelector('.role__year'));
   if (roles.length < 2) return;
-  const input = box.querySelector('.yearslide__input');
-  const ticks = box.querySelector('.yearslide__ticks');
   const max = roles.length - 1;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const navEl = document.getElementById('nav');
-  const setNavH = () => document.documentElement.style.setProperty('--nav-h', (navEl ? navEl.offsetHeight : 0) + 'px');
-  setNavH(); window.addEventListener('resize', setNavH);
 
+  const pill = document.createElement('div');
+  pill.className = 'yearrail';
+  pill.tabIndex = 0;
+  pill.setAttribute('role', 'slider');
+  pill.setAttribute('aria-label', 'Years - drag along the timeline');
+  pill.setAttribute('aria-orientation', 'vertical');
+  pill.setAttribute('aria-valuemin', 0);
+  pill.setAttribute('aria-valuemax', max);
+  pill.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 9.5 12 4.5l5 5M7 14.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  main.classList.add('has-yearrail');
+  main.appendChild(pill);
+
+  let pts = [];
+  const measure = () => {
+    const c = main.getBoundingClientRect();
+    pts = roles.map(r => {
+      const b = r.getBoundingClientRect(), cs = getComputedStyle(r);
+      return { x: b.left - c.left + parseFloat(cs.getPropertyValue('--rail')) + .5, y: b.top - c.top + parseFloat(cs.getPropertyValue('--dot-y')) };
+    });
+  };
   const label = r => {
     const year = r.querySelector('.role__year').textContent.trim();
     const co = r.querySelector('.role__co a');
     const name = co ? (co.getAttribute('aria-label') || co.textContent).split(',')[0].trim() : '';
     return name ? year + ', ' + name : year;
   };
-  roles.forEach((r, i) => {
-    const li = document.createElement('li');
-    li.textContent = r.querySelector('.role__year').textContent.trim();
-    li.style.left = (i / max * 100) + '%';
-    ticks.appendChild(li);
-  });
-  const tickEls = [...ticks.children];
-  input.max = max;
-  box.hidden = false;
-
-  let current = -1, lockUntil = 0;
-  const show = (pos, i) => {
-    box.style.setProperty('--p', pos / max);
-    if (i === current) return;
-    current = i;
-    input.value = i;
-    input.setAttribute('aria-valuetext', label(roles[i]));
-    tickEls.forEach((t, k) => t.classList.toggle('is-on', k === i));
-    roles.forEach((r, k) => r.classList.toggle('is-current', k === i));
+  const place = y => {
+    const p = pts[0];
+    pill.style.setProperty('--x', p.x + 'px');
+    pill.style.setProperty('--y', Math.min(Math.max(y, pts[0].y), pts[max].y) + 'px');
   };
-  const offset = () => (navEl ? navEl.offsetHeight : 0) + box.offsetHeight + 16;
+  let current = -1;
+  const select = i => {
+    if (i !== current) {
+      current = i;
+      pill.setAttribute('aria-valuenow', i);
+      pill.setAttribute('aria-valuetext', label(roles[i]));
+      roles.forEach((r, k) => r.classList.toggle('is-current', k === i));
+    }
+    place(pts[i].y);
+  };
+  const nearest = y => { let b = 0; pts.forEach((p, k) => { if (Math.abs(p.y - y) < Math.abs(pts[b].y - y)) b = k; }); return b; };
+
+  let lockUntil = 0;
   const go = i => {
+    select(i);
     lockUntil = Date.now() + 900;
-    const y = roles[i].getBoundingClientRect().top + window.scrollY - offset();
-    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+    const top = roles[i].getBoundingClientRect().top + window.scrollY - (navEl ? navEl.offsetHeight : 0) - 24;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  let dragging = false;
-  input.addEventListener('pointerdown', () => { dragging = true; box.classList.remove('is-snapping'); });
-  input.addEventListener('input', () => { const i = +input.value; show(i, i); go(i); });
-  const release = () => { if (!dragging) return; dragging = false; box.classList.add('is-snapping'); show(+input.value, +input.value); };
-  input.addEventListener('pointerup', release);
-  input.addEventListener('pointercancel', release);
-  input.addEventListener('keydown', () => box.classList.add('is-snapping'));
-
+  // follow the page: the role at the reading line is the current one
   const sync = () => {
     if (dragging || Date.now() < lockUntil) return;
-    const line = offset() + 1;
+    const line = (navEl ? navEl.offsetHeight : 0) + window.innerHeight * .3;
     let i = 0;
     roles.forEach((r, k) => { if (r.getBoundingClientRect().top <= line) i = k; });
-    // At the very bottom the last rows can never reach the line: keep a visible choice, else take the last
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      const vis = k => { const t = roles[k].getBoundingClientRect().top; return t >= 0 && t < window.innerHeight; };
-      i = current > i && vis(current) ? current : max;
+      const t = roles[Math.max(current, 0)].getBoundingClientRect().top;
+      i = current > i && t >= 0 && t < window.innerHeight ? current : max;
     }
-    box.classList.add('is-snapping');
-    show(i, i);
+    select(i);
   };
+
+  // drag: the pill follows the finger along the line; near the screen edge the page scrolls with it
+  let dragging = false, lastY = 0, raf = 0;
+  const dragTo = clientY => {
+    const y = clientY - main.getBoundingClientRect().top;
+    place(y);
+    const i = nearest(y);
+    if (i !== current) { current = -1; const keep = y; select(i); place(keep); }
+  };
+  const edge = () => {
+    if (!dragging) return;
+    const zone = 90, top = (navEl ? navEl.offsetHeight : 0) + zone, bottom = window.innerHeight - zone;
+    const v = lastY < top ? -(top - lastY) / 6 : lastY > bottom ? (lastY - bottom) / 6 : 0;
+    if (v) { window.scrollBy(0, v); dragTo(lastY); }
+    raf = requestAnimationFrame(edge);
+  };
+  pill.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    measure();
+    dragging = true; lastY = e.clientY;
+    pill.classList.add('is-dragging');
+    pill.setPointerCapture(e.pointerId);
+    raf = requestAnimationFrame(edge);
+  });
+  pill.addEventListener('pointermove', e => { if (dragging) { lastY = e.clientY; dragTo(e.clientY); } });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    cancelAnimationFrame(raf);
+    pill.classList.remove('is-dragging');
+    go(current);
+  };
+  pill.addEventListener('pointerup', release);
+  pill.addEventListener('pointercancel', release);
+
+  pill.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    let i = step ? current + step : e.key === 'Home' ? 0 : e.key === 'End' ? max : null;
+    if (i === null) return;
+    e.preventDefault();
+    go(Math.min(Math.max(i, 0), max));
+  });
+
+  const refresh = () => { measure(); select(Math.max(current, 0)); };
   window.addEventListener('scroll', sync, { passive: true });
-  sync();
+  window.addEventListener('resize', refresh);
+  window.addEventListener('load', refresh);
+  document.querySelectorAll('.work-min details').forEach(d => d.addEventListener('toggle', refresh));
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(main);
+  pill.style.transition = 'none';
+  measure(); sync();
+  requestAnimationFrame(() => requestAnimationFrame(() => { pill.style.transition = ''; }));
 })();
