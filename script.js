@@ -513,7 +513,10 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
         li.querySelector('.look__pill').setAttribute('aria-expanded', String(k === i));
       });
       shots.forEach(s => s.classList.remove('is-leaving'));
-      if (from !== undefined && from >= 0 && from !== s) {
+      // closing (s < 0) swaps straight to the blank story page - no slide
+      if (s < 0) delete stage.dataset.dir;
+      else if (from !== undefined && from < 0) stage.dataset.dir = 'next';
+      if (s >= 0 && from !== undefined && from >= 0 && from !== s) {
         stage.dataset.dir = s > from ? 'next' : 'prev';
         shots[from].classList.add('is-leaving');
         clearTimeout(leaveTimer);
