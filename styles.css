@@ -1081,6 +1081,11 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
 @keyframes caret-at{0%,99%{opacity:1}100%{opacity:0}}
 @keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.type-on .ch{opacity:1;animation:none}.type-on .ch::after{display:none}}
+/* "Life in Abu Dhabi & Dubai" under Moments., the city names as their wordmarks */
+.life-where{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45em;margin:6px 0 0;font-size:22px;font-weight:600;color:var(--muted)}
+.life-where .wordmark-abudhabi{height:28px;margin:0;vertical-align:middle}
+.life-where .wordmark-dubai{height:46px;margin:0;vertical-align:middle}
+@media (max-width:760px){.life-where{font-size:18px}.life-where .wordmark-abudhabi{height:23px}.life-where .wordmark-dubai{height:38px}}
 .life{padding:8px 40px 24px}
 .life-year,.life-year--hero{padding:32px 0}
 .life-love{padding:32px 40px 8px}
