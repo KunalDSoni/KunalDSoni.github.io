@@ -1456,6 +1456,7 @@ body > main{min-width:0;width:100%}
 
 /* Work: the apps behind each role - a quiet chip with the real icon and both store links */
 .apps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.apps + .role__nums{margin:16px 0 0}
 .app{display:inline-flex;align-items:center;gap:11px;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .25s ease}
 .app:hover,.app:focus-within{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 .app__icon{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
@@ -1472,18 +1473,19 @@ body > main{min-width:0;width:100%}
 @media (min-width:1240px) and (hover:hover){
   .role .role__body{position:relative}
   .peek{display:block;position:absolute;z-index:2;top:-6px;left:calc(100% + 44px);width:128px;padding:5px;border-radius:24px;background:var(--ink);
-    box-shadow:0 24px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) rotate(2deg);pointer-events:none;
-    transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
+    box-shadow:0 24px 50px -20px rgba(0,0,0,.45);opacity:0;transform:translateY(14px);pointer-events:none;
+    transition:opacity .12s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
   [data-time="night"] .peek{background:#2a2e3a;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
   .peek__screen{position:relative;aspect-ratio:300/650;border-radius:19px;overflow:hidden;background:var(--paper)}
   .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
   .peek__screen img:first-child{opacity:1}
-  .role:hover .peek{opacity:1;transform:translateY(0) rotate(0);pointer-events:auto}
+  .role.is-inview .peek{opacity:1;transform:translateY(0);transition:opacity .35s ease .1s,transform .5s cubic-bezier(.3,1.4,.5,1) .1s;pointer-events:auto;cursor:zoom-in}
+  .peek:focus-visible{opacity:1;transform:none;outline:2px solid var(--ink);outline-offset:4px}
   /* an invisible bridge over the gap, so moving the mouse from the role onto the phone keeps it open */
   .peek::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:48px}
-  .role:hover .peek__screen img{animation:peek-cycle 7.5s infinite}
-  .role:hover .peek__screen img:nth-child(2){animation-delay:2.5s}
-  .role:hover .peek__screen img:nth-child(3){animation-delay:5s}
+  .role.is-inview .peek__screen img{animation:peek-cycle 7.5s infinite}
+  .role.is-inview .peek__screen img:nth-child(2){animation-delay:2.5s}
+  .role.is-inview .peek__screen img:nth-child(3){animation-delay:5s}
 }
 @keyframes peek-cycle{0%{opacity:0}4%,33%{opacity:1}37%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
@@ -1559,7 +1561,11 @@ html.lb-lock{overflow:hidden}
 .lightbox__close{top:16px;right:16px}
 .lightbox__nav--prev{left:16px;top:50%;transform:translateY(-50%)}
 .lightbox__nav--next{right:16px;top:50%;transform:translateY(-50%)}
+/* phone screens: shown big inside a dark phone bezel instead of a white photo mat */
+.lightbox--phone .lightbox__img{width:auto;height:min(calc(100vh - 140px),820px);max-width:92vw;
+  background:#111;padding:10px;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
 @media (max-width:700px){
+  .lightbox--phone .lightbox__img{height:auto;max-height:calc(100vh - 150px);border-radius:34px;padding:7px}
   .lightbox{padding:64px 12px 40px}
   .lightbox__img{max-width:94vw;padding:6px}
   .lightbox__nav{top:auto;bottom:14px;transform:none;width:44px;height:44px}
@@ -1652,7 +1658,7 @@ html.lb-lock{overflow:hidden}
 .story__toggle::after{content:"+";font-weight:700;transition:transform .25s ease}
 .story[open] .story__toggle::after{transform:rotate(45deg)}
 .story__toggle:hover{color:var(--ink);border-color:currentColor}
-.story__body{margin-top:14px;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.story__body{margin-top:4px}
 .story__body p{margin:0 0 12px;font-size:16px;line-height:1.65;color:var(--ink)}
 .story__body p:last-child{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.story__toggle,.story__toggle::after{transition:none}}
@@ -1852,3 +1858,4 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
   .look__card{padding:18px 20px}
 }
 @media (prefers-reduced-motion:reduce){.look,.look__pill,.look__arrow{transition:none}.look__item.is-open .look__card,.look__shot.is-active img,.look__shot.is-active,.look__shot.is-leaving{animation:none!important}.look__shot.is-leaving{visibility:hidden}}
+
