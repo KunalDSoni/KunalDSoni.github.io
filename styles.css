@@ -1806,6 +1806,7 @@ html:has(.look){overflow-x:clip}
 .look__dots i:nth-child(3){background:#28c840}
 .look__url{flex:1;max-width:60%;margin:0 auto;padding:4px 10px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,var(--paper));font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-27px)}
 .look__url::before{content:"";display:inline-block;width:7px;height:8px;margin-right:6px;border:1.4px solid currentColor;border-top-width:3px;border-radius:2px;vertical-align:-1px;opacity:.7}
+.look__url:empty{visibility:hidden}
 .look__screen{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:size;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
 .look__shot{position:absolute;inset:0;visibility:hidden}
 /* Before a project is picked the window is a blank page with the AI story */
