@@ -1721,3 +1721,9 @@ html.lb-lock{overflow:hidden}
 .project-link:hover .project-link__go,.project-link:focus-visible .project-link__go{max-width:16em;opacity:1;margin-left:.6em}
 .role--project .role__desc{margin:0;max-width:60ch;font-size:15px;line-height:1.55;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.project-link *{transition:none!important}}
+
+/* Header: AI Agents sits in the right corner on wide screens; in the mobile menu it stacks under Life */
+@media (min-width:761px){
+  .nav__links--left{flex:1}
+  .nav__item--right{margin-left:auto}
+}
