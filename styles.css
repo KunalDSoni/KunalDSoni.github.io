@@ -1132,7 +1132,7 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
   .travel-videos{grid-template-columns:repeat(3,1fr);gap:10px}
   .travel-videos .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
   .travel-videos .life-photo__frame{padding:5px}
-  .travel-videos[style*="repeat(2"] .life-photo__frame{padding:6px 6px 26px}
+  .travel-videos[style*="repeat("] .life-photo__frame{padding:6px 6px 26px}
   .travel-videos .life-photo figcaption{font-size:15px}
   .books-cards{grid-template-columns:repeat(3,1fr);gap:12px}
   .books-cards .life-photo--book:nth-child(7):nth-last-child(1){grid-column:2;max-width:none}
