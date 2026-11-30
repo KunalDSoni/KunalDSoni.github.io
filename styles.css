@@ -3,6 +3,8 @@
   src:url(assets/fonts/caveat-latin.woff2) format('woff2')}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:300 900;font-display:swap;
   src:url(assets/fonts/archivo-latin.woff2) format('woff2')}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/pressstart2p-latin.woff2) format('woff2')}
 :root{
   --ink:#0b0b0c;
   --paper:#ffffff;
@@ -299,6 +301,7 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Archivo',sans-ser
 .nav--solid{background:var(--paper);color:var(--ink);border-bottom:1px solid transparent;position:sticky}
 .nav--solid.scrolled{border-bottom-color:var(--line)}
 .nav--solid .nav__links a.active{font-weight:800}
+.nav__links a.nav__pixel,.nav--solid .nav__links a.nav__pixel.active{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;font-size:.8em;letter-spacing:0}
 .page{padding-top:0}
 .page__main{max-width:var(--maxw);margin:0 auto;padding:140px 40px 80px}
 .page__head{max-width:1000px;margin:0 auto;padding-bottom:0;position:relative;text-align:center}
@@ -1404,6 +1407,8 @@ body > main{min-width:0;width:100%}
 .role::before{content:"";position:absolute;left:var(--rail);top:0;bottom:0;width:1px;background:var(--line)}
 .role:first-child::before{top:var(--dot-y)}
 .role:last-child::before{bottom:auto;height:var(--dot-y)}
+/* the last job (Pedagogy) keeps the line running down past its dot */
+.role:not(.role--edu):last-child::before{bottom:0;height:auto}
 .role:only-child::before{display:none}
 .role__year{position:relative}
 .role__year::after{content:"";position:absolute;z-index:1;left:calc(100% + 9px);top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s ease}
