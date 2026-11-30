@@ -678,7 +678,11 @@
     else if(k==='ArrowLeft'||k==='ArrowUp'){window.scrollBy(0,-step);e.preventDefault()}
     else if(k==='Home'){window.scrollTo(0,0);e.preventDefault()}
     else if(k==='End'){window.scrollTo(0,maxScroll());e.preventDefault()}});
-  window.addEventListener('scroll',kick,{passive:true}); window.addEventListener('resize',kick);
+  /* centre the bar under the "Life" link in the nav */
+  var life=document.querySelector('#navLeft a[href="life.html"]');
+  function place(){ if(!life||!bar.offsetWidth) return; var r=life.getBoundingClientRect(); bar.style.left=Math.round(r.left+r.width/2-bar.offsetWidth/2)+'px'; }
+  window.addEventListener('scroll',kick,{passive:true}); window.addEventListener('resize',function(){place();kick()});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place); place();
   cur=target(); paint(cur);
 })();
 </script>
