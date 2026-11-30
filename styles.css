@@ -1652,3 +1652,22 @@ html.lb-lock{overflow:hidden}
   .life-year--hero .life-photo figcaption .life-mark-link__go{font-size:12px}
 }
 .travel-videos[style*="repeat("] .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
+
+/* Work: the story behind a role - a quiet toggle that opens into a short first-person read */
+.story{margin:0 0 16px;max-width:620px}
+.story__toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .2s,border-color .2s}
+.story__toggle::-webkit-details-marker{display:none}
+.story__toggle::after{content:"+";font-weight:700;transition:transform .25s ease}
+.story[open] .story__toggle::after{transform:rotate(45deg)}
+.story__toggle:hover{color:var(--ink);border-color:currentColor}
+.story__body{margin-top:14px;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.story__body p{margin:0 0 12px;font-size:16px;line-height:1.65;color:var(--ink)}
+.story__body p:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.story__toggle,.story__toggle::after{transition:none}}
+.story__body b{font-weight:700}
+/* links inside a story: the word lifts and its "domain ↗" floats above it, without reflowing the paragraph */
+.story-link{position:relative;display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:2px;outline-offset:3px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),color .2s,border-color .2s}
+.story-link__go{position:absolute;z-index:1;left:50%;bottom:100%;padding:4px 7px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(0,0,0,.35);transform:translate(-50%,4px);white-space:nowrap;font-size:11px;font-weight:600;line-height:1;letter-spacing:0;color:var(--accent);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s ease}
+.story-link:hover,.story-link:focus-visible{transform:translateY(-2px);color:var(--accent);border-color:currentColor}
+.story-link:hover .story-link__go,.story-link:focus-visible .story-link__go{opacity:1;transform:translate(-50%,-3px)}
+@media (prefers-reduced-motion:reduce){.story-link,.story-link__go{transition:none}}
