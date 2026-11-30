@@ -206,7 +206,6 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 // ---------------------------------------------------------------------------
 (function(){
   const strips = document.querySelectorAll('.photo-marquee');
-  if (!strips.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RESUME_AFTER = 1800;   // ms of stillness before the drift returns
   const FRICTION = 3.2;        // momentum decay (per second, exponential)
@@ -377,9 +376,10 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 
   // ---- Lightbox ----
   let lb = null;
-  function openLightbox(items, index, label, onClose){
+  function openLightbox(items, index, label, onClose, variant){
     if (!lb) lb = buildLightbox();
     const { root, img, cap, count } = lb.els;
+    root.classList.toggle('lightbox--phone', variant === 'phone');
     let i = index;
     const show = () => {
       const it = items[i];
@@ -451,6 +451,49 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       else if (dy > 80) api.handlers.close();
     });
     return api;
+  }
+
+  // Phone peek beside each role: click it to see the app's screens full size
+  document.querySelectorAll('.peek').forEach(peek => {
+    const role = peek.closest('.role');
+    const name = (role && role.querySelector('.app__name') || {}).textContent || 'App';
+    const shots = Array.from(peek.querySelectorAll('.peek__screen img'));
+    const items = shots.map((img, n) => ({ key: img.getAttribute('src'), src: img.dataset.full || img.currentSrc || img.src, alt: name + ' screen ' + (n + 1) }));
+    peek.setAttribute('role', 'button');
+    peek.setAttribute('tabindex', '0');
+    peek.setAttribute('aria-label', 'Enlarge ' + name + ' screens');
+    peek.removeAttribute('aria-hidden');
+    const open = () => {
+      // start on whichever screen is showing right now
+      let start = shots.findIndex(img => parseFloat(getComputedStyle(img).opacity) > 0.5);
+      openLightbox(items, Math.max(0, start), name, null, 'phone');
+    };
+    peek.addEventListener('click', open);
+    peek.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  // Scrolling: the one role crossing a line 40% down the screen raises its phone too
+  const peekRoles = Array.from(document.querySelectorAll('.peek')).map(p => p.closest('.role')).filter(Boolean);
+  if (peekRoles.length){
+    let ticking = false, hovered = null;
+    // only ever one phone: the role under the mouse wins, else the one crossing the line
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      const active = hovered || peekRoles.find(r => {
+        const b = r.getBoundingClientRect();
+        return b.top <= line && b.bottom > line;
+      });
+      peekRoles.forEach(r => r.classList.toggle('is-inview', r === active));
+    };
+    peekRoles.forEach(r => {
+      r.addEventListener('mouseenter', () => { hovered = r; update(); });
+      r.addEventListener('mouseleave', () => { if (hovered === r) hovered = null; update(); });
+    });
+    const queue = () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   }
 })();
 
