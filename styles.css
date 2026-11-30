@@ -1635,3 +1635,6 @@ html.lb-lock{overflow:hidden}
   .life-year--hero:not(.life-year--strip) .life-mark-link:focus-visible .life-mark-link__go{max-height:1.4em;margin:.5em 0 0}
 }
 .life-photo figcaption a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* top row on Life: no heading, so the photos take the full width */
+.life-year.life-year--hero.life-year--wide{grid-template-columns:1fr}
+.life-year--wide > *{grid-column:1/-1!important}
