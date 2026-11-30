@@ -1634,7 +1634,21 @@ html.lb-lock{overflow:hidden}
   .life-year--hero:not(.life-year--strip) .life-mark-link:hover .life-mark-link__go,
   .life-year--hero:not(.life-year--strip) .life-mark-link:focus-visible .life-mark-link__go{max-height:1.4em;margin:.5em 0 0}
 }
-.life-photo figcaption a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 /* top row on Life: no heading, so the photos take the full width */
 .life-year.life-year--hero.life-year--wide{grid-template-columns:1fr}
 .life-year--wide > *{grid-column:1/-1!important}
+/* photo captions that link out: official logo (or name) lifts, "domain ↗" fades in underneath — same effect as the Abu Dhabi / Dubai wordmarks */
+.life-photo figcaption .life-mark-link{position:relative;display:flex;width:100%;color:inherit;justify-content:center}
+.life-photo figcaption .life-mark-link__mark{width:100%;min-height:44px;align-items:center;justify-content:center}
+.life-year--hero .life-photo figcaption .life-mark-link__go{position:absolute;top:100%;left:50%;flex-basis:auto;max-width:none;max-height:none;margin:0;font-size:14px;transform:translate(-50%,-4px);transition:opacity .25s,transform .35s ease}
+.life-year--hero .life-photo figcaption .life-mark-link:hover .life-mark-link__go,
+.life-year--hero .life-photo figcaption .life-mark-link:focus-visible .life-mark-link__go{max-height:none;margin:0;opacity:1;transform:translate(-50%,4px)}
+.logo-burj-khalifa,.logo-museum-of-the-future{display:inline-block;max-width:100%;background-color:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.logo-burj-khalifa{--logo:url(assets/burj-khalifa.svg);width:min(100%,200px);aspect-ratio:231.3/21.8}
+.logo-museum-of-the-future{--logo:url(assets/museum-of-the-future.svg);width:min(100%,150px);aspect-ratio:152/69}
+.logo-ferrari-world{display:block;height:92px;width:auto}
+@media (max-width:560px){
+  .logo-ferrari-world{height:56px}
+  .life-year--hero .life-photo figcaption .life-mark-link__go{font-size:12px}
+}
+.travel-videos[style*="repeat("] .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
