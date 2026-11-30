@@ -1692,3 +1692,6 @@ html.lb-lock{overflow:hidden}
 .logo-new-yorker-100--light{--ny-red:#e8322b}
 /* YouTube: the official logo, wordmark in the theme's ink */
 .logo-youtube{display:block;width:min(100%,104px);height:auto;color:var(--ink)}
+/* YouTube card: play button in the top-right corner, like the Netflix card */
+.docu__play--yt .docu__btn{left:auto;right:6cqw;top:6cqw;margin:0;width:13cqw;height:13cqw}
+.docu__play--yt .docu__btn::after{left:39%;top:30%;border-left-width:3.6cqw;border-top-width:2.6cqw;border-bottom-width:2.6cqw}
