@@ -485,3 +485,75 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       .catch(() => {});
   });
 })();
+
+// Home: years slider - drag to jump between roles, follows the page as you scroll
+(function(){
+  const box = document.getElementById('yearSlide');
+  if (!box) return;
+  const roles = [...document.querySelectorAll('#main .role')].filter(r => r.querySelector('.role__year'));
+  if (roles.length < 2) return;
+  const input = box.querySelector('.yearslide__input');
+  const ticks = box.querySelector('.yearslide__ticks');
+  const max = roles.length - 1;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const navEl = document.getElementById('nav');
+  const setNavH = () => document.documentElement.style.setProperty('--nav-h', (navEl ? navEl.offsetHeight : 0) + 'px');
+  setNavH(); window.addEventListener('resize', setNavH);
+
+  const label = r => {
+    const year = r.querySelector('.role__year').textContent.trim();
+    const co = r.querySelector('.role__co a');
+    const name = co ? (co.getAttribute('aria-label') || co.textContent).split(',')[0].trim() : '';
+    return name ? year + ', ' + name : year;
+  };
+  roles.forEach((r, i) => {
+    const li = document.createElement('li');
+    li.textContent = r.querySelector('.role__year').textContent.trim();
+    li.style.left = (i / max * 100) + '%';
+    ticks.appendChild(li);
+  });
+  const tickEls = [...ticks.children];
+  input.max = max;
+  box.hidden = false;
+
+  let current = -1, lockUntil = 0;
+  const show = (pos, i) => {
+    box.style.setProperty('--p', pos / max);
+    if (i === current) return;
+    current = i;
+    input.value = i;
+    input.setAttribute('aria-valuetext', label(roles[i]));
+    tickEls.forEach((t, k) => t.classList.toggle('is-on', k === i));
+    roles.forEach((r, k) => r.classList.toggle('is-current', k === i));
+  };
+  const offset = () => (navEl ? navEl.offsetHeight : 0) + box.offsetHeight + 16;
+  const go = i => {
+    lockUntil = Date.now() + 900;
+    const y = roles[i].getBoundingClientRect().top + window.scrollY - offset();
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  let dragging = false;
+  input.addEventListener('pointerdown', () => { dragging = true; box.classList.remove('is-snapping'); });
+  input.addEventListener('input', () => { const i = +input.value; show(i, i); go(i); });
+  const release = () => { if (!dragging) return; dragging = false; box.classList.add('is-snapping'); show(+input.value, +input.value); };
+  input.addEventListener('pointerup', release);
+  input.addEventListener('pointercancel', release);
+  input.addEventListener('keydown', () => box.classList.add('is-snapping'));
+
+  const sync = () => {
+    if (dragging || Date.now() < lockUntil) return;
+    const line = offset() + 1;
+    let i = 0;
+    roles.forEach((r, k) => { if (r.getBoundingClientRect().top <= line) i = k; });
+    // At the very bottom the last rows can never reach the line: keep a visible choice, else take the last
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      const vis = k => { const t = roles[k].getBoundingClientRect().top; return t >= 0 && t < window.innerHeight; };
+      i = current > i && vis(current) ? current : max;
+    }
+    box.classList.add('is-snapping');
+    show(i, i);
+  };
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
