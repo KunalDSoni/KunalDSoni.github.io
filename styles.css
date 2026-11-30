@@ -1695,3 +1695,27 @@ html.lb-lock{overflow:hidden}
 /* YouTube card: play button in the top-right corner, like the Netflix card */
 .docu__play--yt .docu__btn{left:auto;right:6cqw;top:6cqw;margin:0;width:13cqw;height:13cqw}
 .docu__play--yt .docu__btn::after{left:39%;top:30%;border-left-width:3.6cqw;border-top-width:2.6cqw;border-bottom-width:2.6cqw}
+
+/* ---------- Poem: the book page on the left, its title, poet and an English reading on the right ---------- */
+.poem{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center;max-width:980px;margin-top:20px}
+.poem__page .life-photo__frame{aspect-ratio:708/730}
+.poem__page .life-photo__frame img{width:100%;height:100%;object-fit:cover}
+.poem__side{max-width:460px}
+.poem__title{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.35;color:var(--ink)}
+.poem__title-en{margin:6px 0 0;font-size:16px;font-style:italic;color:var(--muted)}
+.poem__by{margin:18px 0 0;font-size:16px;color:var(--muted)}
+.poem__by .life-mark-link{font-weight:700;vertical-align:baseline}
+.poem__by .life-mark-link__go{font-size:14px}
+.poem__en{margin-top:26px}
+.poem__en summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--accent);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding-bottom:1px}
+.poem__en summary::-webkit-details-marker{display:none}
+.poem__en summary::after{content:"+";font-weight:700;transition:transform .25s ease}
+.poem__en[open] summary::after{transform:rotate(45deg)}
+.poem__en p{margin:14px 0 0;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:17px;line-height:1.7;color:var(--ink)}
+@media (max-width:760px){
+  .poem{grid-template-columns:1fr;gap:28px;justify-items:center}
+  .poem__page{width:min(100%,340px)}
+  .poem__side{text-align:center}
+  .poem__en p{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.poem__en summary::after{transition:none}}
