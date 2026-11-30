@@ -463,9 +463,10 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     peek.setAttribute('tabindex', '0');
     peek.setAttribute('aria-label', 'Enlarge ' + name + ' screens');
     peek.removeAttribute('aria-hidden');
+    if (shots[0]) shots[0].classList.add('is-on');
     const open = () => {
       // start on whichever screen is showing right now
-      let start = shots.findIndex(img => parseFloat(getComputedStyle(img).opacity) > 0.5);
+      let start = shots.findIndex(img => img.classList.contains('is-on'));
       openLightbox(items, Math.max(0, start), name, null, 'phone');
     };
     peek.addEventListener('click', open);
@@ -494,6 +495,18 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     update();
+    // the raised phone steps through all of its app's screens, one every 2.5s
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setInterval(() => {
+      if (still.matches || document.hidden) return;
+      const role = peekRoles.find(r => r.classList.contains('is-inview'));
+      if (!role) return;
+      const shots = Array.from(role.querySelectorAll('.peek__screen img'));
+      if (shots.length < 2) return;
+      const i = shots.findIndex(img => img.classList.contains('is-on'));
+      shots.forEach(img => img.classList.remove('is-on'));
+      shots[(i + 1) % shots.length].classList.add('is-on');
+    }, 2500);
   }
 })();
 

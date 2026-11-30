@@ -1482,21 +1482,16 @@ body > main{min-width:0;width:100%}
     transition:opacity .12s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
   [data-time="night"] .peek{background:#2a2e3a;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
   .peek__screen{position:relative;aspect-ratio:300/650;border-radius:22px;overflow:hidden;background:var(--paper)}
-  .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-  .peek__screen img:first-child{opacity:1}
+  .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  .peek__screen img.is-on{opacity:1}
   .role.is-inview .peek{opacity:1;transform:translateY(-50%);transition:opacity .35s ease .1s,transform .5s cubic-bezier(.3,1.4,.5,1) .1s;pointer-events:auto;cursor:zoom-in}
   .peek:focus-visible{opacity:1;transform:translateY(-50%);outline:2px solid var(--ink);outline-offset:4px}
   /* an invisible bridge over the gap, so moving the mouse from the role onto the phone keeps it open */
   .peek::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:44px}
-  .role.is-inview .peek__screen img{animation:peek-cycle 7.5s infinite}
-  .role.is-inview .peek__screen img:nth-child(2){animation-delay:2.5s}
-  .role.is-inview .peek__screen img:nth-child(3){animation-delay:5s}
 }
-@keyframes peek-cycle{0%{opacity:0}4%,33%{opacity:1}37%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .peek{transition:opacity .2s!important;transform:translateY(-50%)!important}
-  .peek__screen img{animation:none!important}
-  .peek__screen img:first-child{opacity:1!important}
+  .peek__screen img{transition:none!important}
 }
 
 /* Work: a centred column - intro, years and headings share one left edge inside it, years tight beside their dot */
