@@ -1745,6 +1745,20 @@ html.lb-lock{overflow:hidden}
 
 /* AI Agents: timeline dots without year labels */
 .roles--projects .role__year:empty{min-height:1.1em}
+/* AI Agents: projects split into App and Website, side by side with a thin line between */
+.proj-split{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
+.proj-split__col{min-width:0}
+.proj-split__col--app{padding-right:40px}
+.proj-split__col--web{padding-left:40px;border-left:1px solid var(--line)}
+.proj-split .role{grid-template-columns:11px 1fr;gap:22px;--rail:5px}
+.proj-split .role__year::after,.proj-split .role:first-child:not(.role--edu) .role__year::before{left:0}
+@media (max-width:760px){
+  .proj-split{grid-template-columns:1fr}
+  .proj-split__col--app{padding-right:0}
+  .proj-split__col--web{padding-left:0;border-left:0}
+  .proj-split .role{grid-template-columns:1fr;gap:6px;--rail:5px}
+  .proj-split .role__year::after{left:-26px}
+}
 
 /* Home: career scrubber - a horizontal track through time, pinned under the header.
    Stops sit at their real year (2008 left, 2025 right): work = filled dot, study = ring.
