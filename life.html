@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://kunaldsoni.github.io/og-image.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20dc5bb0">
+<link rel="stylesheet" href="styles.css?v=7ef11679">
 <script>
   /* Colour mode follows the browser: dark when it prefers dark, light otherwise */
   (function(){var d=false;try{d=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
@@ -57,7 +57,7 @@
   <section class="page__head">
     <h1 class="display type-on" aria-label="Moments."><span aria-hidden="true"><span class="ch" style="--i:0">M</span><span class="ch" style="--i:1">o</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">n</span><span class="ch" style="--i:5">t</span><span class="ch" style="--i:6">s</span><span class="ch dot" style="--i:7">.</span></span></h1>
     <p class="life-where"><span class="life-where__w">in</span> <a class="life-mark-link" href="https://visitabudhabi.ae/en" target="_blank" rel="noopener" title="Visit visitabudhabi.ae"><span class="visually-hidden">Abu Dhabi (opens visitabudhabi.ae in a new tab)</span><span class="life-mark-link__mark"><span class="wordmark-abudhabi" aria-hidden="true"></span></span><span class="life-mark-link__go" aria-hidden="true">visitabudhabi.ae ↗</span></a> <span class="life-where__w">&amp;</span> <a class="life-mark-link" href="https://www.visitdubai.com/en" target="_blank" rel="noopener" title="Visit visitdubai.com"><span class="visually-hidden">Dubai (opens visitdubai.com in a new tab)</span><span class="life-mark-link__mark"><span class="wordmark-dubai" aria-hidden="true"></span></span><span class="life-mark-link__go" aria-hidden="true">visitdubai.com ↗</span></a></p>
-    <div class="moments-scrubber" id="momentsScrubber" role="slider" tabindex="0" aria-label="Scroll through moments" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div class="moments-scrubber" id="momentsScrubber" role="slider" tabindex="0" aria-label="Scroll through moments" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   </section>
 
   <section class="life" id="travel">
@@ -657,10 +657,10 @@
     raf=Math.abs(t-cur)>.0005?requestAnimationFrame(tick):0; if(!raf){cur=t;paint(cur)}
   }
   function kick(){if(!raf) raf=requestAnimationFrame(tick)}
-  function scrubTo(x){var r=bar.getBoundingClientRect(); var pad=parseFloat(getComputedStyle(bar).paddingLeft)||0;
-    window.scrollTo({top:clamp((x-r.left-pad)/(r.width-2*pad))*maxScroll(),behavior:'instant'}); kick();}
-  bar.addEventListener('pointerdown',function(e){e.preventDefault(); bar.setPointerCapture(e.pointerId); dragging=true; bar.classList.add('is-dragging'); scrubTo(e.clientX)});
-  bar.addEventListener('pointermove',function(e){if(dragging) scrubTo(e.clientX)});
+  function scrubTo(y){var r=bar.getBoundingClientRect(); var pad=parseFloat(getComputedStyle(bar).paddingTop)||0;
+    window.scrollTo({top:clamp((y-r.top-pad)/(r.height-2*pad))*maxScroll(),behavior:'instant'}); kick();}
+  bar.addEventListener('pointerdown',function(e){e.preventDefault(); bar.setPointerCapture(e.pointerId); dragging=true; bar.classList.add('is-dragging'); scrubTo(e.clientY)});
+  bar.addEventListener('pointermove',function(e){if(dragging) scrubTo(e.clientY)});
   function end(e){if(!dragging) return; dragging=false; bar.classList.remove('is-dragging'); if(bar.hasPointerCapture(e.pointerId)) bar.releasePointerCapture(e.pointerId)}
   bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
   bar.addEventListener('keydown',function(e){var k=e.key, step=maxScroll()/(N-1);
@@ -672,6 +672,6 @@
   cur=target(); paint(cur);
 })();
 </script>
-<script src="script.js?v=caa71265"></script>
+<script src="script.js?v=65f4c9ba"></script>
 </body>
 </html>

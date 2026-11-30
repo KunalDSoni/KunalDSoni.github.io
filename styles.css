@@ -1056,17 +1056,17 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
 .page__main:has(.life){padding-top:84px}
 .page__main:has(.life) .page__head .display{margin:8px 0 10px}
 .page__main:has(.life) .page__head .lede{margin-bottom:0}
-/* Moments scrubber - a tick ruler under the title (after openclaw.ai's integrations bar) */
-.moments-scrubber{display:grid;grid-template-columns:repeat(72,1fr);align-items:center;gap:6px;height:34px;padding:0 36px;margin:28px auto 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);
-  cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+/* Moments scrubber - a vertical tick ruler pinned to the left edge (after openclaw.ai's integrations bar) */
+.moments-scrubber{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:40;display:grid;grid-template-rows:repeat(72,1fr);justify-items:center;gap:4px;width:34px;height:min(72vh,600px);padding:28px 0;
+  border-left:1px solid var(--line);border-right:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,transparent);
+  cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
 .moments-scrubber:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.moments-scrubber span{display:block;width:1px;height:8px;justify-self:center;background:color-mix(in srgb,var(--muted) 30%,transparent);opacity:.72;transition:height .22s,background .22s,opacity .22s}
-.moments-scrubber span.major{height:10px;background:color-mix(in srgb,var(--muted) 42%,transparent)}
-.moments-scrubber span.near{height:14px;opacity:.9;background:color-mix(in srgb,var(--ink) 45%,transparent)}
-.moments-scrubber span.on{height:20px;opacity:1;background:var(--ink)}
-.moments-scrubber.is-dragging span.on{height:22px}
-@media (max-width:720px){.moments-scrubber{gap:4px;height:30px;padding:0 18px}}
+.moments-scrubber span{display:block;height:1px;width:8px;align-self:center;background:color-mix(in srgb,var(--muted) 30%,transparent);opacity:.72;transition:width .22s,background .22s,opacity .22s}
+.moments-scrubber span.major{width:10px;background:color-mix(in srgb,var(--muted) 42%,transparent)}
+.moments-scrubber span.near{width:14px;opacity:.9;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.moments-scrubber span.on{width:20px;opacity:1;background:var(--ink)}
+.moments-scrubber.is-dragging span.on{width:22px}
+@media (max-width:900px){.moments-scrubber{display:none}}
 /* "Moments." types itself in, one letter at a time, with a caret that follows */
 .type-on{--t0:.35s;--step:.13s}
 .type-on .ch{position:relative;opacity:0;animation:type-in 1ms linear forwards;animation-delay:calc(var(--t0) + var(--i) * var(--step))}
@@ -1746,16 +1746,41 @@ html.lb-lock{overflow:hidden}
 /* AI Agents: timeline dots without year labels */
 .roles--projects .role__year:empty{min-height:1.1em}
 
-/* Home: the timeline line is the years slider - a blue pill rides the line, the old dots become small ticks */
-.has-yearrail{position:relative}
-.has-yearrail .role__year::after{transform:scale(.6);background:color-mix(in srgb,var(--ink) 28%,var(--paper))}
-.has-yearrail .role:hover .role__year::after,.has-yearrail .role:focus-within .role__year::after{transform:scale(.8);box-shadow:0 0 0 4px var(--paper)}
-.has-yearrail .role:first-child:not(.role--edu) .role__year::before{display:none}
-.has-yearrail .role.is-current .role__year{color:var(--accent)}
-.yearrail{position:absolute;z-index:3;left:0;top:0;width:30px;height:50px;margin:-25px 0 0 -15px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--paper);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 4px var(--paper);cursor:grab;touch-action:none;transform:translate(var(--x,0),var(--y,0));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.yearrail svg{display:block}
-.yearrail:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 4px var(--paper)}
-.yearrail:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.yearrail.is-dragging{cursor:grabbing;transition:none}
-@media (max-width:760px){.yearrail{width:24px;height:40px;margin:-20px 0 0 -12px}}
-@media (prefers-reduced-motion:reduce){.yearrail{transition:none}}
+/* Home: career scrubber - a horizontal track through time, pinned under the header.
+   Stops sit at their real year (2008 left, 2025 right): work = filled dot, study = ring.
+   The pill carries the year; the role's name floats above it. */
+.scrub{position:sticky;top:var(--nav-h,64px);z-index:6;margin:0 0 36px;padding:44px 0 18px;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.scrub::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;transition:opacity .3s}
+.scrub.is-stuck::after{opacity:1}
+.scrub__track{position:relative;height:44px;margin:0 44px;touch-action:none;cursor:pointer}
+.scrub__track::before{content:"";position:absolute;left:-44px;right:-44px;top:50%;height:6px;margin-top:-3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.scrub__fill{position:absolute;left:-44px;top:50%;height:6px;margin-top:-3px;width:calc(var(--p,0) * 100% + 44px);border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 15%,transparent),var(--accent))}
+.scrub__stop{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.scrub__stop--work{background:color-mix(in srgb,var(--ink) 35%,var(--paper));box-shadow:0 0 0 3px var(--paper)}
+.scrub__stop.is-past{box-shadow:inset 0 0 0 2px var(--accent)}
+.scrub__stop--work.is-past{background:var(--accent);box-shadow:0 0 0 3px var(--paper)}
+.scrub__stop.is-on{transform:scale(0)}
+.scrub__pill{position:absolute;top:50%;left:calc(var(--p,0) * 100%);z-index:2;min-width:88px;height:44px;margin-top:-22px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;background:var(--accent);color:var(--paper);font-size:19px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 40%,transparent),0 0 0 4px var(--paper);transform:translateX(-50%);cursor:grab;touch-action:none;outline:0;transition:left .45s cubic-bezier(.3,1.25,.5,1),transform .2s ease}
+.scrub__pill svg{flex:none;opacity:.75}
+.scrub__pill:focus-visible{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 40%,transparent),0 0 0 4px var(--paper),0 0 0 6px var(--accent)}
+.scrub__name{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--ink);pointer-events:none}
+.scrub__name::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8px;margin-top:2px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.scrub__name.is-new{animation:scrub-name .35s ease}
+@keyframes scrub-name{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.scrub__ends{display:flex;justify-content:space-between;margin:10px 0 0;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.scrub__ends span:last-child{text-align:right}
+.scrub.is-dragging .scrub__pill{cursor:grabbing;transform:translateX(-50%) scale(1.06);transition:transform .2s ease}
+.scrub.is-dragging .scrub__fill,.scrub.is-dragging .scrub__pill{transition:transform .2s ease}
+.scrub:not(.is-dragging) .scrub__fill{transition:width .45s cubic-bezier(.3,1.25,.5,1)}
+.role.is-current .role__year{color:var(--accent)}
+.role.is-current .role__year::after{transform:scale(1.35);box-shadow:0 0 0 4px var(--paper),0 0 0 9px color-mix(in srgb,var(--accent) 16%,transparent)}
+@media (max-width:760px){
+  .scrub{padding:40px 0 14px}
+  .scrub__track{margin:0 36px}
+  .scrub__track::before{left:-36px;right:-36px}
+  .scrub__fill{left:-36px;width:calc(var(--p,0) * 100% + 36px)}
+  .scrub__pill{min-width:72px;height:38px;margin-top:-19px;padding:0 10px;font-size:16px}
+  .scrub__pill svg{display:none}
+  .scrub__name{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.scrub *,.scrub *::after{transition:none!important;animation:none!important}}
