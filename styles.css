@@ -1634,3 +1634,4 @@ html.lb-lock{overflow:hidden}
   .life-year--hero:not(.life-year--strip) .life-mark-link:hover .life-mark-link__go,
   .life-year--hero:not(.life-year--strip) .life-mark-link:focus-visible .life-mark-link__go{max-height:1.4em;margin:.5em 0 0}
 }
+.life-photo figcaption a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
