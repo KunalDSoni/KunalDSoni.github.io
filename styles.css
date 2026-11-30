@@ -1755,10 +1755,12 @@ html.lb-lock{overflow:hidden}
 /* AI Agents: timeline dots without year labels */
 .roles--projects .role__year:empty{min-height:1.1em}
 /* AI Agents: App and Website as a "take a closer look" - pills on the left open one at a time, the site shows on the right */
-.look{--look-g:clamp(12px,1.5vw,28px);width:calc(100vw - 2 * var(--look-g));margin:48px 0 0 calc(50% - 50vw + var(--look-g));min-height:calc(100vh - 90px);display:flex;align-items:center;transition:--look-glow .9s var(--ease)}
+.look{--look-g:clamp(12px,1.5vw,28px);width:calc(100vw - 2 * var(--look-g));margin:22px 0 0 calc(50% - 50vw + var(--look-g));display:flex;align-items:center;transition:--look-glow .9s var(--ease)}
 /* the section breaks out of the page column to use the whole screen; on wide screens the column is shifted left by its 212px phone lane */
 @media (min-width:1240px) and (hover:hover){.look{margin-left:calc(50% + 86px - 50vw + var(--look-g))}}
 html:has(.look){overflow-x:clip}
+/* AI Agents page: tighter top and bottom so the tools and the panel use the screen */
+.page__main.work-min:has(.look){padding-top:26px;padding-bottom:28px}
 .look__body{position:relative;width:100%;display:grid;grid-template-columns:36px minmax(190px,220px) minmax(0,1fr);gap:clamp(14px,1.6vw,28px);align-items:center;padding:72px clamp(16px,1.6vw,28px) clamp(40px,3.5vw,56px);border-radius:32px;background:color-mix(in srgb,var(--ink) 2.5%,var(--paper));box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 4%,transparent)}
 /* close: folds the open project back into its pill */
 .look__close{position:absolute;top:16px;right:16px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);transition:background-color .2s,opacity .2s,transform .2s}
