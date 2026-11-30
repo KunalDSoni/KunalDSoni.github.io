@@ -10,7 +10,7 @@ Personal site of Kunal D Soni - a software engineer. Life first (travel, food, b
 | --- | --- |
 | `index.html` | Home: roles at Astratech/BOTIM, Dopay, Mintoak, Novo, Pedagogy, with key results |
 | `life.html` | Travel, food, books, documentaries |
-| `startups.html`, `products.html`, `impact.html`, `case-*.html` | Redirect to the home page, as does `work.html` (old links keep working) |
+| `startups.html`, `products.html`, `impact.html`, `case-*.html` | Redirect to the home page (old links keep working); `ai-agents.html` redirects to `work.html` |
 | `404.html` | Not-found page (GitHub Pages serves it automatically) |
 | `styles.css`, `script.js` | Shared styles and scripts |
 | `assets/` | Web-optimised images, logos and MP4 videos |
