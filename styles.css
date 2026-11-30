@@ -1072,6 +1072,15 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
 .page__main:has(.life){padding-top:84px}
 .page__main:has(.life) .page__head .display{margin:8px 0 10px}
 .page__main:has(.life) .page__head .lede{margin-bottom:0}
+/* "Moments." types itself in, one letter at a time, with a caret that follows */
+.type-on{--t0:.35s;--step:.13s}
+.type-on .ch{position:relative;opacity:0;animation:type-in 1ms linear forwards;animation-delay:calc(var(--t0) + var(--i) * var(--step))}
+.type-on .ch::after{content:"";position:absolute;left:100%;top:.14em;bottom:.06em;width:.055em;margin-left:.04em;background:var(--accent);opacity:0;animation:caret-at var(--step) linear forwards;animation-delay:inherit}
+.type-on .ch:last-child::after{animation:caret-blink .55s linear 5 forwards;animation-delay:inherit}
+@keyframes type-in{to{opacity:1}}
+@keyframes caret-at{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.type-on .ch{opacity:1;animation:none}.type-on .ch::after{display:none}}
 .life{padding:8px 40px 24px}
 .life-year,.life-year--hero{padding:32px 0}
 .life-love{padding:32px 40px 8px}
