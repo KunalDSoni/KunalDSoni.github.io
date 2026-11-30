@@ -1734,17 +1734,3 @@ html.lb-lock{overflow:hidden}
 
 /* AI Agents: timeline dots without year labels */
 .roles--projects .role__year:empty{min-height:1.1em}
-
-/* Home: the timeline line is the years slider - a blue pill rides the line, the old dots become small ticks */
-.has-yearrail{position:relative}
-.has-yearrail .role__year::after{transform:scale(.6);background:color-mix(in srgb,var(--ink) 28%,var(--paper))}
-.has-yearrail .role:hover .role__year::after,.has-yearrail .role:focus-within .role__year::after{transform:scale(.8);box-shadow:0 0 0 4px var(--paper)}
-.has-yearrail .role:first-child:not(.role--edu) .role__year::before{display:none}
-.has-yearrail .role.is-current .role__year{color:var(--accent)}
-.yearrail{position:absolute;z-index:3;left:0;top:0;width:30px;height:50px;margin:-25px 0 0 -15px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--paper);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 4px var(--paper);cursor:grab;touch-action:none;transform:translate(var(--x,0),var(--y,0));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.yearrail svg{display:block}
-.yearrail:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 4px var(--paper)}
-.yearrail:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.yearrail.is-dragging{cursor:grabbing;transition:none}
-@media (max-width:760px){.yearrail{width:24px;height:40px;margin:-20px 0 0 -12px}}
-@media (prefers-reduced-motion:reduce){.yearrail{transition:none}}
