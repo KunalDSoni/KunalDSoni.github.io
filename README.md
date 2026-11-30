@@ -41,19 +41,11 @@ time-of-day script, canonical/og tags, sitemap) disappear. Run the validator loc
 npx html-validate "*.html"
 ```
 
-## Time-of-day colours
+## Light and dark mode
 
-A tiny script in each page's `<head>` sets `<html data-time="...">` from the visitor's local clock,
-and `styles.css` swaps colour tokens per value:
-
-| Time | `data-time` | Look |
-| --- | --- | --- |
-| 05:00-10:59 | `morning` | light |
-| 11:00-15:59 | `noon` | soft orange |
-| 16:00-19:59 | `evening` | warm yellow |
-| 20:00-04:59 | `night` | dark |
-
-The icon in the nav previews the other modes; a reload always goes back to the visitor's clock.
+A tiny script in each page's `<head>` sets `<html data-time="...">` from the browser's
+`prefers-color-scheme`: `night` (dark) when the browser prefers dark, otherwise `morning` (light, the default).
+`script.js` switches live if the browser theme changes. There is no manual toggle.
 
 ## Changing the site URL
 

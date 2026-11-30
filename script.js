@@ -83,62 +83,27 @@ const svcIO = new IntersectionObserver((entries) => {
 if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe(el));
 
 // ---------------------------------------------------------------------------
-// Time-of-day colour mode (the <head> script already set html[data-time])
+// Colour mode: light or dark, following the browser (the <head> script already set html[data-time])
 (function(){
   const root = document.documentElement;
-  const MODES = ['morning', 'noon', 'evening', 'night'];
-  const ICON = { morning: '☀️', noon: '🌤️', evening: '🌇', night: '🌙' };
-  const THEME_COLOR = { morning: '#ffffff', noon: '#fff3e8', evening: '#fff8db', night: '#0e1016' };
+  const THEME_COLOR = { morning: '#ffffff', night: '#0e1016' };
   // favicon follows the colour mode too: [background, letters]
-  const ICON_COLORS = { morning: ['#ffffff', '#2222EE'], noon: ['#fff3e8', '#a8380a'], evening: ['#fff8db', '#8a5300'], night: ['#0e1016', '#9aabff'] };
+  const ICON_COLORS = { morning: ['#ffffff', '#2222EE'], night: ['#0e1016', '#9aabff'] };
   const iconSvg = (bg, fg) => 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="' + bg +
     '" stroke="' + fg + '" stroke-opacity=".35" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="29" fill="' + fg + '" letter-spacing="-1">KS</text></svg>');
-  const fromClock = () => {
-    const h = new Date().getHours();
-    return h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 16 ? 'noon' : h >= 16 && h < 20 ? 'evening' : 'night';
-  };
-  // a picked mode is remembered across every page (and open tabs) until the visitor cycles back to their clock
-  const KEY = 'ks-colour-mode';
-  const load = () => { try { const v = localStorage.getItem(KEY); return MODES.includes(v) ? v : null; } catch (e) { return null; } };
-  const save = v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} };
-  let override = load();
-
-  function apply(mode){
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function apply(){
+    const mode = mq && mq.matches ? 'night' : 'morning';
     root.setAttribute('data-time', mode);
-    const chip = document.getElementById('timeChip');
-    if (chip) {
-      chip.querySelector('.time-chip__icon').textContent = ICON[mode];
-      chip.title = mode + (override ? '' : ' · follows your clock');
-      chip.setAttribute('aria-label', 'Colour mode: ' + mode + (override ? ' (picked)' : ' (follows your clock)') + '. Click to try another.');
-    }
-    const note = document.getElementById('clockNote');
-    if (note) note.textContent = override
-      ? 'you picked ' + mode + ' - tap the chip again to go back to your clock'
-      : 'it’s ' + fromClock() + ' where you are, so this page is in ' + fromClock() + ' colours';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_COLOR[mode]);
     const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
     if (icon) icon.setAttribute('href', iconSvg(...ICON_COLORS[mode]));
   }
-
-  document.getElementById('timeChip')?.addEventListener('click', () => {
-    const current = override || fromClock();
-    const next = MODES[(MODES.indexOf(current) + 1) % MODES.length];
-    // after cycling through every mode, return to following the clock
-    override = next === fromClock() ? null : next;
-    save(override);
-    apply(override || fromClock());
-  });
-
-  // a pick made in another tab applies here too
-  window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) { override = load(); apply(override || fromClock()); } });
-  // pages restored from the back/forward cache pick up a change made elsewhere
-  window.addEventListener('pageshow', e => { if (e.persisted) { override = load(); apply(override || fromClock()); } });
-
-  apply(override || fromClock());
-  // keep following the clock if the tab stays open across a boundary
-  setInterval(() => { if (!override && root.getAttribute('data-time') !== fromClock()) apply(fromClock()); }, 60000);
+  apply();
+  // switch live when the browser / OS theme changes
+  if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
 })();
 
 // ---------------------------------------------------------------------------
