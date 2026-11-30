@@ -1056,6 +1056,17 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
 .page__main:has(.life){padding-top:84px}
 .page__main:has(.life) .page__head .display{margin:8px 0 10px}
 .page__main:has(.life) .page__head .lede{margin-bottom:0}
+/* Moments scrubber - a tick ruler under the title (after openclaw.ai's integrations bar) */
+.moments-scrubber{display:grid;grid-template-columns:repeat(72,1fr);align-items:center;gap:6px;height:34px;padding:0 36px;margin:28px auto 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);
+  cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.moments-scrubber:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.moments-scrubber span{display:block;width:1px;height:8px;justify-self:center;background:color-mix(in srgb,var(--muted) 30%,transparent);opacity:.72;transition:height .22s,background .22s,opacity .22s}
+.moments-scrubber span.major{height:10px;background:color-mix(in srgb,var(--muted) 42%,transparent)}
+.moments-scrubber span.near{height:14px;opacity:.9;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.moments-scrubber span.on{height:20px;opacity:1;background:var(--ink)}
+.moments-scrubber.is-dragging span.on{height:22px}
+@media (max-width:720px){.moments-scrubber{gap:4px;height:30px;padding:0 18px}}
 /* "Moments." types itself in, one letter at a time, with a caret that follows */
 .type-on{--t0:.35s;--step:.13s}
 .type-on .ch{position:relative;opacity:0;animation:type-in 1ms linear forwards;animation-delay:calc(var(--t0) + var(--i) * var(--step))}
