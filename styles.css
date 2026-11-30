@@ -1671,3 +1671,15 @@ html.lb-lock{overflow:hidden}
 .story-link:hover,.story-link:focus-visible{transform:translateY(-2px);color:var(--accent);border-color:currentColor}
 .story-link:hover .story-link__go,.story-link:focus-visible .story-link__go{opacity:1;transform:translate(-50%,-3px)}
 @media (prefers-reduced-motion:reduce){.story-link,.story-link__go{transition:none}}
+
+/* The New Yorker at 100: the title wordmark, its letters in the theme's ink and "100" in its own red, so it reads in every colour mode */
+.logo-new-yorker-100{position:relative;display:inline-block;width:min(100%,260px);aspect-ratio:1869/150;--ny-red:#c33631}
+[data-time="night"] .logo-new-yorker-100{--ny-red:#ff5a4f}
+.logo-new-yorker-100 > span{position:absolute;inset:0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.logo-new-yorker-100__ink{--logo:url(assets/new-yorker-at-100-ink.png);background-color:var(--ink)}
+.logo-new-yorker-100__red{--logo:url(assets/new-yorker-at-100-red.png);background-color:var(--ny-red)}
+/* The New Yorker at 100: the Netflix poster fills the card, framed on its title */
+.docu__poster:has(.docu__poster-img){padding:0}
+.docu__poster-img{position:absolute;inset:0;object-position:center 68%;transform:scale(1.02);transition:transform .6s var(--ease),filter .4s}
+.docu:hover .docu__poster-img{transform:scale(1.06);filter:brightness(.85)}
+.docu__poster:has(.docu__poster-img) .docu__btn{right:6cqw;left:auto;top:6cqw;margin:0}
