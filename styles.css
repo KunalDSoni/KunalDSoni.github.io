@@ -1113,6 +1113,8 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
   .life-year--hero .books-cards{margin:0;padding:0;max-width:none}
   .life-year--hero .travel-videos[style*="repeat(2"]{max-width:640px!important}
   .life-year--hero .travel-videos--single{max-width:560px}
+  /* sections without a heading keep their photos in the photo column */
+  .life-year--hero:not(:has(> .life-year__head)) > *{grid-column:2}
   .life-year--hero .books-cards{grid-template-columns:repeat(4,1fr);max-width:none}
   .life-year--hero .books-cards .life-photo--book:nth-child(7):nth-last-child(1){grid-column:auto}
   .life-love{max-width:1180px}
