@@ -952,17 +952,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (max-width:760px){.hero__open{font-size:15px;line-height:1.6}}
 
 /* =====================================================================
-   Time-of-day themes - set on <html data-time="..."> from the visitor's clock
-   morning 05-11 light · noon 11-16 soft orange · evening 16-20 warm yellow · night 20-05 dark
+   Colour mode - <html data-time="..."> follows the browser: morning = light (default), night = dark
    ===================================================================== */
-html[data-time="noon"]{
-  --paper:#fff3e8;--surface:#fffaf4;--frame:#fffdf9;--cream:#ffd8bd;--glow:rgba(255,190,140,.45);
-  --accent:#a8380a;--script:#a8380a;--foot:#a8380a;--muted:#6a5649;--line:rgba(120,60,10,.14);
-}
-html[data-time="evening"]{
-  --paper:#fff8db;--surface:#fffcee;--frame:#fffef7;--cream:#ffe9a0;--glow:rgba(255,214,102,.45);
-  --accent:#8a5300;--script:#8a5300;--foot:#8a5300;--muted:#6b5d40;--line:rgba(110,80,0,.16);
-}
 html[data-time="night"]{
   --ink:#ecebe6;--paper:#0e1016;--surface:#171a23;--frame:#e9e7e1;--cream:#1d2130;--glow:rgba(120,140,255,.18);
   --accent:#9aabff;--script:#b3beff;--foot:#171a23;--muted:#a0a5b1;--line:rgba(255,255,255,.12);
@@ -974,12 +965,6 @@ html[data-time="night"] .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 html[data-time="night"] .life-photo__frame,html[data-time="night"] .beyond__photos img{box-shadow:0 10px 30px rgba(0,0,0,.55)}
 html[data-time="night"] .svc__logo{background:#f2f1ec;border-radius:10px;padding:6px 10px}
 
-/* Time chip in the nav */
-.time-chip{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:28px;padding:0;border-radius:50%;
-  border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px 'Archivo',sans-serif;cursor:pointer;
-  transition:transform .25s var(--ease),background-color .8s var(--ease)}
-.time-chip:hover{transform:translateY(-2px)}
-.time-chip__icon{font-size:19px;line-height:1}
 .nav__links--right{margin-left:auto}
 
 /* Home: creative hero */
@@ -1009,8 +994,7 @@ html[data-time="night"] .svc__logo{background:#f2f1ec;border-radius:10px;padding
   .postcards{grid-template-columns:repeat(2,1fr);gap:40px 28px}
 }
 @media (max-width:760px){
-  .time-chip{order:1;margin-left:auto;width:36px;height:36px}
-  .nav__toggle{order:2;margin-left:6px}
+  .nav__toggle{order:2;margin-left:auto}
   .nav__links{order:3}
   .nav__links--right{margin-left:0}
   .postcards{padding:20px 20px 70px;gap:32px 18px}
@@ -1227,9 +1211,6 @@ body > main{flex:1 0 auto}
 @media (max-width:760px){.journey-head{padding-top:40px}}
 .journey{padding-top:32px}
 /* Colour-mode button: just the icon, no circle */
-.time-chip{border:0;background:transparent;box-shadow:none;width:auto;height:auto;padding:4px}
-.time-chip:hover{transform:none;opacity:.75}
-@media (max-width:760px){.time-chip{width:auto;height:auto;padding:4px}}
 .year--empty{padding:8px 0}
 .year--empty::after{top:16px}
 
