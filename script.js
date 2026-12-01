@@ -96,7 +96,7 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
     '" stroke="' + fg + '" stroke-opacity=".35" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="29" fill="' + fg + '" letter-spacing="-1">KS</text></svg>');
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   const saved = () => { try { const m = localStorage.getItem(KEY); return m === 'night' || m === 'morning' ? m : null; } catch (e) { return null; } };
-  let buttons = [];
+  let btn = null;
   function apply(){
     const mode = saved() || (mq && mq.matches ? 'night' : 'morning');
     root.setAttribute('data-time', mode);
@@ -104,24 +104,27 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
     if (meta) meta.setAttribute('content', THEME_COLOR[mode]);
     const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
     if (icon) icon.setAttribute('href', iconSvg(...ICON_COLORS[mode]));
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    // one button: it shows where a click takes you - the moon in light mode, the sun in dark mode
+    if (btn) {
+      const next = mode === 'night' ? 'morning' : 'night';
+      btn.dataset.next = next;
+      btn.innerHTML = next === 'night' ? MOON : SUN;
+      const label = next === 'night' ? 'Switch to dark mode' : 'Switch to light mode';
+      btn.setAttribute('aria-label', label); btn.title = label;
+    }
   }
-  // the switch: two small symbols in a pill, the current mode filled in
+  // the switch: one round button with a sun or a moon
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
   const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';
-  const sw = document.createElement('div');
-  sw.className = 'mode-switch';
-  sw.setAttribute('role', 'group');
-  sw.setAttribute('aria-label', 'Colour mode');
-  sw.innerHTML = '<button type="button" class="mode-switch__btn" data-mode="morning" aria-label="Light mode" title="Light mode">' + SUN + '</button>' +
-                 '<button type="button" class="mode-switch__btn" data-mode="night" aria-label="Dark mode" title="Dark mode">' + MOON + '</button>';
+  btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'mode-switch';
   // it lives in the header's right corner, after the menu (a page without the header gets it in the bottom-right corner)
-  (document.getElementById('nav') || document.body).appendChild(sw);
-  buttons = Array.from(sw.querySelectorAll('button'));
-  buttons.forEach(b => b.addEventListener('click', () => {
-    try { localStorage.setItem(KEY, b.dataset.mode); } catch (e) {}
+  (document.getElementById('nav') || document.body).appendChild(btn);
+  btn.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, btn.dataset.next); } catch (e) {}
     apply();
-  }));
+  });
   apply();
   // with no pick, switch live when the browser / OS theme changes
   if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
