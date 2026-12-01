@@ -768,3 +768,23 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   const step = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(step, 110); };
   setTimeout(step, 500);
 })();
+
+
+// ---------------------------------------------------------------------------
+// Hero intro: "250" counts up from 0 shortly after the page opens (reduced motion: it just shows 250)
+(function(){
+  const el = document.querySelector('.count[data-to]');
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = +el.dataset.to, dur = 1400;
+  el.textContent = '0';
+  setTimeout(() => {
+    const t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, 600);
+})();
