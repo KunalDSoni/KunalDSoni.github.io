@@ -1917,7 +1917,7 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 @media (max-width:760px){.shout__head{margin-bottom:32px}.say--card{padding:20px}}
 
 /* Home: Education as a row of tall cards on a dotted field - crest on top, degree at the bottom; the card lifts and shows its domain on hover */
-.edu{list-style:none;margin:0;padding:40px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+.edu{list-style:none;margin:0;padding:40px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.2px);background-size:14px 14px}
 .edu__item{display:flex}
 .edu__card{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:300px;padding:32px 28px;
@@ -1942,7 +1942,7 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 @media (prefers-reduced-motion:reduce){.edu__card,.edu__logo,.edu__go{transition:none}}
 
 /* ===== Terminal character, site-wide (inspired by openclaw.ai): monospace uppercase labels,
-   a dotted grid on the page, dashed card edges and an ASCII field behind the top of each page.
+   a dotted grid on the page and dashed card edges.
    Colours stay the site's own (blue accent, neutral greys). ===== */
 :root{--mono:ui-monospace,'SF Mono','Fira Code','JetBrains Mono',Menlo,Consolas,monospace;--dash:color-mix(in srgb,var(--ink) 18%,transparent)}
 
@@ -1973,14 +1973,52 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 .shout__title::after{content:"_";font-family:var(--mono);font-weight:400;color:var(--accent);margin-left:.08em;animation:caret 1.1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 
-/* ASCII field (built by script.js): sits behind the top of the page and fades out */
-.ascii-field{position:absolute;z-index:-1;top:0;left:0;right:0;height:520px;overflow:hidden;pointer-events:none;
-  margin:0;font:11px/12px var(--mono);white-space:pre;text-align:center;color:color-mix(in srgb,var(--accent) 22%,transparent);
-  -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
 body{position:relative;isolation:isolate}
 @media (prefers-reduced-motion:reduce){.shout__title::after{animation:none}}
-@media (max-width:760px){.ascii-field{height:360px;font-size:9px;line-height:10px}}
 
 /* Type, like openclaw.ai: Switzer at 400 for text and 600 with tight tracking for headings */
 body{font-weight:400}
 h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Switzer',sans-serif;font-weight:600;letter-spacing:-.02em}
+@media (min-width:761px) and (max-width:1100px){.edu{grid-template-columns:repeat(2,minmax(0,1fr))}.edu__item:nth-child(3) .edu__card{margin-left:0}.edu__item:nth-child(n+3) .edu__card{margin-top:-1px}}
+/* Education: the domain drops in under the degree (inside the card), so a long one never covers the crest */
+.edu__card{justify-content:flex-start}
+.edu__text{margin-top:auto}
+.edu__go{position:static;margin-top:-44px;font-size:11.5px;line-height:1.4;overflow-wrap:anywhere}
+.edu__card:hover .edu__go,.edu__card:focus-visible .edu__go{transform:translateY(0)}
+
+/* Home intro (Sakana-style): the plain page with small accent strokes swimming in loose schools behind a centred intro;
+   they part around the cursor. The area breaks out of the column so the schools can swim edge to edge. */
+.swim{--g:clamp(12px,1.5vw,28px);position:relative;isolation:isolate;overflow:hidden;
+  width:calc(100vw - 2 * var(--g));margin:0 0 40px calc(50% - 50vw + var(--g));
+  min-height:clamp(340px,52vh,520px);display:grid;place-items:center;text-align:center}
+@media (min-width:1240px) and (hover:hover){.swim{margin-left:calc(50% + 86px - 50vw + var(--g))}}
+html:has(.swim){overflow-x:clip}
+.swim__canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.swim__inner{padding:24px 16px;max-width:1120px}
+.swim__title{margin:0 0 16px;font-size:clamp(34px,4.4vw,60px);line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.work-min__intro.swim__intro{margin:0 auto;max-width:560px;white-space:normal;font-size:clamp(16px,1.3vw,18px);line-height:1.55;font-weight:400;color:var(--muted)}
+.swim__title,.swim__intro{text-shadow:0 0 18px var(--paper),0 0 6px var(--paper)}
+@media (max-width:760px){.swim{min-height:360px}}
+
+/* Home intro buttons (openclaw.ai style): monospace, one solid in the accent, the rest outlined; each jumps to a section */
+.swim__inner{pointer-events:none}
+.swim__actions{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:104px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;
+  font:700 14px/1 var(--mono);letter-spacing:0;color:var(--ink);text-decoration:none;white-space:nowrap;
+  background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+  transition:transform .25s var(--ease),border-color .25s,background-color .25s,color .25s}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.cta--solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta--solid:hover,.cta--solid:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 86%,#000)}
+[data-time="night"] .cta--solid{color:#0e1016}
+@media (max-width:760px){.swim__actions{gap:10px}.cta{min-height:42px;padding:0 16px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+/* Home: the intro fills the first screen under the header; the roles start only after a scroll */
+.page__main.work-min:has(.swim){padding-top:0}
+.swim{min-height:calc(100vh - var(--nav-h,81px));min-height:calc(100svh - var(--nav-h,81px));margin-bottom:48px}
+/* Home header has no links (Life and Work live in the intro buttons): a calm bar with the name centred,
+   no rule under it until the page is scrolled */
+.nav--home{height:64px;min-height:64px;padding:0;border-bottom:1px solid transparent}
+.nav--home .logo{top:50%;transform:translate(-50%,-50%)}
+.nav--home.scrolled{border-bottom:1px dashed var(--dash)}
+@media (max-width:760px){.nav--home{height:64px;min-height:64px}.nav--home .logo{top:50%}}

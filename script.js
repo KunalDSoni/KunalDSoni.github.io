@@ -606,28 +606,120 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   });
 })();
 
-// ASCII field behind the top of each page: concentric rings of characters, drawn once
+
+// Home intro swim (Sakana-style): a few schools of tiny outlined fish that flock - they keep apart, line up
+// with their neighbours and drift together - and turn away from the cursor. One fish is drawn in the accent.
+// Animates only while on screen; reduced motion draws one still frame.
 (function () {
-  if (document.querySelector('.ascii-field')) return;
-  const chars = '    .:-=+';
-  const cols = 220, rows = 44;
-  const cx = cols / 2, cy = -6;
-  let out = '';
-  for (let y = 0; y < rows; y++) {
-    let line = '';
-    for (let x = 0; x < cols; x++) {
-      const dx = (x - cx) / 2.1, dy = y - cy;
-      const d = Math.sqrt(dx * dx + dy * dy);
-      const ring = Math.abs(Math.sin(d / 3.2));
-      const fade = Math.max(0, 1 - Math.abs(dx) / 60);
-      const v = Math.pow(ring, 3) * (1 - fade) * (1 - y / rows);
-      line += chars[Math.min(chars.length - 1, Math.floor(v * chars.length))];
+  const canvas = document.querySelector('.swim__canvas');
+  if (!canvas) return;
+  const area = canvas.parentElement;
+  const ctx = canvas.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, fish = [], raf = 0, visible = true;
+  const mouse = { x: -9999, y: -9999 };
+  let ink = 'rgb(120,120,128)', paper = '#fff', accent = 'rgb(34,34,238)';
+  (function readColours() {
+    const cs = getComputedStyle(document.documentElement);
+    const probe = document.createElement('span'); area.appendChild(probe);
+    const col = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+    ink = col('var(--muted)'); accent = col('var(--accent)'); paper = col('var(--paper)'); probe.remove();
+  })();
+
+  // the intro fills the screen below the header, so measure the header
+  const nav = document.getElementById('nav');
+  const setNav = () => nav && document.documentElement.style.setProperty('--nav-h', nav.getBoundingClientRect().height + 'px');
+  setNav();
+  const MAX = 1.6, MIN = 0.7, VIEW = 46, SEP = 14;
+  let box = null;   // the title and intro: schools swim around it, not under it
+  function resize() {
+    const r = area.getBoundingClientRect();
+    const inner = area.querySelector('.swim__inner');
+    if (inner) { const q = inner.getBoundingClientRect(); box = { l: q.left - r.left - 24, r: q.right - r.left + 24, t: q.top - r.top - 18, b: q.bottom - r.top + 18 }; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const schools = w < 700 ? 2 : 4, per = w < 700 ? 34 : 46;
+    fish = [];
+    for (let s = 0; s < schools; s++) {
+      const cx = Math.random() * w, cy = Math.random() * h, a = Math.random() * 6.28;
+      for (let i = 0; i < per; i++) fish.push({
+        x: cx + (Math.random() - 0.5) * 80, y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(a) + (Math.random() - 0.5) * 0.3, vy: Math.sin(a) + (Math.random() - 0.5) * 0.3,
+        size: 0.85 + Math.random() * 0.35, tail: Math.random() * 6.28, lead: false
+      });
     }
-    out += line + '\n';
+    fish[0].lead = true;
   }
-  const pre = document.createElement('pre');
-  pre.className = 'ascii-field';
-  pre.setAttribute('aria-hidden', 'true');
-  pre.textContent = out;
-  document.body.prepend(pre);
+  function drawFish(f) {
+    const ang = Math.atan2(f.vy, f.vx), s = 4.2 * f.size;
+    const flick = Math.sin(f.tail) * 0.35;
+    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.moveTo(s * 1.6, 0);                                   // nose
+    ctx.quadraticCurveTo(s * 0.6, -s * 0.9, -s * 0.9, 0);     // back
+    ctx.quadraticCurveTo(s * 0.6, s * 0.9, s * 1.6, 0);       // belly
+    ctx.moveTo(-s * 0.9, 0);                                  // tail fin
+    ctx.lineTo(-s * 1.9, -s * (0.75 - flick));
+    ctx.lineTo(-s * 1.7, 0);
+    ctx.lineTo(-s * 1.9, s * (0.75 + flick));
+    ctx.closePath();
+    ctx.fillStyle = paper; ctx.fill();
+    ctx.strokeStyle = f.lead ? accent : ink; ctx.lineWidth = f.lead ? 1.3 : 0.9;
+    ctx.globalAlpha = f.lead ? 1 : 0.7; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  function step() {
+    // a coarse grid so each fish only looks at nearby fish
+    const cell = VIEW, cols = Math.ceil(w / cell) + 1, grid = new Map();
+    for (const f of fish) { const k = ((f.y / cell) | 0) * cols + ((f.x / cell) | 0); (grid.get(k) || grid.set(k, []).get(k)).push(f); }
+    for (const f of fish) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      const gx = (f.x / cell) | 0, gy = (f.y / cell) | 0;
+      for (let y = gy - 1; y <= gy + 1; y++) for (let x = gx - 1; x <= gx + 1; x++) {
+        const list = grid.get(y * cols + x); if (!list) continue;
+        for (const o of list) {
+          if (o === f) continue;
+          const dx = o.x - f.x, dy = o.y - f.y, d2 = dx * dx + dy * dy;
+          if (d2 > VIEW * VIEW) continue;
+          ax += o.vx; ay += o.vy; cx += o.x; cy += o.y; n++;
+          if (d2 < SEP * SEP) { const d = Math.sqrt(d2) || 1; sx -= dx / d / d; sy -= dy / d / d; }
+        }
+      }
+      if (n) {
+        f.vx += (ax / n - f.vx) * 0.05 + (cx / n - f.x) * 0.0012 + sx * 1.4;
+        f.vy += (ay / n - f.vy) * 0.05 + (cy / n - f.y) * 0.0012 + sy * 1.4;
+      }
+      // gentle wander and a soft push back from the edges
+      const wa = Math.sin(performance.now() * 0.0004 + f.tail) * 0.02;
+      f.vx += -f.vy * wa; f.vy += f.vx * wa;
+      const m = 60;
+      if (f.x < m) f.vx += 0.04; if (f.x > w - m) f.vx -= 0.04;
+      if (f.y < m) f.vy += 0.04; if (f.y > h - m) f.vy -= 0.04;
+      if (box && f.x > box.l && f.x < box.r && f.y > box.t && f.y < box.b) {
+        const mx = (box.l + box.r) / 2, my = (box.t + box.b) / 2;
+        f.vx += (f.x - mx) / (box.r - box.l) * 0.5; f.vy += (f.y - my) / (box.b - box.t) * 0.9;
+      }
+      const dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 110 * 110) { const d = Math.sqrt(d2) || 1; f.vx += dx / d * 0.35; f.vy += dy / d * 0.35; }
+      const sp = Math.hypot(f.vx, f.vy) || 1, cl = Math.min(MAX, Math.max(MIN, sp));
+      f.vx = f.vx / sp * cl; f.vy = f.vy / sp * cl;
+      f.x += f.vx; f.y += f.vy;
+      f.tail += 0.18 + sp * 0.08;
+    }
+    ctx.clearRect(0, 0, w, h);
+    for (const f of fish) drawFish(f);
+  }
+  function loop() { step(); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!raf && !still) raf = requestAnimationFrame(loop); }
+  function settle() { for (let i = 0; i < 200; i++) step(); }
+
+  resize(); settle();
+  if (!still) start();
+  let rt; window.addEventListener('resize', () => { setNav(); clearTimeout(rt); rt = setTimeout(() => { resize(); settle(); }, 150); });
+  area.addEventListener('pointermove', e => { const r = area.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  area.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(area);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });
 })();
