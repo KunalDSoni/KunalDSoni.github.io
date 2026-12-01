@@ -2131,11 +2131,53 @@ html:has(.swim){overflow-x:clip}
 @media (max-width:900px){.nav .mode-switch{top:10px;right:24px;transform:none}}
 @media (prefers-reduced-motion:reduce){.mode-switch__btn,.mode-switch__btn svg{transition:none}}
 
-/* Hero headline, agent-style: "Fintech" in monospace accent that decodes out of random glyphs, and {code} typed in, braces and a blinking cursor */
+/* Hero headline, code-style: "Fintech" in monospace accent, and {code} typed in with braces and a blinking cursor */
 .glitch-word{font-family:var(--mono);font-weight:700;letter-spacing:-.05em;color:var(--accent);white-space:nowrap;font-size:.94em}
-.glitch-word .g{opacity:.45}
 .code-word{font:inherit;font-family:var(--mono);font-weight:600;font-size:.9em;letter-spacing:-.04em;white-space:nowrap;background:none;padding:0;color:var(--ink)}
 .code-word__brace{color:var(--accent);font-weight:500}
 .code-word__text{display:inline}
 .code-word::after{content:"";display:inline-block;width:.09em;height:.82em;margin-left:.06em;vertical-align:-.06em;background:var(--accent);animation:caret 1.1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.code-word::after{animation:none}}
+
+/* Hero: a quiet next line under the intro that leads to About */
+.swim__more{margin:14px 0 0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;text-shadow:0 0 18px var(--paper),0 0 6px var(--paper)}
+.swim__more-link{display:inline-flex;align-items:baseline;gap:6px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);transition:color .2s,border-color .2s}
+.swim__more-link:hover,.swim__more-link:focus-visible{color:var(--accent);border-color:currentColor}
+.swim__more-go{display:inline-block;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.swim__more-link:hover .swim__more-go,.swim__more-link:focus-visible .swim__more-go{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.swim__more-go{transition:none}}
+
+
+
+/* Hero: my name in the accent, on its own line at the left edge of the headline (the headline block stays centred) */
+.swim__name{color:var(--accent)}
+.swim__title{display:table;margin-left:auto;margin-right:auto;text-align:left}
+
+/* Hero headline, calmer: smaller, lighter, more air between lines; the code words drop to a regular weight */
+.swim__title{font-size:clamp(24px,2.6vw,34px);font-weight:500;line-height:1.35;letter-spacing:-.015em;margin-bottom:20px}
+.swim__title .glitch-word{font-weight:500;letter-spacing:-.03em}
+.swim__title .code-word{font-weight:500;letter-spacing:-.03em}
+.swim__title .code-word__brace{font-weight:400}
+
+/* Hero on the left: headline, intro and link start at the same left edge as the logo in the header */
+.swim{text-align:left;place-items:center start}
+.swim__inner{box-sizing:content-box;max-width:none;padding-left:calc(max(56px,(100vw - var(--maxw)) / 2 + 40px) - var(--g));padding-right:16px}
+.swim__title{margin-left:0;margin-right:0}
+.work-min__intro.swim__intro{margin:0;max-width:560px}
+@media (max-width:1100px){.swim__inner{padding-left:calc(32px - var(--g))}}
+@media (max-width:900px){.swim__inner{padding-left:calc(24px - var(--g))}}
+
+/* Intro: Ahmedabad's UNESCO tag - a small monospace chip beside the city, lifting on hover */
+.heritage-tag{display:inline-block;vertical-align:1px;margin:0 .15em;padding:1px 6px;border:1px solid var(--line);border-radius:3px;
+  font:600 10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;text-shadow:none;background:var(--paper);
+  transition:color .2s,border-color .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.heritage-tag:hover,.heritage-tag:focus-visible{color:var(--accent);border-color:currentColor;transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.heritage-tag{transition:none}}
+
+/* Hero: "edtech" in the same code style as "fintechs", in orange (Pedagogy's colour) */
+.glitch-word--edtech{color:#d95f1e}
+[data-time="night"] .glitch-word--edtech{color:#ff8a4c}
+
+/* Hero headline: each of its three lines always stays on one line ("from scratch." never drops); on phones the type scales with the screen so the longest line fits */
+.swim__title{white-space:nowrap}
+@media (max-width:760px){.swim__title{font-size:4.9vw}}

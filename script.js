@@ -755,37 +755,13 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 })();
 
 // ---------------------------------------------------------------------------
-// Hero headline, agent-style: "Fintech" decodes out of random code glyphs, then {code} types itself in.
-// Hovering "Fintech" runs the decode again. Reduced motion: both simply show.
+// Hero headline: {code} types itself in after a short pause ("Fintech" stays still). Reduced motion: it simply shows.
 (function(){
-  const word = document.querySelector('.glitch-word');
   const code = document.querySelector('.code-word__text');
-  if (!word || !code) return;
+  if (!code) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const GLYPHS = '01/{}[]#$%*+=_:;~^|';   // no < > & - they go into innerHTML
-  const rand = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-  let running = false;
-  function decode(done){
-    if (running) return; running = true;
-    const target = word.dataset.word; let frame = 0;
-    const step = () => {
-      const settled = Math.floor(frame / 3);   // one more real letter every 3 frames
-      let html = '';
-      for (let i = 0; i < target.length; i++) html += i < settled ? target[i] : '<span class="g">' + rand() + '</span>';
-      word.innerHTML = html;
-      frame++;
-      if (settled < target.length) setTimeout(step, 40);
-      else { word.textContent = target; running = false; if (done) done(); }
-    };
-    step();
-  }
-  function type(){
-    const target = code.dataset.word; let i = 0;
-    code.textContent = '';
-    const step = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(step, 110); };
-    setTimeout(step, 250);
-  }
+  const target = code.dataset.word; let i = 0;
   code.textContent = '';
-  decode(type);
-  word.addEventListener('mouseenter', () => decode());
+  const step = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(step, 110); };
+  setTimeout(step, 500);
 })();
