@@ -5,6 +5,6 @@
 
 ## Pages
 
-- [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM Ultra), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results
+- [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results
 - [About](https://kunaldsoni.github.io/about.html): Travel, food, books, and documentaries
 - [Built solo, with AI](https://kunaldsoni.github.io/lab.html): AI agents and products built, with links to each live site or GitHub repo

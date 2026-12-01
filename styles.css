@@ -2200,3 +2200,6 @@ main:has(> .closing:last-child){padding-bottom:0}
 
 /* Intro: "250+" in the same blue monospace as fintechs / edtech (own class name - .stat is taken elsewhere) */
 .intro-stat{font-family:var(--mono);font-weight:600;font-size:.95em;letter-spacing:-.02em;color:var(--accent)}
+
+/* Intro: just the first letters of Product, Quality, Release and War in blue */
+.initial{color:var(--accent);font-weight:600}
