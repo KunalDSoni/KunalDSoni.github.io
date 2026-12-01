@@ -52,6 +52,9 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Switzer',sans-ser
 .nav.scrolled{background:color-mix(in srgb, var(--paper) 90%, transparent);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
 .nav.scrolled .btn--light{background:var(--ink);color:#fff}
 .logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700;letter-spacing:-.02em;font-size:20px;line-height:1}
+.logo__mark{display:block;height:28px;width:auto;fill:currentColor}
+.logo__mark-d{fill:#0a3fd6}
+html[data-time="night"] .logo__mark-d,.nav--dark .logo__mark-d{fill:#6e8fff}
 .logo__note{display:inline-flex;flex-direction:column;align-items:center;font-family:'Switzer',sans-serif;font-weight:600;font-size:18px;letter-spacing:0;color:var(--script);transform:rotate(-3deg);transform-origin:left center;line-height:1;margin-left:4px;margin-top:2px}
 .logo__note-row{white-space:nowrap;line-height:1.05;display:inline-flex;align-items:baseline}
 .logo__note-row--indent{padding-bottom:2px}
