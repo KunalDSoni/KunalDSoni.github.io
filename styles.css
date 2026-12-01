@@ -302,6 +302,9 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Archivo',sans-ser
 .nav--solid.scrolled{border-bottom-color:var(--line)}
 .nav--solid .nav__links a.active{font-weight:800}
 .nav__links a.nav__pixel,.nav--solid .nav__links a.nav__pixel.active{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;font-size:.8em;letter-spacing:0}
+.nav__links a.nav__pixel::after{content:"";display:inline-block;width:.6em;height:1em;margin-left:.2em;vertical-align:-.12em;background:currentColor;animation:pixel-blink 1.06s steps(1,end) infinite}
+@keyframes pixel-blink{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.nav__links a.nav__pixel::after{animation:none}}
 .page{padding-top:0}
 .page__main{max-width:var(--maxw);margin:0 auto;padding:140px 40px 80px}
 .page__head{max-width:1000px;margin:0 auto;padding-bottom:0;position:relative;text-align:center}
