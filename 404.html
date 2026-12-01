@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex">
 <meta name="author" content="Kunal D Soni">
 <meta name="theme-color" content="#0b48f0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=kds1" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=kds1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=kds1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kunal D Soni">
 <meta property="og:title" content="Page not found - Kunal D Soni">
@@ -26,31 +26,22 @@
 <meta name="twitter:description" content="Page not found.">
 <meta name="twitter:image" content="https://kunaldsoni.github.io/og-image.png">
 <link rel="preload" href="assets/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=babb0ed1">
+<link rel="stylesheet" href="styles.css?v=1f036225">
 <script>
-  /* Colour mode follows the browser: dark when it prefers dark, light otherwise */
-  (function(){var d=false;try{d=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
-  document.documentElement.setAttribute('data-time',d?'night':'morning')})();
+  /* Colour mode: the visitor's own pick (sun/moon switch) wins; otherwise follow the browser */
+  (function(){var d=false,m=null;try{m=localStorage.getItem('kds-mode')}catch(e){}
+  if(m!=='night'&&m!=='morning'){try{d=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}m=d?'night':'morning'}
+  document.documentElement.setAttribute('data-time',m)})();
 </script>
 </head>
 <body class="page">
 
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav nav--solid" id="nav">
+<header class="nav nav--solid nav--home" id="nav">
   <a class="logo" href="./" aria-label="Kunal D Soni, home">
     <svg class="logo__mark" viewBox="0 0 84 48" width="49" height="28" aria-hidden="true" focusable="false"><path d="M0 0H20L6 24L20 48H0Z"/><path class="logo__mark-d" d="M26 0H28A24 24 0 0 1 28 48H26Z"/><path d="M72 0A12 12 0 0 0 72 24Z"/><path d="M72 24A12 12 0 0 1 72 48Z"/></svg>
   </a>
-  <button type="button" class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLeft">
-    <span></span><span></span><span></span>
-  </button>
-  <nav class="nav__links nav__links--left" id="navLeft" aria-label="Main">
-    <span class="has-submenu has-submenu--left">
-      <a href="life.html">Life</a>
-    </span>
-    <span class="has-submenu has-submenu--left nav__item--right">
-      <a class="nav__pixel" href="work.html">Work</a>
-    </span>
-  </nav>
+  <nav class="nav__menu" aria-label="Main"><a class="nav__link" href="./#work">Work</a><a class="nav__link" href="./#stack-head">Stack</a><a class="nav__link" href="./#recommendations">References</a><a class="nav__link" href="./#education">Education</a><a class="nav__link" href="work.html">Lab</a><a class="nav__link" href="life.html">About</a></nav>
 </header>
 
 <main class="page__main" id="main">
@@ -77,6 +68,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=4bb816d2"></script>
+<script src="script.js?v=67b230c9"></script>
 </body>
 </html>

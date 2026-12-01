@@ -83,9 +83,11 @@ const svcIO = new IntersectionObserver((entries) => {
 if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe(el));
 
 // ---------------------------------------------------------------------------
-// Colour mode: light or dark, following the browser (the <head> script already set html[data-time])
+// Colour mode: light or dark. A sun/moon switch in the header's right corner lets the visitor pick;
+// the pick is remembered. With no pick, the site follows the browser (the <head> script already set html[data-time])
 (function(){
   const root = document.documentElement;
+  const KEY = 'kds-mode';
   const THEME_COLOR = { morning: '#ffffff', night: '#0e1016' };
   // favicon follows the colour mode too: [background, letters]
   const ICON_COLORS = { morning: ['#ffffff', '#2222EE'], night: ['#0e1016', '#9aabff'] };
@@ -93,16 +95,35 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="' + bg +
     '" stroke="' + fg + '" stroke-opacity=".35" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="29" fill="' + fg + '" letter-spacing="-1">KS</text></svg>');
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const saved = () => { try { const m = localStorage.getItem(KEY); return m === 'night' || m === 'morning' ? m : null; } catch (e) { return null; } };
+  let buttons = [];
   function apply(){
-    const mode = mq && mq.matches ? 'night' : 'morning';
+    const mode = saved() || (mq && mq.matches ? 'night' : 'morning');
     root.setAttribute('data-time', mode);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_COLOR[mode]);
     const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
     if (icon) icon.setAttribute('href', iconSvg(...ICON_COLORS[mode]));
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   }
+  // the switch: two small symbols in a pill, the current mode filled in
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';
+  const sw = document.createElement('div');
+  sw.className = 'mode-switch';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Colour mode');
+  sw.innerHTML = '<button type="button" class="mode-switch__btn" data-mode="morning" aria-label="Light mode" title="Light mode">' + SUN + '</button>' +
+                 '<button type="button" class="mode-switch__btn" data-mode="night" aria-label="Dark mode" title="Dark mode">' + MOON + '</button>';
+  // it lives in the header's right corner, after the menu (a page without the header gets it in the bottom-right corner)
+  (document.getElementById('nav') || document.body).appendChild(sw);
+  buttons = Array.from(sw.querySelectorAll('button'));
+  buttons.forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, b.dataset.mode); } catch (e) {}
+    apply();
+  }));
   apply();
-  // switch live when the browser / OS theme changes
+  // with no pick, switch live when the browser / OS theme changes
   if (mq) (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
 })();
 
@@ -722,4 +743,49 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   area.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(area);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });
+})();
+
+// KDS mark: the hover flip is pure CSS; this plays the same flip on every page load and reload
+(function(){
+  const logo = document.querySelector('.logo');
+  if (!logo || !logo.querySelector('.logo__mark')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  logo.classList.add('is-intro');
+  setTimeout(() => logo.classList.remove('is-intro'), 2200);
+})();
+
+// ---------------------------------------------------------------------------
+// Hero headline, agent-style: "Fintech" decodes out of random code glyphs, then {code} types itself in.
+// Hovering "Fintech" runs the decode again. Reduced motion: both simply show.
+(function(){
+  const word = document.querySelector('.glitch-word');
+  const code = document.querySelector('.code-word__text');
+  if (!word || !code) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const GLYPHS = '01/{}[]#$%*+=_:;~^|';   // no < > & - they go into innerHTML
+  const rand = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+  let running = false;
+  function decode(done){
+    if (running) return; running = true;
+    const target = word.dataset.word; let frame = 0;
+    const step = () => {
+      const settled = Math.floor(frame / 3);   // one more real letter every 3 frames
+      let html = '';
+      for (let i = 0; i < target.length; i++) html += i < settled ? target[i] : '<span class="g">' + rand() + '</span>';
+      word.innerHTML = html;
+      frame++;
+      if (settled < target.length) setTimeout(step, 40);
+      else { word.textContent = target; running = false; if (done) done(); }
+    };
+    step();
+  }
+  function type(){
+    const target = code.dataset.word; let i = 0;
+    code.textContent = '';
+    const step = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(step, 110); };
+    setTimeout(step, 250);
+  }
+  code.textContent = '';
+  decode(type);
+  word.addEventListener('mouseenter', () => decode());
 })();
