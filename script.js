@@ -605,3 +605,29 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     apply(cur);
   });
 })();
+
+// ASCII field behind the top of each page: concentric rings of characters, drawn once
+(function () {
+  if (document.querySelector('.ascii-field')) return;
+  const chars = '    .:-=+';
+  const cols = 220, rows = 44;
+  const cx = cols / 2, cy = -6;
+  let out = '';
+  for (let y = 0; y < rows; y++) {
+    let line = '';
+    for (let x = 0; x < cols; x++) {
+      const dx = (x - cx) / 2.1, dy = y - cy;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      const ring = Math.abs(Math.sin(d / 3.2));
+      const fade = Math.max(0, 1 - Math.abs(dx) / 60);
+      const v = Math.pow(ring, 3) * (1 - fade) * (1 - y / rows);
+      line += chars[Math.min(chars.length - 1, Math.floor(v * chars.length))];
+    }
+    out += line + '\n';
+  }
+  const pre = document.createElement('pre');
+  pre.className = 'ascii-field';
+  pre.setAttribute('aria-hidden', 'true');
+  pre.textContent = out;
+  document.body.prepend(pre);
+})();
