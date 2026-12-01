@@ -1,8 +1,8 @@
 # Fonts
 
-`archivo-latin.woff2` — **Archivo** (variable, weights 300–900, Latin subset) by Omnibus-Type,
-downloaded from Google Fonts. Licensed under the [SIL Open Font License 1.1](https://openfontlicense.org),
-which allows self-hosting and redistribution with the site.
+`switzer-variable.woff2`, `switzer-variable-italic.woff2` — **Switzer** (variable, weights 100–900, upright and italic)
+by Jérémie Schorderet / Indian Type Foundry, downloaded from [Fontshare](https://www.fontshare.com/fonts/switzer).
+Free for personal and commercial use under the ITF Free Font License, which allows web embedding and self-hosting.
 
 `caveat-latin.woff2` — **Caveat** (weight 600, Latin subset) by Impallari Type, used for the handwritten
 notes: "Software Engineer" under the name and the small notes and captions on the Life page. SIL Open Font License 1.1.
