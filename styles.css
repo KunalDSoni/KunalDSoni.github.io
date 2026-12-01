@@ -2117,14 +2117,14 @@ html:has(.swim){overflow-x:clip}
   .role__side .apps{flex-direction:row}
 }
 
-/* Colour-mode switch: one round button in the header's right corner - a moon in light mode, a sun in dark mode.
+/* Colour-mode switch: just the icon in the header's right corner (no circle) - a moon in light mode, a sun in dark mode.
    The menu steps left to make room. (Fallback: fixed bottom-right on a page without the header.) */
-.mode-switch{position:fixed;z-index:60;right:20px;bottom:20px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;
-  background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.mode-switch{position:fixed;z-index:60;right:20px;bottom:20px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;
+  background:none;color:color-mix(in srgb,var(--ink) 78%,transparent);cursor:pointer;transition:color .2s}
 .nav .mode-switch{position:absolute;right:var(--nav-gutter);bottom:auto;top:50%;transform:translateY(-50%)}
 .nav:has(.mode-switch) .nav__menu{right:calc(var(--nav-gutter) + 58px)}
 .mode-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
-.mode-switch:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.mode-switch:hover{color:var(--ink)}
 .mode-switch:hover svg{transform:rotate(-20deg)}
 .mode-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* phones and small tablets: the header stacks (logo, then a scrolling menu), so the switch sits top-right, level with the logo */
@@ -2161,9 +2161,6 @@ html:has(.swim){overflow-x:clip}
 @media (max-width:900px){.swim__inner{padding-left:calc(24px - var(--g))}}
 
 
-/* Hero: "edtech" in the same code style as "fintechs", in orange (Pedagogy's colour) */
-.glitch-word--edtech{color:#d95f1e}
-[data-time="night"] .glitch-word--edtech{color:#ff8a4c}
 
 /* Hero headline: each of its three lines always stays on one line ("from scratch." never drops); on phones the type scales with the screen so the longest line fits */
 .swim__title{white-space:nowrap}
@@ -2189,3 +2186,14 @@ html:has(.swim){overflow-x:clip}
 /* Intro: "life" leads to the About page - ink and underlined, the accent on hover */
 .life-link{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);transition:color .2s,border-color .2s}
 .life-link:hover,.life-link:focus-visible{color:var(--accent);border-color:currentColor}
+
+
+/* Intro: "250" counts up; fixed-width digits so the line doesn't jiggle while it counts */
+.count{font-variant-numeric:tabular-nums;display:inline-block;min-width:3ch;text-align:right}
+
+/* The closing line: the page's sign-off, sitting right on the footer - the page's bottom gap moves under it so nothing floats
+   between the line and the blue band */
+main:has(> .closing:last-child){padding-bottom:0}
+.closing{padding:0 0 44px;margin:96px 0 0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.closing .life-link{font-weight:600}
+@media (max-width:760px){.closing{margin-top:64px;padding-bottom:32px}}
