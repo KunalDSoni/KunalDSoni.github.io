@@ -48,13 +48,27 @@ h1,h2,h3,h4,.display,.hero__title,.num,blockquote{font-family:'Switzer',sans-ser
   color:#fff;
   transition:background .4s var(--ease), color .4s var(--ease), backdrop-filter .4s;
 }
-.nav .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center}
+.nav{--nav-gutter:max(56px,calc((100% - var(--maxw)) / 2 + 40px))}
+.nav .logo{position:absolute;left:var(--nav-gutter);top:50%;transform:translateY(-50%);align-items:center}
 .nav.scrolled{background:color-mix(in srgb, var(--paper) 90%, transparent);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
 .nav.scrolled .btn--light{background:var(--ink);color:#fff}
 .logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700;letter-spacing:-.02em;font-size:20px;line-height:1}
 .logo__mark{display:block;height:28px;width:auto;fill:currentColor}
 .logo__mark-d{fill:#0a3fd6}
 html[data-time="night"] .logo__mark-d,.nav--dark .logo__mark-d{fill:#6e8fff}
+/* KDS mark in motion. Each letter makes the one move its geometry allows:
+   K mirrors into a forward chevron, each half of the S swaps sides. The D stays fixed. */
+.logo__mark path{transform-box:view-box}
+.logo__mark path:nth-child(1){transform-origin:10px 24px;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.logo__mark path:nth-child(3),.logo__mark path:nth-child(4){transform-origin:72px 24px;transition:transform .5s cubic-bezier(.65,0,.35,1) .08s}
+.logo__mark path:nth-child(4){transition-delay:.16s}
+.logo:hover .logo__mark path:not(.logo__mark-d),.logo:focus-visible .logo__mark path:not(.logo__mark-d){transform:scaleX(-1)}
+@keyframes kds-swap{0%,100%{transform:scaleX(1)}30%,70%{transform:scaleX(-1)}}
+/* Every page load: the same flip plays once, then settles back */
+.logo.is-intro .logo__mark path:nth-child(1){animation:kds-swap 1.6s cubic-bezier(.65,0,.35,1) .3s both}
+.logo.is-intro .logo__mark path:nth-child(3){animation:kds-swap 1.6s cubic-bezier(.65,0,.35,1) .38s both}
+.logo.is-intro .logo__mark path:nth-child(4){animation:kds-swap 1.6s cubic-bezier(.65,0,.35,1) .46s both}
+@media (prefers-reduced-motion:reduce){.logo__mark path{animation:none!important;transition:none!important;transform:none!important}}
 .logo__note{display:inline-flex;flex-direction:column;align-items:center;font-family:'Switzer',sans-serif;font-weight:600;font-size:18px;letter-spacing:0;color:var(--script);transform:rotate(-3deg);transform-origin:left center;line-height:1;margin-left:4px;margin-top:2px}
 .logo__note-row{white-space:nowrap;line-height:1.05;display:inline-flex;align-items:baseline}
 .logo__note-row--indent{padding-bottom:2px}
@@ -1513,7 +1527,7 @@ body > main{min-width:0;width:100%}
 /* Mobile menu: name stays on the top bar, the menu drops over the page instead of pushing it down,
    and Life's sub-links (Travel / Food / Books) are shown because touch screens can't hover */
 @media (max-width:760px){
-  .nav .logo{top:40px}
+  .nav .logo{top:40px;left:20px}
   .nav__links{
     position:absolute;top:100%;left:0;right:0;margin:0;
     padding:6px 20px 18px;gap:0;
@@ -2021,7 +2035,107 @@ html:has(.swim){overflow-x:clip}
 .swim{min-height:calc(100vh - var(--nav-h,81px));min-height:calc(100svh - var(--nav-h,81px));margin-bottom:48px}
 /* Home header has no links (Life and Work live in the intro buttons): a calm bar with the name centred,
    no rule under it until the page is scrolled */
-.nav--home{height:64px;min-height:64px;padding:0;border-bottom:1px solid transparent}
-.nav--home .logo{top:50%;transform:translate(-50%,-50%)}
-.nav--home.scrolled{border-bottom:1px dashed var(--dash)}
-@media (max-width:760px){.nav--home{height:64px;min-height:64px}.nav--home .logo{top:50%}}
+.nav--home{height:64px;min-height:64px;padding:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
+.nav--home .logo{top:50%;transform:translateY(-50%)}
+/* Header menu (openclaw.ai style): quiet text links on the right, the current page in the accent */
+.nav__menu{position:absolute;right:var(--nav-gutter);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:24px}
+.nav__link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:400 14px/22px 'Switzer',system-ui,sans-serif;letter-spacing:0;
+  color:color-mix(in srgb,var(--ink) 78%,transparent);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav__link:hover,.nav__link:focus-visible{color:var(--ink)}
+.nav__link.is-active{color:var(--accent)}
+@media (max-width:1100px){.nav{--nav-gutter:32px}.nav__menu{gap:18px}}
+@media (max-width:900px){
+  .nav--home{height:auto;min-height:0;flex-direction:column;align-items:stretch;padding:12px 0 8px}
+  .nav--home .logo{position:static;transform:none;align-self:flex-start;margin-left:24px}
+  .nav__menu{position:static;transform:none;overflow-x:auto;scrollbar-width:none;padding:2px 24px 0;gap:20px}
+  .nav__menu::-webkit-scrollbar{display:none}
+  .nav__link{flex:none;min-height:36px}
+}
+
+/* Experience as a post list (after modernbusiness.co/build-log): a white cover in a thin frame - a one-line headline, the app's phone drawn like line art, the logo small in the corner - and the year, company and story
+   beside it; rows split by a hairline. The timeline rail goes. */
+
+/* cells share hairlines (after openclaw.ai's "What it does"): the grid's 1px gaps show the line colour behind paper cells */
+.roles{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;align-items:stretch;background:var(--line);border:1px solid var(--line)}
+/* wide screens: the old phone lane on the right is free now, so the grid takes it - the page stays centred */
+@media (min-width:1240px) and (hover:hover){.roles{margin-right:-172px}}
+/* one company per row: year, name and story on the left; the app preview and its store links on the right */
+.roles .role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:22px 40px;align-items:start;padding:32px 28px;border-bottom:0;background:var(--paper);transition:background-color .2s ease}
+.roles .role:hover,.roles .role:focus-within{background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
+/* story first, app preview second (to the right on desktop, below on phones) */
+.roles .role .role__body{order:1}
+.roles .role .role__side{order:2}
+.roles .role:first-child{padding-top:28px}
+.roles .role::before,.roles .role .role__year::after,.roles .role .role__year::before{display:none!important}
+.roles .role__when{margin:0 0 10px}
+/* the year reads as the cell's label: small monospace capitals in the accent */
+.roles .role__year{display:inline;font:600 12.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent);text-align:left;margin:0}
+/* story in the muted, quieter size of the feature text; the bold leads stay in ink */
+.roles .story__body p{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.roles .story__body b,.roles .story__body .story-link{color:var(--ink)}
+.cover{position:relative;align-self:start;width:100%;max-width:300px;height:auto;aspect-ratio:1/1;margin-top:0;padding:16px 16px 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  color:var(--ink);background:var(--paper);--h:16px}
+.cover p{margin:0}
+/* headline on the left half, phone on the right half - the card is used edge to edge */
+.cover__tag{position:relative;z-index:2;max-width:46%;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+/* logo: the wordmark in ink, the mark in its own colours, small in the bottom-right corner like a signature */
+.cover__logo{position:absolute;z-index:2;left:16px;bottom:14px;height:var(--h);aspect-ratio:var(--ar)}
+.cover__logo::before,.cover__logo::after{content:"";position:absolute;inset:0}
+.cover__logo::before{background:var(--ink);-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat}
+.cover__logo::after{background:var(--mark) left center/contain no-repeat}
+.cover--astratech{--logo:url(assets/botim-ink.svg);--mark:url(assets/botim-dots-lavender.svg);--ar:3.5}
+.cover--dopay{--mark:url(assets/dopay.svg);--ar:3.2787;--h:17px}
+.cover--dopay .cover__logo::before{display:none}
+.cover--mintoak{--logo:url(assets/mintoak-ink.svg);--mark:url(assets/mintoak-colour.png);--ar:4.8485;--h:14px}
+.cover--novo{--logo:url(assets/novo-ink.svg);--mark:url(assets/novo-colour.svg);--ar:3.94}
+.cover--pedagogy{--logo:url(assets/pedagogy-ink.svg);--mark:url(assets/pedagogy-colour.png);--ar:3.6757;--h:23px}
+.cover--pedagogy .cover__logo{bottom:6px;left:10px}
+[data-time="night"] :is(.cover--novo,.cover--astratech,.cover--dopay) .cover__logo::after{filter:brightness(1.6)}
+/* the phone, drawn like the line art: paper body, ink outline, shown whole - sized to the card's height; click opens the screens */
+.roles .role .cover .peek{display:block;position:absolute;z-index:1;top:7%;bottom:7%;left:auto;right:8%;width:auto;padding:3px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);
+  box-shadow:none;opacity:1;transform:none;pointer-events:auto;cursor:zoom-in;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.roles .role .cover .peek::before{display:none}
+.roles .role:hover .cover .peek,.roles .role .cover .peek:focus-visible{transform:translateY(-6px)}
+.roles .role .cover .peek:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cover .peek__screen{position:relative;height:100%;width:auto;aspect-ratio:300/650;border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+/* screens sit in greyscale and come into colour when you reach the cell, like openclaw's blog thumbnails */
+.cover .peek__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(1);transition:opacity .45s ease,filter .4s ease}
+.roles .role:is(:hover,:focus-within) .cover .peek__screen img{filter:grayscale(0)}
+.cover .peek__screen img.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.roles .role .cover .peek{transform:none!important;transition:none!important}.cover .peek__screen img{transition:none}}
+/* the tags read like small monospace chips */
+.roles .role__body .role__nums{margin:18px 0 0}
+/* the right column: the app preview, with its store links right under it */
+.role__side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.role__side .apps{margin:0;flex-direction:column}
+.roles .role__nums li{font-family:var(--mono);font-size:12px;border-radius:3px;padding:5px 10px}
+@media (max-width:760px){
+  .roles{grid-template-columns:minmax(0,1fr);gap:48px}
+  .roles .role{grid-template-columns:minmax(0,1fr);padding:24px 20px}
+  .role__side .apps{flex-direction:row}
+}
+
+/* Colour-mode switch: a small pill in the header's right corner - sun for light, moon for dark, the current one filled.
+   The menu steps left to make room. (Fallback: fixed bottom-right on a page without the header.) */
+.mode-switch{position:fixed;z-index:60;right:20px;bottom:20px;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.nav .mode-switch{position:absolute;right:var(--nav-gutter);bottom:auto;top:50%;transform:translateY(-50%)}
+.nav:has(.mode-switch) .nav__menu{right:calc(var(--nav-gutter) + 86px)}
+.mode-switch__btn{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;
+  transition:background-color .25s ease,color .25s ease}
+.mode-switch__btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.mode-switch__btn:hover{color:var(--ink)}
+.mode-switch__btn:hover svg{transform:rotate(-15deg)}
+.mode-switch__btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.mode-switch__btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* phones and small tablets: the header stacks (logo, then a scrolling menu), so the switch sits top-right, level with the logo */
+@media (max-width:900px){.nav .mode-switch{top:10px;right:24px;transform:none}}
+@media (prefers-reduced-motion:reduce){.mode-switch__btn,.mode-switch__btn svg{transition:none}}
+
+/* Hero headline, agent-style: "Fintech" in monospace accent that decodes out of random glyphs, and {code} typed in, braces and a blinking cursor */
+.glitch-word{font-family:var(--mono);font-weight:700;letter-spacing:-.05em;color:var(--accent);white-space:nowrap;font-size:.94em}
+.glitch-word .g{opacity:.45}
+.code-word{font:inherit;font-family:var(--mono);font-weight:600;font-size:.9em;letter-spacing:-.04em;white-space:nowrap;background:none;padding:0;color:var(--ink)}
+.code-word__brace{color:var(--accent);font-weight:500}
+.code-word__text{display:inline}
+.code-word::after{content:"";display:inline-block;width:.09em;height:.82em;margin-left:.06em;vertical-align:-.06em;background:var(--accent);animation:caret 1.1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.code-word::after{animation:none}}
