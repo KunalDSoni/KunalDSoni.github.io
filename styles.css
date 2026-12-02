@@ -2188,8 +2188,8 @@ html:has(.swim){overflow-x:clip}
 .life-link:hover,.life-link:focus-visible{color:var(--accent);border-color:currentColor}
 
 
-/* Intro: "250" counts up; fixed-width digits so the line doesn't jiggle while it counts */
-.count{font-variant-numeric:tabular-nums;display:inline-block;min-width:3ch;text-align:right}
+/* Intro: "250" counts up in tabular digits - no reserved width, so there's no empty gap before the 1 */
+.count{font-variant-numeric:tabular-nums}
 
 /* The closing line: the page's sign-off, sitting right on the footer - the page's bottom gap moves under it so nothing floats
    between the line and the blue band */
@@ -2221,3 +2221,12 @@ main:has(> .closing:last-child){padding-bottom:0}
 @media (max-width:760px){.life-where .life-mark-link__go,.life-year--hero .life-photo figcaption .life-mark-link__go{display:none}}
 /* Lab: the soft glow behind the preview spills past the screen edge on phones - clip it there */
 @media (max-width:760px){.look{overflow-x:clip}}
+/* Mobile header: the links scroll sideways - a soft fade on the right edge shows there's more, and goes once you reach the end */
+@media (max-width:900px){
+  .nav__menu{box-sizing:border-box;width:100%;max-width:100vw;min-width:0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  .nav__menu.is-end{-webkit-mask-image:none;mask-image:none}
+}
+/* Mobile intro: start the text near the top instead of centring it in a full screen; the fish keep a band below it */
+@media (max-width:760px){
+  .swim{min-height:0;place-items:start;padding:40px 0 150px}
+}
