@@ -758,15 +758,16 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 })();
 
 // ---------------------------------------------------------------------------
-// Hero headline: {code} types itself in after a short pause ("Fintech" stays still). Reduced motion: it simply shows.
+// Hero headline: {code} shows, then retypes itself once after a short pause ("Fintech" stays still). Reduced motion: it simply shows.
 (function(){
   const code = document.querySelector('.code-word__text');
   if (!code) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const target = code.dataset.word; let i = 0;
-  code.textContent = '';
-  const step = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(step, 110); };
-  setTimeout(step, 500);
+  // The word is there on first paint (so it never shows as an empty {}), then it erases and types itself back in once
+  const target = code.dataset.word; let i = target.length;
+  const type = () => { code.textContent = target.slice(0, ++i); if (i < target.length) setTimeout(type, 110); };
+  const erase = () => { code.textContent = target.slice(0, --i); setTimeout(i > 0 ? erase : type, i > 0 ? 70 : 250); };
+  setTimeout(erase, 1200);
 })();
 
 
@@ -787,4 +788,16 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
     };
     requestAnimationFrame(tick);
   }, 600);
+})();
+
+
+// ---------------------------------------------------------------------------
+// Mobile header: the sideways-scrolling links lose their right-edge fade once scrolled to the end (or when they all fit)
+(function(){
+  const menu = document.querySelector('.nav__menu');
+  if (!menu) return;
+  const check = () => menu.classList.toggle('is-end', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 2);
+  menu.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
 })();
