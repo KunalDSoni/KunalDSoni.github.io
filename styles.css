@@ -2203,3 +2203,21 @@ main:has(> .closing:last-child){padding-bottom:0}
 
 /* Intro: just the first letters of Product, Quality, Release and War in blue */
 .initial{color:var(--accent);font-weight:600}
+
+/* Phones: the header stacks (logo, then menu). A wrapping flex column sizes its line to the menu's full width, which pushed the
+   page wider than the screen - so no wrapping here, and the menu gets the screen width. Long labels shorten (Recs, Edu) so all six fit. */
+.nav__short{display:none}
+@media (max-width:900px){
+  .nav--home{flex-wrap:nowrap}
+  .nav__menu{min-width:0;max-width:100%}
+}
+@media (max-width:560px){
+  .nav__full{display:none}
+  .nav__short{display:inline}
+  .nav__menu{justify-content:space-between;gap:0;padding:2px 24px 0}
+}
+/* Phones: the Stack hover labels ("jmeter.apache.org ↗") hang centred under each tool and, near the right edge, pushed the page wider - there is no hover on touch, so they go */
+@media (max-width:760px){.tools .project-link__go{display:none}}
+@media (max-width:760px){.life-where .life-mark-link__go,.life-year--hero .life-photo figcaption .life-mark-link__go{display:none}}
+/* Lab: the soft glow behind the preview spills past the screen edge on phones - clip it there */
+@media (max-width:760px){.look{overflow-x:clip}}
