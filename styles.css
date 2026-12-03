@@ -1410,6 +1410,7 @@ body > main{min-width:0;width:100%}
 
 /* Work: education block */
 .work-min__head{margin:56px 0 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);scroll-margin-top:100px}
+#work{scroll-margin-top:136px}
 .role--edu{padding:20px 0}
 .role--edu .role__co{font-size:20px;margin-bottom:6px}
 .role__uni{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
@@ -2075,6 +2076,12 @@ html:has(.swim){overflow-x:clip}
 /* story in the muted, quieter size of the feature text; the bold leads stay in ink */
 .roles .story__body p{font-size:14.5px;line-height:1.7;color:var(--muted)}
 .roles .story__body b,.roles .story__body .story-link{color:var(--ink)}
+.roles .story__body .story__hook{font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.roles .story__body .story__own{color:var(--ink);font-weight:500}
+.roles .story__list{margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.roles .story__list li{margin:0 0 4px}
+.roles .story__list b{color:var(--ink);font-weight:600}
+.roles .story__list b.hl{color:var(--accent)}
 .cover{position:relative;align-self:start;width:100%;max-width:300px;height:auto;aspect-ratio:1/1;margin-top:0;padding:16px 16px 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;
   color:var(--ink);background:var(--paper);--h:16px}
 .cover p{margin:0}
@@ -2252,5 +2259,5 @@ main:has(> .closing:last-child){padding-bottom:0}
 /* Hero intro: the "Shipped 250+ releases" line stays on one line on wider screens (wraps normally on phones) */
 @media (min-width:761px){.work-min__intro.swim__intro.intro-oneline{white-space:nowrap;max-width:none}}
 /* Hero intro: wide enough that the "I've built startups…" paragraph sits on 3 lines on desktop (em-based, scales with its text) */
-@media (min-width:761px){.work-min__intro.swim__intro{max-width:40em}}
+@media (min-width:761px){.work-min__intro.swim__intro{max-width:45em}}
 .nowrap{white-space:nowrap}
