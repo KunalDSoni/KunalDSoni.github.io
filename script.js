@@ -845,3 +845,77 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   }, 1600);
 })();
 
+
+// Home nav: header height feeds the landing offset, the link of the section in view is highlighted,
+// and a #hash arriving from another page lands once images and fonts have settled
+(() => {
+  const navEl = document.getElementById('nav');
+  if (!navEl) return;
+  const root = document.documentElement;
+  const workHead = document.getElementById('work-head');
+  const measure = () => {
+    root.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+    if (workHead) {
+      const mb = parseFloat(getComputedStyle(workHead).marginBottom) || 0;
+      root.style.setProperty('--work-head-h', Math.round(workHead.offsetHeight + mb) + 'px');
+    }
+  };
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+
+  const links = [...navEl.querySelectorAll('.nav__menu a.nav__link[href^="#"]')];
+  const pairs = links.map(a => {
+    const id = a.getAttribute('href').slice(1);
+    const el = id === 'work' ? workHead : document.getElementById(id);
+    return el ? { a, el } : null;
+  }).filter(Boolean);
+  if (pairs.length) {
+    let locked = null, unlock = 0;
+    const mark = cur => pairs.forEach(p => {
+      const on = p === cur;
+      p.a.classList.toggle('is-active', on);
+      if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+    });
+    const spy = () => {
+      if (locked) return;
+      const line = navEl.offsetHeight + 60;
+      let cur = null;
+      pairs.forEach(p => { if (p.el.getBoundingClientRect().top <= line) cur = p; });
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = pairs[pairs.length - 1];
+      mark(cur);
+    };
+    // A clicked link lights up at once and holds while the page glides past other sections
+    // When the glide stops, nudge the section to its exact spot if content above it shifted mid-scroll
+    const settle = () => {
+      const p = locked; locked = null;
+      if (p && p.target) {
+        const want = parseFloat(getComputedStyle(root).scrollPaddingTop) + (parseFloat(getComputedStyle(p.target).scrollMarginTop) || 0);
+        const off = p.target.getBoundingClientRect().top - want;
+        const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+        if (Math.abs(off) > 2 && !(atEnd && off > 0)) window.scrollBy({ top: off, behavior: 'instant' });
+      }
+      spy();
+    };
+    const release = () => { clearTimeout(unlock); unlock = setTimeout(settle, 150); };
+    const cancel = () => { if (locked) { locked = null; clearTimeout(unlock); spy(); } };
+    ['wheel', 'touchstart'].forEach(t => window.addEventListener(t, cancel, { passive: true }));
+    pairs.forEach(p => {
+      p.target = document.getElementById(p.a.getAttribute('href').slice(1));
+      p.a.addEventListener('click', () => { locked = p; mark(p); clearTimeout(unlock); unlock = setTimeout(settle, 1500); });
+    });
+    window.addEventListener('scroll', () => { if (locked) release(); else spy(); }, { passive: true });
+    window.addEventListener('resize', spy, { passive: true });
+    spy();
+  }
+
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (target) {
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
+    const land = () => { if (!userMoved) { measure(); target.scrollIntoView({ behavior: 'instant', block: 'start' }); window.dispatchEvent(new Event('scroll')); } };
+    if (document.readyState === 'complete') land(); else window.addEventListener('load', land, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+  }
+})();

@@ -25,7 +25,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h,64px) + 28px)}
 body{
   font-family:'Switzer',system-ui,sans-serif;
   background:var(--paper);
@@ -1409,8 +1409,8 @@ body > main{min-width:0;width:100%}
 .emblem-india{height:48px;width:auto}
 
 /* Work: education block */
-.work-min__head{margin:56px 0 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);scroll-margin-top:100px}
-#work{scroll-margin-top:136px}
+.work-min__head{margin:56px 0 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);scroll-margin-top:0}
+#work{scroll-margin-top:var(--work-head-h,37px)}
 .city-sep{color:var(--muted);opacity:.6;margin:0 .1em}
 .role--edu{padding:20px 0}
 .role--edu .role__co{font-size:20px;margin-bottom:6px}
