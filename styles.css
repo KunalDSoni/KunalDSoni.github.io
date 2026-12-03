@@ -2230,3 +2230,27 @@ main:has(> .closing:last-child){padding-bottom:0}
 @media (max-width:760px){
   .swim{min-height:0;place-items:start;padding:40px 0 150px}
 }
+
+/* Hero cities: each English name turns directly into its own script, in place (see script.js) */
+.city-swap{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:unsafe center;vertical-align:bottom;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.city-swap>span{grid-area:1/1;white-space:nowrap;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
+.city-swap__to{opacity:0;transform:translateY(.35em);filter:blur(3px)}
+.city-swap.is-swapped .city-swap__from{opacity:0;transform:translateY(-.35em);filter:blur(3px)}
+.city-swap.is-swapped .city-swap__to{opacity:1;transform:none;filter:none}
+/* after the swap: the English name shows under the word on hover/focus (the wiki label sits above) */
+.city__orig{position:absolute;left:50%;top:100%;margin-top:4px;transform:translate(-50%,-4px);white-space:nowrap;pointer-events:none;
+  font-size:13px;font-weight:600;line-height:1.3;color:var(--ink);background:var(--paper);padding:3px 7px;border:1px solid var(--line);border-radius:4px;
+  opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.city:hover .city__orig,.city:focus-visible .city__orig{opacity:1;transform:translate(-50%,0)}
+.city:hover,.city:focus-visible{z-index:2}
+@media (prefers-reduced-motion:reduce){.city-swap,.city-swap>span,.city__orig{transition:none}}
+
+/* Hero: "Today" line. Styled like the lines above; each stage keeps its arrow so phones wrap after an arrow */
+.today-line__stage{white-space:nowrap}
+@media (max-width:760px){.swim__title .today-line{white-space:normal}}
+
+/* Hero intro: the "Shipped 250+ releases" line stays on one line on wider screens (wraps normally on phones) */
+@media (min-width:761px){.work-min__intro.swim__intro.intro-oneline{white-space:nowrap;max-width:none}}
+/* Hero intro: wide enough that the "I've built startups…" paragraph sits on 3 lines on desktop (em-based, scales with its text) */
+@media (min-width:761px){.work-min__intro.swim__intro{max-width:40em}}
+.nowrap{white-space:nowrap}

@@ -801,3 +801,47 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   window.addEventListener('resize', check);
   check();
 })();
+
+
+// ---------------------------------------------------------------------------
+// Hero intro: places open in English, then one by one each word turns directly into its own script
+// (Ahmedabad → અમદાવાદ, Mumbai → मुंबई, India → भारत, Spain → España…): the English fades up and out while the original
+// fades in, and the word's width glides between the two so the sentence never jumps.
+// After that, hovering or focusing a place shows its English name in a small label under it (the wiki label sits above).
+// Reduced motion: the swap happens after the same pause, without the fades.
+(function(){
+  const names = [...document.querySelectorAll('.city__name[data-orig]')];
+  if (!names.length) return;
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const span = (cls, text, lang, dir) => {
+    const el = document.createElement('span');
+    el.className = cls; el.textContent = text;
+    if (lang) el.lang = lang;
+    if (dir) el.dir = dir;
+    return el;
+  };
+  const swaps = names.map(el => {
+    const box = span('city-swap', '');
+    box.append(span('city-swap__from', el.textContent), span('city-swap__to', el.dataset.orig, el.dataset.lang, el.dataset.dir));
+    el.textContent = ''; el.append(box);
+    return box;
+  });
+  const fit = (box, which) => { box.style.width = Math.ceil(box.querySelector('.city-swap__' + which).scrollWidth) + 'px'; };
+  // Once swapped, the word becomes plain text in its own script; the English name returns as a hover/focus label
+  const settle = box => {
+    const el = box.parentNode;
+    el.textContent = el.dataset.orig;
+    el.lang = el.dataset.lang;
+    if (el.dataset.dir) el.dir = el.dataset.dir;
+    const label = span('city__orig', el.closest('.city')?.getAttribute('aria-label')?.split(',')[0] || '');
+    label.setAttribute('aria-hidden', 'true');
+    el.closest('.city')?.appendChild(label);
+  };
+  const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+  ready.then(() => swaps.forEach(b => fit(b, 'from')));
+  setTimeout(() => {
+    swaps.forEach((b, i) => setTimeout(() => { fit(b, 'to'); b.classList.add('is-swapped'); }, still ? 0 : i * 560));
+    setTimeout(() => swaps.forEach(settle), still ? 0 : swaps.length * 560 + 1400);
+  }, 1600);
+})();
+
