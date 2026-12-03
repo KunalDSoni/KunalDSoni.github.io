@@ -2074,12 +2074,18 @@ html:has(.swim){overflow-x:clip}
 /* the year reads as the cell's label: small monospace capitals in the accent */
 .roles .role__year{display:inline;font:600 12.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent);text-align:left;margin:0}
 /* story in the muted, quieter size of the feature text; the bold leads stay in ink */
-.roles .story__body p{font-size:14.5px;line-height:1.7;color:var(--muted)}
+.roles .story__body p{font-size:16px;line-height:1.65;color:color-mix(in srgb,var(--ink) 78%,var(--paper))}
 .roles .story__body b,.roles .story__body .story-link{color:var(--ink)}
-.roles .story__body .story__hook{font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.roles .story__body .story__hook{font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
 .roles .story__body .story__own{color:var(--ink);font-weight:500}
-.roles .story__list{margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.7;color:var(--muted)}
-.roles .story__list li{margin:0 0 4px}
+.roles .story__list{margin:0 0 12px;padding-left:18px;font-size:16px;line-height:1.5;color:color-mix(in srgb,var(--ink) 78%,var(--paper))}
+.roles .story__body .story-link{font-weight:500;border-bottom-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.roles .story__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 14px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.roles .story__stats div{display:flex;flex-direction:column;gap:2px}
+.roles .story__stats b{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.roles .story__stats span{font-size:14px;line-height:1.35;color:var(--muted)}
+@media (max-width:760px){.roles .story__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.roles .story__list li{margin:0 0 6px}
 .roles .story__list b{color:var(--ink);font-weight:600}
 .roles .story__list b.hl{color:var(--accent)}
 .cover{position:relative;align-self:start;width:100%;max-width:300px;height:auto;aspect-ratio:1/1;margin-top:0;padding:16px 16px 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;
