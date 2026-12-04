@@ -22,7 +22,7 @@ Kunal chose A after a throwaway test (`fish-trail.js`), which he said "feels rig
 
 ## Decided (as tested)
 - One fixed, full-window canvas, pointer-events off, faded in once the intro has scrolled above the window and out when it comes back.
-- A lane on each side of the content column (`.roles`), 20px clear of it and 12px from the window edge; a lane exists only if it's at least 70px wide. In practice the fish appear from about 1200px wide.
+- A lane on each side of the content column (`.roles`), 20px clear of it and 12px from the window edge; a lane exists only if it's at least 70px wide. In practice the fish appear from about 1024px wide.
 - One school of 10 per lane; the accent lead fish is in the right-hand school.
 - Scrolling nudges fish along vertically so they seem to travel with the reader.
 - Pauses when the tab is hidden; reduced motion draws a still frame.

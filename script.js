@@ -757,6 +757,106 @@ function onThemeChange(cb) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });
 })();
 
+// Side-space fish: once the intro has scrolled away, a small school keeps swimming in the empty space on each
+// side of the content - never over it - and scrolling nudges them along with the reader. No lanes (narrow
+// windows, phones): no fish. The lead fish swims on the right. Paused while hidden; reduced motion draws one still frame.
+(function () {
+  const intro = document.querySelector('.swim');
+  const main = document.getElementById('main');
+  if (!intro || !main) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'swim-trail'; canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let c = fishColours(document.body);
+
+  const MAX = 1.3, MIN = 0.5, VIEW = 46, SEP = 14, PAD = 20, MIN_GUTTER = 70, EDGE = 12, PER = 10;
+  let w = 0, h = 0, top = 0, lanes = [], fish = [], raf = 0, on = false, lastY = window.scrollY;
+  const mouse = { x: -9999, y: -9999 };
+
+  // a lane is the free space between the window edge and the content column, if it is wide enough
+  function measure() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const nav = document.getElementById('nav');
+    top = nav ? nav.getBoundingClientRect().height : 0;
+    const r = (main.querySelector('.roles') || main).getBoundingClientRect();
+    lanes = [];
+    if (r.left - PAD - EDGE >= MIN_GUTTER) lanes.push({ l: EDGE, r: r.left - PAD });
+    if (w - r.right - PAD - EDGE >= MIN_GUTTER) lanes.push({ l: r.right + PAD, r: w - EDGE });
+  }
+  function seed() {
+    fish = [];
+    lanes.forEach((lane, li) => {
+      const cx = (lane.l + lane.r) / 2, cy = top + Math.random() * (h - top);
+      const a = Math.random() < 0.5 ? Math.PI / 2 : -Math.PI / 2;
+      for (let i = 0; i < PER; i++) fish.push({
+        lane, x: cx + (Math.random() - 0.5) * 40, y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(a) * 0.8 + (Math.random() - 0.5) * 0.3, vy: Math.sin(a) * 0.8 + (Math.random() - 0.5) * 0.3,
+        size: 0.85 + Math.random() * 0.35, tail: Math.random() * 6.28, lead: li === lanes.length - 1 && i === 0
+      });
+    });
+  }
+  function step() {
+    const y = window.scrollY, dy = Math.max(-40, Math.min(40, y - lastY)); lastY = y;
+    for (const f of fish) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      for (const o of fish) {
+        if (o === f || o.lane !== f.lane) continue;
+        const ddx = o.x - f.x, ddy = o.y - f.y, d2 = ddx * ddx + ddy * ddy;
+        if (d2 > VIEW * VIEW) continue;
+        ax += o.vx; ay += o.vy; cx += o.x; cy += o.y; n++;
+        if (d2 < SEP * SEP) { const d = Math.sqrt(d2) || 1; sx -= ddx / d / d; sy -= ddy / d / d; }
+      }
+      if (n) {
+        f.vx += (ax / n - f.vx) * 0.05 + (cx / n - f.x) * 0.0015 + sx * 1.4;
+        f.vy += (ay / n - f.vy) * 0.05 + (cy / n - f.y) * 0.0015 + sy * 1.4;
+      }
+      const wa = Math.sin(performance.now() * 0.0004 + f.tail) * 0.02;
+      f.vx += -f.vy * wa; f.vy += f.vx * wa;
+      f.vy += dy * 0.012;                                   // scrolling carries them along with the reader
+      const L = f.lane, m = 26;                             // soft walls keep each school in its lane
+      if (f.x < L.l + m) f.vx += 0.08; if (f.x > L.r - m) f.vx -= 0.08;
+      if (f.y < top + 50) f.vy += 0.05; if (f.y > h - 50) f.vy -= 0.05;
+      const mdx = f.x - mouse.x, mdy = f.y - mouse.y, md2 = mdx * mdx + mdy * mdy;
+      if (md2 < 90 * 90) { const d = Math.sqrt(md2) || 1; f.vx += mdx / d * 0.3; f.vy += mdy / d * 0.3; }
+      const sp = Math.hypot(f.vx, f.vy) || 1, cl = Math.min(MAX + Math.abs(dy) * 0.05, Math.max(MIN, sp));
+      f.vx = f.vx / sp * cl; f.vy = f.vy / sp * cl;
+      f.x = Math.max(L.l, Math.min(L.r, f.x + f.vx));
+      f.y = Math.max(top, Math.min(h, f.y + f.vy));
+      f.tail += 0.18 + sp * 0.08;
+    }
+    ctx.clearRect(0, 0, w, h);
+    for (const f of fish) drawFish(ctx, f, c);
+  }
+  function loop() { step(); raf = on && !document.hidden ? requestAnimationFrame(loop) : 0; }
+  function update() {
+    on = lanes.length > 0 && intro.getBoundingClientRect().bottom < 0;
+    canvas.classList.toggle('is-on', on);
+    if (!on) { cancelAnimationFrame(raf); raf = 0; return; }
+    if (still) step(); else if (!raf) raf = requestAnimationFrame(loop);
+  }
+  // re-seed only when the lanes really moved (a resize), not when the page just got taller (images loading)
+  function refit() {
+    const before = JSON.stringify(lanes); measure();
+    if (JSON.stringify(lanes) !== before || !fish.length) { seed(); for (let i = 0; i < 120; i++) step(); }
+    else for (const f of fish) f.lane = lanes.find(l => l.l === f.lane.l) || lanes[0];
+    update();
+  }
+
+  refit();
+  new IntersectionObserver(update).observe(intro);
+  let rt; const later = () => { clearTimeout(rt); rt = setTimeout(refit, 150); };
+  window.addEventListener('resize', later);
+  new ResizeObserver(later).observe(main);
+  window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('visibilitychange', update);
+  onThemeChange(() => { c = fishColours(document.body); if (still && on) step(); });
+})();
+
 // KDS mark: the hover flip is pure CSS; this plays the same flip on every page load and reload
 (function(){
   const logo = document.querySelector('.logo');
