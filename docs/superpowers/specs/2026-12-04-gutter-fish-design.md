@@ -18,7 +18,7 @@ Kunal likes the intro's fish animation and wants more of it as people scroll the
 - B. One canvas behind the whole page, quieter below the intro. Most immersive, but clutters the dense sections and never stops running.
 - C. Fish only in bands between sections. Cheap, but reads as repeated decoration, not fish travelling with you.
 
-Kunal chose A after a throwaway test (`fish-trail.js`), which he said "feels right". The build keeps the test's behaviour.
+Kunal chose A after a throwaway test (`fish-trail.js`), which they said "feels right". The build keeps the test's behaviour.
 
 ## Decided (as tested)
 - One fixed, full-window canvas, pointer-events off, faded in once the intro has scrolled above the window and out when it comes back.
