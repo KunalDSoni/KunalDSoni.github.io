@@ -802,6 +802,8 @@ function onThemeChange(cb) {
   }
   function step() {
     const y = window.scrollY, dy = Math.max(-40, Math.min(40, y - lastY)); lastY = y;
+    // the floor is the window bottom or the footer's top, whichever is higher: fish never swim over the footer
+    const foot = document.querySelector('.foot'), floor = Math.min(h, foot ? foot.getBoundingClientRect().top - 12 : h);
     for (const f of fish) {
       let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
       for (const o of fish) {
@@ -820,13 +822,13 @@ function onThemeChange(cb) {
       f.vy += dy * 0.012;                                   // scrolling carries them along with the reader
       const L = f.lane, m = 26;                             // soft walls keep each school in its lane
       if (f.x < L.l + m) f.vx += 0.08; if (f.x > L.r - m) f.vx -= 0.08;
-      if (f.y < top + 50) f.vy += 0.05; if (f.y > h - 50) f.vy -= 0.05;
+      if (f.y < top + 50) f.vy += 0.05; if (f.y > floor - 50) f.vy -= 0.05;
       const mdx = f.x - mouse.x, mdy = f.y - mouse.y, md2 = mdx * mdx + mdy * mdy;
       if (md2 < 90 * 90) { const d = Math.sqrt(md2) || 1; f.vx += mdx / d * 0.3; f.vy += mdy / d * 0.3; }
       const sp = Math.hypot(f.vx, f.vy) || 1, cl = Math.min(MAX + Math.abs(dy) * 0.05, Math.max(MIN, sp));
       f.vx = f.vx / sp * cl; f.vy = f.vy / sp * cl;
       f.x = Math.max(L.l, Math.min(L.r, f.x + f.vx));
-      f.y = Math.max(top, Math.min(h, f.y + f.vy));
+      f.y = Math.max(top, Math.min(Math.max(top, floor), f.y + f.vy));
       f.tail += 0.18 + sp * 0.08;
     }
     ctx.clearRect(0, 0, w, h);
