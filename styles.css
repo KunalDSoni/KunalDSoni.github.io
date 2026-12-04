@@ -2293,3 +2293,12 @@ main:has(> .closing:last-child){padding-bottom:0}
 .roles--lab .role:is(:hover,:focus-within) .site__screen img{filter:grayscale(0);animation-play-state:running}
 @media (max-width:760px){.cover--site{max-width:none;aspect-ratio:4/3}.roles--lab .site__screen img{filter:none}}
 @media (prefers-reduced-motion:reduce){.site__screen img{animation:none;transition:none}}
+
+/* Phones: the hero block is held to the screen width. The headline's lines used to be kept on one line each, and the
+   longer "12 Years of Journey…" line stretched the whole block past the right edge, cutting off the paragraphs under it.
+   Now the headline wraps between words and every line stays inside the screen. */
+@media (max-width:760px){
+  .swim__inner{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding-right:24px}
+  .swim__title{display:block;white-space:normal;font-size:clamp(22px,6.4vw,28px);text-wrap:pretty}
+  .work-min__intro.swim__intro{max-width:100%}
+}
