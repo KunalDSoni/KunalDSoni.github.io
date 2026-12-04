@@ -2276,3 +2276,20 @@ main:has(> .closing:last-child){padding-bottom:0}
 /* Hero intro: wide enough that the "I've built startups…" paragraph sits on 3 lines on desktop (em-based, scales with its text) */
 @media (min-width:761px){.work-min__intro.swim__intro{max-width:45em}}
 .nowrap{white-space:nowrap}
+
+/* Lab: the products as Work-style cells - label, name and what it is on the left; the live site in a thin-framed
+   browser window on the right that scrolls through the page and turns to colour on hover, like the Work app previews */
+.lab__head{margin-top:0}
+.lab__intro{white-space:normal;max-width:44em}
+.roles--lab .role__year{letter-spacing:.06em;text-transform:uppercase}
+.roles--lab .story{margin-bottom:0}
+.cover--site{display:flex;flex-direction:column;padding:0;text-decoration:none;cursor:pointer}
+.site__bar{display:flex;align-items:center;gap:10px;flex:none;height:26px;padding:0 10px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-bottom:1px solid var(--line)}
+.site__bar .look__dots{gap:5px}
+.site__bar .look__dots i{width:8px;height:8px}
+.site__url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10.5px/1 var(--mono);color:var(--muted);text-align:center;transform:translateX(-16px)}
+.site__screen{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
+.site__screen img{display:block;width:100%;height:auto;max-width:none;filter:grayscale(1);transition:filter .4s ease;animation:look-scroll 16s ease-in-out 1s infinite alternate;animation-play-state:paused}
+.roles--lab .role:is(:hover,:focus-within) .site__screen img{filter:grayscale(0);animation-play-state:running}
+@media (max-width:760px){.cover--site{max-width:none;aspect-ratio:4/3}.roles--lab .site__screen img{filter:none}}
+@media (prefers-reduced-motion:reduce){.site__screen img{animation:none;transition:none}}
