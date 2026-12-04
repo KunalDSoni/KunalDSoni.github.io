@@ -802,8 +802,9 @@ function onThemeChange(cb) {
   }
   function step() {
     const y = window.scrollY, dy = Math.max(-40, Math.min(40, y - lastY)); lastY = y;
-    // the floor is the window bottom or the footer's top, whichever is higher: fish never swim over the footer
-    const foot = document.querySelector('.foot'), floor = Math.min(h, foot ? foot.getBoundingClientRect().top - 12 : h);
+    // the floor is the window bottom or the top of what follows the content (the About link, then the footer),
+    // whichever is higher: fish never swim over them
+    const foot = document.querySelector('.about-more') || document.querySelector('.foot'), floor = Math.min(h, foot ? foot.getBoundingClientRect().top - 12 : h);
     for (const f of fish) {
       let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
       for (const o of fish) {
