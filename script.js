@@ -631,6 +631,38 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 })();
 
 
+// Fish shared by the home intro swim and the side-space schools below it
+// resolve the theme's muted / paper / accent colours to plain values the canvas can use
+function fishColours(host) {
+  const probe = document.createElement('span'); host.appendChild(probe);
+  const col = v => { probe.style.color = v; return getComputedStyle(probe).color; };
+  const c = { ink: col('var(--muted)'), accent: col('var(--accent)'), paper: col('var(--paper)') };
+  probe.remove(); return c;
+}
+// one tiny outlined fish, nose along its heading; the lead fish is drawn in the accent
+function drawFish(ctx, f, c) {
+  const ang = Math.atan2(f.vy, f.vx), s = 4.2 * f.size;
+  const flick = Math.sin(f.tail) * 0.35;
+  ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+  ctx.beginPath();
+  ctx.moveTo(s * 1.6, 0);                                   // nose
+  ctx.quadraticCurveTo(s * 0.6, -s * 0.9, -s * 0.9, 0);     // back
+  ctx.quadraticCurveTo(s * 0.6, s * 0.9, s * 1.6, 0);       // belly
+  ctx.moveTo(-s * 0.9, 0);                                  // tail fin
+  ctx.lineTo(-s * 1.9, -s * (0.75 - flick));
+  ctx.lineTo(-s * 1.7, 0);
+  ctx.lineTo(-s * 1.9, s * (0.75 + flick));
+  ctx.closePath();
+  ctx.fillStyle = c.paper; ctx.fill();
+  ctx.strokeStyle = f.lead ? c.accent : c.ink; ctx.lineWidth = f.lead ? 1.3 : 0.9;
+  ctx.globalAlpha = f.lead ? 1 : 0.7; ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.restore();
+}
+// run cb whenever the light / dark mode switches (the mode lives on <html data-time>)
+function onThemeChange(cb) {
+  new MutationObserver(cb).observe(document.documentElement, { attributes: true, attributeFilter: ['data-time'] });
+}
+
 // Home intro swim (Sakana-style): a few schools of tiny outlined fish that flock - they keep apart, line up
 // with their neighbours and drift together - and turn away from the cursor. One fish is drawn in the accent.
 // Animates only while on screen; reduced motion draws one still frame.
@@ -642,13 +674,7 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w = 0, h = 0, fish = [], raf = 0, visible = true;
   const mouse = { x: -9999, y: -9999 };
-  let ink = 'rgb(120,120,128)', paper = '#fff', accent = 'rgb(34,34,238)';
-  (function readColours() {
-    const cs = getComputedStyle(document.documentElement);
-    const probe = document.createElement('span'); area.appendChild(probe);
-    const col = v => { probe.style.color = v; return getComputedStyle(probe).color; };
-    ink = col('var(--muted)'); accent = col('var(--accent)'); paper = col('var(--paper)'); probe.remove();
-  })();
+  let c = fishColours(area);
 
   // the intro fills the screen below the header, so measure the header
   const nav = document.getElementById('nav');
@@ -675,24 +701,6 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       });
     }
     fish[0].lead = true;
-  }
-  function drawFish(f) {
-    const ang = Math.atan2(f.vy, f.vx), s = 4.2 * f.size;
-    const flick = Math.sin(f.tail) * 0.35;
-    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
-    ctx.beginPath();
-    ctx.moveTo(s * 1.6, 0);                                   // nose
-    ctx.quadraticCurveTo(s * 0.6, -s * 0.9, -s * 0.9, 0);     // back
-    ctx.quadraticCurveTo(s * 0.6, s * 0.9, s * 1.6, 0);       // belly
-    ctx.moveTo(-s * 0.9, 0);                                  // tail fin
-    ctx.lineTo(-s * 1.9, -s * (0.75 - flick));
-    ctx.lineTo(-s * 1.7, 0);
-    ctx.lineTo(-s * 1.9, s * (0.75 + flick));
-    ctx.closePath();
-    ctx.fillStyle = paper; ctx.fill();
-    ctx.strokeStyle = f.lead ? accent : ink; ctx.lineWidth = f.lead ? 1.3 : 0.9;
-    ctx.globalAlpha = f.lead ? 1 : 0.7; ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.restore();
   }
   function step() {
     // a coarse grid so each fish only looks at nearby fish
@@ -733,7 +741,7 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
       f.tail += 0.18 + sp * 0.08;
     }
     ctx.clearRect(0, 0, w, h);
-    for (const f of fish) drawFish(f);
+    for (const f of fish) drawFish(ctx, f, c);
   }
   function loop() { step(); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
   function start() { if (!raf && !still) raf = requestAnimationFrame(loop); }
@@ -741,6 +749,7 @@ document.querySelectorAll('.surprise').forEach(box => box.addEventListener('clic
 
   resize(); settle();
   if (!still) start();
+  onThemeChange(() => { c = fishColours(area); if (still) step(); });
   let rt; window.addEventListener('resize', () => { setNav(); clearTimeout(rt); rt = setTimeout(() => { resize(); settle(); }, 150); });
   area.addEventListener('pointermove', e => { const r = area.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   area.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
