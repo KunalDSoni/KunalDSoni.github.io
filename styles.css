@@ -1770,7 +1770,7 @@ html.lb-lock{overflow:hidden}
   .nav__item--right{margin-left:auto}
 }
 
-/* AI tools list on lab.html */
+/* AI tools list (Lab section on home) */
 .tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 24px;font-size:16px;font-weight:600}
 .tools .project-link__mark{gap:8px}
 .tools .project-link__icon{width:22px;height:22px;border-radius:5px}
@@ -2280,7 +2280,6 @@ main:has(> .closing:last-child){padding-bottom:0}
 
 /* Lab: the products as Work-style cells - label, name and what it is on the left; the live site in a thin-framed
    browser window on the right that scrolls through the page and turns to colour on hover, like the Work app previews */
-.lab__head{margin-top:0}
 .lab__intro{white-space:normal;max-width:44em}
 .roles--lab .role__year{letter-spacing:.06em;text-transform:uppercase}
 .roles--lab .story{margin-bottom:0}
