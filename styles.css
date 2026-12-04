@@ -1967,9 +1967,14 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 :root{--mono:ui-monospace,'SF Mono','Fira Code','JetBrains Mono',Menlo,Consolas,monospace;--dash:color-mix(in srgb,var(--ink) 18%,transparent)}
 
 /* labels: small monospace capitals in the accent */
-.work-min__head,.stack__label,.edu__title,.chapter__span,.look__story-eyebrow,.tag,.ch-card__lbl,.contact__lbl,.docu__tag,.docu__poster-kicker,.logo__note{
+.work-min__head,.stack__label,.edu__title,.chapter__span,.look__story-eyebrow,.tag,.ch-card__lbl,.contact__lbl,.docu__tag,.docu__poster-kicker,.logo__note,.about-more__link{
   font-family:var(--mono);font-weight:700;letter-spacing:.12em}
 .work-min__head{color:var(--accent);font-size:14px}
+/* home: "More about me" sits just above the footer, right-aligned over the social links, in the section-heading style */
+.about-more{box-sizing:border-box;width:100%;max-width:calc(var(--maxw) + 80px);margin:96px auto 0;padding:0 40px 16px;text-align:right}
+.about-more__link{color:var(--accent);font-size:14px;text-transform:uppercase;text-decoration:none;text-underline-offset:5px}
+.about-more__link:hover{text-decoration:underline}
+@media (max-width:760px){.about-more{margin-top:64px;padding:0 20px 12px;text-align:left}}  /* the footer stacks left on phones */
 .stack__label{color:var(--accent);font-size:12.5px}
 .edu__title{font-size:14px}
 /* names, handles, years and small meta read like terminal output */
