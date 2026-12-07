@@ -2149,7 +2149,7 @@ html:has(.swim){overflow-x:clip}
 @media (max-width:480px){.role__side .story__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .roles .role__nums li{font-family:var(--mono);font-size:12px;border-radius:3px;padding:5px 10px}
 @media (max-width:760px){
-  .roles{grid-template-columns:minmax(0,1fr);gap:48px}
+  .roles{grid-template-columns:minmax(0,1fr);gap:1px}
   .roles .role{grid-template-columns:minmax(0,1fr);padding:24px 20px}
   .role__side .apps{flex-direction:row}
 }
