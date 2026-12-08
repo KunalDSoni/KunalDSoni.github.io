@@ -29,7 +29,9 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # --offline: only local files/anchors, so external sites being slow never fails the build
-          args: --offline --root-dir "${{ github.workspace }}" --include-fragments --no-progress "*.html"
+          # --index-files: "./#work" points at index.html, so its anchors get checked
+          lycheeVersion: v0.24.2
+          args: --offline --root-dir "${{ github.workspace }}" --index-files index.html --include-fragments --no-progress "*.html"
           fail: true
 
   guard-content:
