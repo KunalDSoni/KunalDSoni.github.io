@@ -1978,6 +1978,8 @@ html:has(.look--vt) .nav{view-transition-name:site-nav}
 @keyframes about-caret{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.about-more__link::after{animation:none}}
 .about-more__link:hover{text-decoration:underline}
+.about-more__link--cv{margin-right:2.4em}
+.about-more__link--cv::after{content:"\2193";animation:none;font-weight:400}
 @media (max-width:760px){.about-more{margin-top:64px;padding:0 20px 12px;text-align:left}}  /* the footer stacks left on phones */
 .stack__label{color:var(--accent);font-size:12.5px}
 .edu__title{font-size:14px}
