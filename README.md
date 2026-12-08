@@ -1,6 +1,6 @@
 # Kunal D Soni — Personal Site
 
-Personal site of Kunal D Soni - a software engineer. Life first (travel, food, books), with work, case studies and impact one click away.
+Personal site of Kunal D Soni - a software engineer. Work first (roles, stack, recommendations, education, Lab), with life (travel, food, books) on the About page and a downloadable CV.
 
 **Live site:** https://kunaldsoni.github.io/
 
@@ -8,13 +8,15 @@ Personal site of Kunal D Soni - a software engineer. Life first (travel, food, b
 
 | File | Page |
 | --- | --- |
-| `index.html` | Home: roles at Astratech/BOTIM, Dopay, Mintoak, Novo, Pedagogy, with key results |
-| `life.html` | Travel, food, books, documentaries |
-| `startups.html`, `products.html`, `impact.html`, `case-*.html` | Redirect to the home page (old links keep working); `ai-agents.html` redirects to `work.html` |
+| `index.html` | Home: roles at Astratech/BOTIM, Dopay, Mintoak, Novo, Pedagogy, plus Stack, Recommendations, Education and Lab |
+| `about.html` | Travel, food, books, documentaries |
+| `recommendations.html` | Recommendations from LinkedIn |
+| `Kunal-D-Soni-CV.pdf` | Two-page A4 CV, built by `scripts/build-cv.py` |
+| `work.html`, `life.html`, `startups.html`, `products.html`, `impact.html`, `ai-agents.html`, `case-*.html` | Redirects so old links keep working (`philosophy.html` is an unlisted, noindex page) |
 | `404.html` | Not-found page (GitHub Pages serves it automatically) |
 | `styles.css`, `script.js` | Shared styles and scripts |
 | `assets/` | Web-optimised images, logos and MP4 videos |
-| `sitemap.xml`, `robots.txt`, `llms.txt`, `og-image.png`, `favicon.svg` | SEO / sharing |
+| `sitemap.xml`, `robots.txt`, `llms.txt`, `og-image.jpg`, `favicon.svg` | SEO / sharing |
 
 Plain HTML/CSS/JS, no build step.
 
@@ -43,9 +45,8 @@ npx html-validate "*.html"
 
 ## Light and dark mode
 
-A tiny script in each page's `<head>` sets `<html data-time="...">` from the browser's
-`prefers-color-scheme`: `night` (dark) when the browser prefers dark, otherwise `morning` (light, the default).
-`script.js` switches live if the browser theme changes. There is no manual toggle.
+A tiny script in each page's `<head>` sets `<html data-time="...">`: the visitor's own pick from the sun/moon switch
+(saved in `localStorage`) wins; otherwise it follows `prefers-color-scheme` - `night` (dark) or `morning` (light, the default).
 
 ## Changing the site URL
 

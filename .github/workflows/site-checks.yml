@@ -39,14 +39,14 @@ jobs:
       - name: Key sections still present
         run: |
           set -e
-          # home page lives in work.html; index.html only redirects to it
-          grep -q 'url=work.html' index.html || { echo "::error::index.html no longer redirects to work.html"; exit 1; }
-          grep -q 'data-time' work.html || { echo "::error::Time-of-day theme script missing"; exit 1; }
-          for f in work.html life.html; do
+          # home page is index.html; work.html and life.html only redirect
+          grep -q 'data-time' index.html || { echo "::error::Colour-mode script missing"; exit 1; }
+          grep -q 'application/ld+json' index.html || { echo "::error::Person structured data missing"; exit 1; }
+          for f in index.html about.html recommendations.html; do
             grep -q 'rel="canonical"' "$f" || { echo "::error::$f has no canonical tag"; exit 1; }
             grep -q 'property="og:image"' "$f" || { echo "::error::$f has no og:image"; exit 1; }
           done
-          test -f sitemap.xml && test -f 404.html
+          test -f sitemap.xml && test -f 404.html && test -f Kunal-D-Soni-CV.pdf
           python3 scripts/version-assets.py
           git diff --exit-code -- '*.html' || { echo "::error::CSS/JS version tags are stale - run: python3 scripts/version-assets.py"; exit 1; }
           if grep -nE 'href="#"' *.html; then echo "::error::Placeholder href=\"#\" links found"; exit 1; fi
