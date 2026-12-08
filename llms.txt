@@ -1,10 +1,16 @@
 # Kunal D Soni
 
-> Software engineer. Builds payment systems by day (12 years across QA, release engineering, and product in the UAE, US, and India); this site is mostly about life - travel, food, and books.
-
+> Software engineer with 12 years building fintech and edtech products - payments, banking and the quality behind them - in the UAE, US and India. Four fintechs and one edtech, built from scratch with teams across four continents.
 
 ## Pages
 
-- [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results
-- [About](https://kunaldsoni.github.io/about.html): Travel, food, books, and documentaries
-- [Built solo, with AI](https://kunaldsoni.github.io/#lab-head): AI agents and products built, with links to each live site or GitHub repo
+- [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results; plus Stack, Recommendations, Education and Lab
+- [Lab](https://kunaldsoni.github.io/#lab-head): AI agents and products built solo with AI, with links to each live site or GitHub repo
+- [Recommendations](https://kunaldsoni.github.io/recommendations.html): What colleagues say, from LinkedIn
+- [About](https://kunaldsoni.github.io/about.html): Life beyond work - travel, food, books and documentaries
+- [CV (PDF)](https://kunaldsoni.github.io/Kunal-D-Soni-CV.pdf): Two-page A4 CV
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/kunaldsoni/)
+- [GitHub](https://github.com/kunaldsoni)
