@@ -75,6 +75,8 @@ html,body{{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color
                     "--virtual-time-budget=8000", f"--print-to-pdf={OUT_PDF}",
                     OUT_HTML.as_uri()], check=True, capture_output=True)
     print(f"wrote {OUT_PDF.relative_to(ROOT)} ({OUT_PDF.stat().st_size // 1024} KB)")
+    # re-stamp the Download CV link (?v=hash) so visitors get this build, not a cached one
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "version-assets.py")], check=True)
 
 if __name__ == "__main__":
     main()
