@@ -7,7 +7,7 @@ one print page (scripts/cv/cv.html) and prints it to PDF with headless Chrome.
 
     python3 scripts/build-cv.py
 """
-import re, subprocess, sys, pathlib, shutil
+import re, subprocess, sys, pathlib, shutil, html as htmllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "scripts" / "cv"
@@ -41,7 +41,38 @@ def scope(css, cls):
         out.append(f"{sels}{{{rule}}}")
     return "\n".join(out)
 
+def site_stack():
+    """The home page's Stack section as [(group, [tool, ...])], in page order."""
+    site = (ROOT / "index.html").read_text()
+    groups = []
+    for label, body in re.findall(r'<dt class="stack__label">(.*?)</dt><dd>(.*?)</dd>', site, re.S):
+        tools = []
+        for li in re.findall(r"<li>(.*?)</li>", body, re.S):
+            li = re.sub(r'<span class="[^"]*__go"[^>]*>.*?</span>', "", li)  # drop the "domain ↗" hover label
+            tools.append(htmllib.unescape(re.sub(r"<[^>]+>", "", li)).strip())
+        groups.append((htmllib.unescape(label).strip(), tools))
+    if not groups:
+        sys.exit("index.html: no Stack groups found")
+    return groups
+
+def sync_skills(path):
+    """Rewrite the CV's "Skills and tools" list from the site's Stack, so the two always match."""
+    s = path.read_text()
+    groups = site_stack()
+    rows = []
+    for i, (label, tools) in enumerate(groups):
+        last = ' style="border-bottom: 1px solid #d4d4d8"' if i == len(groups) - 1 else ""
+        e = lambda t: htmllib.escape(t, quote=False)
+        rows.append(f'<div class="sk"{last}><dt>{e(label)}</dt><dd>{e(", ".join(tools))}</dd></div>')
+    new, n = re.subn(r'(Skills and tools</h2>\s*<dl[^>]*>\n).*?(\n</dl>)',
+                     lambda m: m.group(1) + "\n".join(rows) + m.group(2), s, count=1, flags=re.S)
+    if n != 1:
+        sys.exit(f"{path.name}: Skills and tools list not found")
+    if new != s:
+        path.write_text(new)
+
 def main():
+    sync_skills(SRC / "page2.dc.html")
     parts, styles = [], []
     for i, name in enumerate(["page1.dc.html", "page2.dc.html"], 1):
         css, body = page(SRC / name)
