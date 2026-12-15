@@ -1287,9 +1287,17 @@ body > main{flex:1 0 auto}
 .role__co:has(.role__places){display:flex;align-items:center;justify-content:space-between;gap:16px}
 .role__co .role__places{display:flex;align-items:center;font-size:.62em;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit;line-height:1.15;white-space:nowrap;min-width:0}
 .role__co .role__places .place-link{align-items:center}
-.role__co .role__route{display:block;flex:none;width:44px;height:5px;margin:0 8px;font-size:inherit;
-  background:radial-gradient(circle,var(--brand) 2.4px,transparent 2.6px) left center/5px 5px no-repeat,radial-gradient(circle,var(--brand) 2.4px,transparent 2.6px) right center/5px 5px no-repeat,
-  repeating-linear-gradient(90deg,var(--brand) 0 4px,transparent 4px 7px) center/calc(100% - 14px) 1.5px no-repeat}
+@property --route{syntax:'<color>';inherits:true;initial-value:#9a9aa0}
+/* at rest the route is a quiet grey; hovering the role paints it in the company colour and sets the dashes moving from the first city to the second */
+.role__co .role__route{--route:color-mix(in srgb,var(--muted) 55%,transparent);position:relative;display:block;flex:none;width:44px;height:5px;margin:0 8px;font-size:inherit;
+  background:radial-gradient(circle,var(--route) 2.4px,transparent 2.6px) left center/5px 5px no-repeat,radial-gradient(circle,var(--route) 2.4px,transparent 2.6px) right center/5px 5px no-repeat;
+  transition:--route .25s}
+.role__co .role__route::before{content:"";position:absolute;left:7px;right:7px;top:50%;height:1.5px;transform:translateY(-50%);
+  background:repeating-linear-gradient(90deg,var(--route) 0 4px,transparent 4px 7px) 0 0/7px 100% repeat-x}
+.role:hover .role__co .role__route,.role:focus-within .role__co .role__route{--route:var(--brand)}
+.role:hover .role__co .role__route::before,.role:focus-within .role__co .role__route::before{animation:route-flow .6s linear infinite}
+@keyframes route-flow{to{background-position:7px 0}}
+@media (prefers-reduced-motion:reduce){.role__co .role__route{transition:none}.role__co .role__route::before{animation:none!important}}
 @media (max-width:760px){.role__co .role__route{width:30px;margin:0 6px}}
 .role__co .wordmark-dubai{height:1.3em;margin:0;vertical-align:middle}
 .role__co .role__places .wordmark-abudhabi{height:1em}
