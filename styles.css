@@ -1283,6 +1283,10 @@ body > main{flex:1 0 auto}
 /* Company rows: logo on the left, place on the right, both on the text baseline */
 .role__co:has(.brand){text-align:justify;text-align-last:justify}
 .role__co .wordmark-abudhabi{height:.833em;margin:0;vertical-align:-.01em}
+/* two places for one company: kept together on the right, split by a dot */
+.role__co .role__places{display:inline-block;text-align-last:auto;font-size:inherit;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit;white-space:nowrap}
+.role__co .role__sep{font-size:inherit;margin:0 .3em;color:var(--muted);font-weight:500}
+.role__co .wordmark-dubai{height:1.1em;margin:0;vertical-align:-.3em}
 .role__co .brand .brand__go{font-size:.55em;font-weight:600;color:var(--brand)}
 .role__year{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:4px}
 .role__title{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--accent)}
@@ -1473,14 +1477,14 @@ body > main{min-width:0;width:100%}
 .role__co .place-link .place-link__go{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:.55em;font-weight:600;letter-spacing:0;color:var(--brand);opacity:0;transition:max-width .35s ease,opacity .25s,margin .35s}
 .place-link:hover .place-link__go,.place-link:focus-visible .place-link__go{max-width:11em;opacity:1;margin-right:.6em}
 /* hovering anywhere on the role paints the city in the colour of the company logo beside it */
-.role__co .brand--mintoak ~ .place-link{--brand:#5f9e34}
-.role__co .brand--novo ~ .place-link{--brand:#3e44da}
-.role__co .brand--pedagogy ~ .place-link{--brand:#e26a2c}
-.role__co .brand--botim ~ .place-link{--brand:#2b3be6}
-.role__co .brand--dopay ~ .place-link{--brand:#6e37cc}
-[data-time="night"] .role__co .brand--novo ~ .place-link{--brand:#7a80ff}
-[data-time="night"] .role__co .brand--botim ~ .place-link{--brand:#8a93ff}
-[data-time="night"] .role__co .brand--dopay ~ .place-link{--brand:#b58cff}
+.role__co .brand--mintoak ~ .place-link,.role__co .brand--mintoak ~ .role__places .place-link{--brand:#5f9e34}
+.role__co .brand--novo ~ .place-link,.role__co .brand--novo ~ .role__places .place-link{--brand:#3e44da}
+.role__co .brand--pedagogy ~ .place-link,.role__co .brand--pedagogy ~ .role__places .place-link{--brand:#e26a2c}
+.role__co .brand--botim ~ .place-link,.role__co .brand--botim ~ .role__places .place-link{--brand:#2b3be6}
+.role__co .brand--dopay ~ .place-link,.role__co .brand--dopay ~ .role__places .place-link{--brand:#6e37cc}
+[data-time="night"] .role__co .brand--novo ~ .place-link,[data-time="night"] .role__co .brand--novo ~ .role__places .place-link{--brand:#7a80ff}
+[data-time="night"] .role__co .brand--botim ~ .place-link,[data-time="night"] .role__co .brand--botim ~ .role__places .place-link{--brand:#8a93ff}
+[data-time="night"] .role__co .brand--dopay ~ .place-link,[data-time="night"] .role__co .brand--dopay ~ .role__places .place-link{--brand:#b58cff}
 .role__co .place-link{transition:color .25s}
 .role:hover .role__co .place-link,.role__co .place-link:focus-visible{color:var(--brand)}
 @media (prefers-reduced-motion:reduce){.place-link *,.role__co .place-link{transition:none!important}}
