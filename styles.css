@@ -7,6 +7,15 @@
   src:url(assets/fonts/switzer-variable-italic.woff2) format('woff2')}
 @font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;
   src:url(assets/fonts/pressstart2p-latin.woff2) format('woff2')}
+/* Hind and Kalam (Devanagari) - the poem note on the About page; SIL OFL, see assets/fonts/README.md */
+@font-face{font-family:'Hind';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/hind-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Hind';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/hind-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 :root{
   --ink:#0b0b0c;
   --paper:#ffffff;
@@ -1751,9 +1760,23 @@ html.lb-lock{overflow:hidden}
 .docu__play--yt .docu__btn::after{left:39%;top:30%;border-left-width:3.6cqw;border-top-width:2.6cqw;border-bottom-width:2.6cqw}
 
 /* ---------- Poem: the book page on the left, its title, poet and an English reading on the right ---------- */
-.poem{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center;max-width:980px;margin-top:20px}
-.poem__text{margin:0;padding:4px 0 4px 24px;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
-.poem__text p{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.85;color:var(--ink)}
+.poem{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:20px}
+/* The note: a ruled notepad page. Devanagari hangs from its line, so each ruling runs through the shirorekha
+   (the headline bar), not under the letters. The rulings are a background repeating every --row; their offset
+   puts each one on the bar: in a --row line box, Hind's bar centre sits .359em above the middle of the row
+   (Kalam's .341em), measured from the fonts. Wrapped lines stay on the rulings because they share --row. */
+.poem__note{--row:36px;--fs:22px;--sfs:28px;--pad:64px;position:relative;margin:0;padding:var(--row) 28px var(--row) var(--pad);
+  color:#1d2a6b;background-color:#fffdf6;
+  background-image:linear-gradient(90deg,transparent calc(var(--pad) - 18px),#f0a3a3 calc(var(--pad) - 18px),#f0a3a3 calc(var(--pad) - 16px),transparent calc(var(--pad) - 16px)),
+    repeating-linear-gradient(180deg,#c9d7f2 0 1px,transparent 1px var(--row));
+  background-position:0 0,0 calc(var(--row) / 2 - var(--fs) * .359 - .5px);
+  box-shadow:0 14px 36px rgba(60,40,0,.14);transform:rotate(1.2deg);transition:transform .4s ease}
+.poem__note::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:28px;margin-left:-55px;background:rgba(242,214,150,.75);transform:rotate(-3deg)}
+.poem__note:hover{transform:rotate(0)}
+.poem__note p{margin:0;font-family:'Hind',sans-serif;font-size:var(--fs);line-height:var(--row);color:inherit}
+.poem__note footer{margin-top:var(--row);text-align:right}
+.poem__sign{position:relative;top:calc(var(--sfs) * .341 - var(--fs) * .359);font-family:'Kalam','Caveat',cursive;font-style:normal;font-size:var(--sfs);line-height:var(--row);color:#2222ee}
+html[data-time="night"] .poem__note{background-color:#f3efe4;box-shadow:0 14px 36px rgba(0,0,0,.5)}
 .poem__side{max-width:460px}
 .poem__title{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.35;color:var(--ink)}
 .poem__title-en{margin:6px 0 0;font-size:16px;font-style:italic;color:var(--muted)}
@@ -1768,11 +1791,12 @@ html.lb-lock{overflow:hidden}
 .poem__en p{margin:14px 0 0;padding-left:16px;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:17px;line-height:1.7;color:var(--ink)}
 @media (max-width:760px){
   .poem{grid-template-columns:1fr;gap:28px;justify-items:center}
-  .poem__text{width:min(100%,340px);text-align:left}
+  .poem__note{width:min(100%,440px);text-align:left}
   .poem__side{text-align:center}
   .poem__en p{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){.poem__en summary::after{transition:none}}
+@media (max-width:480px){.poem__note{--fs:19px;--sfs:22px;--pad:46px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){.poem__en summary::after,.poem__note{transition:none}}
 
 /* Tag pills: company names link to their LinkedIn page (lift + "LinkedIn ↗" reveal) */
 .tag-link{position:relative;display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;border-radius:2px;outline-offset:3px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),color .2s}
@@ -2355,3 +2379,12 @@ main:has(> .closing:last-child){padding-bottom:0}
   .swim__title{display:block;white-space:normal;font-size:clamp(22px,6.4vw,28px);text-wrap:pretty}
   .work-min__intro.swim__intro{max-width:100%}
 }
+
+/* Four-photo row (Art & Raw): 2×2 on every screen */
+.travel-videos.travel-videos--four{grid-template-columns:repeat(2,1fr);max-width:640px}
+.travel-videos.travel-videos--four .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
+@media (max-width:900px){.travel-videos.travel-videos--four{max-width:none}}
+/* books: cover and title both open Wikipedia; hovering anywhere on the card lifts the title and shows "en.wikipedia.org ↗", like the Abu Dhabi / Dubai marks */
+.books-cards .book-link{display:block;color:inherit;text-decoration:none}
+.books-cards .life-photo--book:hover .life-mark-link__mark{transform:translateY(-3px)}
+.books-cards .life-photo--book:hover .life-mark-link__go{opacity:1;transform:translate(-50%,4px)}
