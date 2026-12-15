@@ -1283,10 +1283,13 @@ body > main{flex:1 0 auto}
 /* Company rows: logo on the left, place on the right, both on the text baseline */
 .role__co:has(.brand){text-align:justify;text-align-last:justify}
 .role__co .wordmark-abudhabi{height:.833em;margin:0;vertical-align:-.01em}
-/* two places for one company: kept together on the right, split by a dot */
-.role__co .role__places{display:inline-block;text-align-last:auto;font-size:inherit;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit;white-space:nowrap}
-.role__co .role__sep{font-size:inherit;margin:0 .3em;color:var(--muted);font-weight:500}
-.role__co .wordmark-dubai{height:1.1em;margin:0;vertical-align:-.3em}
+/* two places for one company: stacked on the right, one above the other, logo centred beside them */
+.role__co:has(.role__places){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.role__co .role__places{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:.68em;color:inherit;margin-left:0;letter-spacing:0;font-weight:inherit;line-height:1.15}
+.role__co .role__places .place-link{align-items:center}
+.role__co .role__sep{display:none}
+.role__co .wordmark-dubai{height:1.3em;margin:0;vertical-align:middle}
+.role__co .role__places .wordmark-abudhabi{height:1em}
 .role__co .brand .brand__go{font-size:.55em;font-weight:600;color:var(--brand)}
 .role__year{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:4px}
 .role__title{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--accent)}
