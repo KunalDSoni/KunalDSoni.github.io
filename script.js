@@ -1046,3 +1046,16 @@ function onThemeChange(cb) {
     h.innerHTML = '<span class="visually-hidden">' + esc(text) + '</span><span aria-hidden="true">' + words + '</span>';
   });
 })();
+
+/* Header menu: split each link's label into letters for the hover roll; screen readers get the plain label */
+(() => {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.nav__menu .nav__link').forEach(a => {
+    const el = a.querySelector('.nav__full') || (a.children.length ? null : a);
+    if (!el || el.dataset.nr) return;
+    el.dataset.nr = '1';
+    const text = el.textContent.trim();
+    el.innerHTML = '<span class="visually-hidden">' + esc(text) + '</span><span class="nr" aria-hidden="true">' +
+      [...text].map((ch, i) => '<span class="nr__l" style="--i:' + i + '">' + esc(ch) + '</span>').join('') + '</span>';
+  });
+})();
