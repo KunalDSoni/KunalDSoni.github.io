@@ -2395,3 +2395,13 @@ main:has(> .closing:last-child){padding-bottom:0}
 .bw__l{display:inline-block;animation:bw-breathe 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.15s)}
 @keyframes bw-breathe{from{font-weight:100}to{font-weight:900}}
 @media (prefers-reduced-motion:reduce){.bw__l{animation:none;font-weight:800}}
+
+/* Header menu hover: the hovered link's letters roll up into a blue copy, one after another, while the other links fade back (script.js splits the letters; mouse only) */
+.nr{display:inline-flex;height:22px;overflow:hidden;vertical-align:top}
+.nr__l{display:inline-block;white-space:pre;text-shadow:0 22px 0 var(--accent);transition:transform .5s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i) * 22ms)}
+@media (hover:hover) and (pointer:fine){
+  .nav__link{transition:color .2s,opacity .3s}
+  .nav__menu:has(.nav__link:hover) .nav__link:not(:hover){opacity:.35}
+  .nav__link:hover .nr__l{transform:translateY(-22px)}
+}
+@media (prefers-reduced-motion:reduce){.nr__l{transition:none}}
