@@ -2388,3 +2388,10 @@ main:has(> .closing:last-child){padding-bottom:0}
 .books-cards .book-link{display:block;color:inherit;text-decoration:none}
 .books-cards .life-photo--book:hover .life-mark-link__mark{transform:translateY(-3px)}
 .books-cards .life-photo--book:hover .life-mark-link__go{opacity:1;transform:translate(-50%,4px)}
+
+/* Section titles: same small accent capitals, set in Switzer so the letters can breathe between thin and black, one beat apart (script.js splits the letters) */
+.work-min__head{font-family:'Switzer',sans-serif}
+.bw__w{white-space:nowrap}
+.bw__l{display:inline-block;animation:bw-breathe 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.15s)}
+@keyframes bw-breathe{from{font-weight:100}to{font-weight:900}}
+@media (prefers-reduced-motion:reduce){.bw__l{animation:none;font-weight:800}}

@@ -1031,3 +1031,18 @@ function onThemeChange(cb) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
   }
 })();
+
+/* Section titles: split each into letters for the breathing-weight animation; screen readers get the plain title */
+(() => {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.work-min__head').forEach(h => {
+    if (h.dataset.bw) return;
+    h.dataset.bw = '1';
+    const text = h.textContent.trim();
+    let i = 0;
+    const words = text.split(' ').map(word =>
+      '<span class="bw__w">' + [...word].map(ch => '<span class="bw__l" style="--i:' + (i++) + '">' + esc(ch) + '</span>').join('') + '</span>'
+    ).join(' ');
+    h.innerHTML = '<span class="visually-hidden">' + esc(text) + '</span><span aria-hidden="true">' + words + '</span>';
+  });
+})();
