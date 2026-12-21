@@ -4,11 +4,11 @@
 
 ## Pages
 
-- [Work (home)](https://kunaldsoni.github.io/): Astratech (BOTIM), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results; plus Stack, Recommendations, Education and Lab
-- [Lab](https://kunaldsoni.github.io/#lab-head): AI agents and products built solo with AI, with links to each live site or GitHub repo
-- [Recommendations](https://kunaldsoni.github.io/recommendations.html): What colleagues say, from LinkedIn
-- [About](https://kunaldsoni.github.io/about.html): Life beyond work - travel, food, books and documentaries
-- [CV (PDF)](https://kunaldsoni.github.io/Kunal-D-Soni-CV.pdf): Two-page A4 CV
+- [Work (home)](https://kunaldsoni.com/): Astratech (BOTIM), Dopay, Mintoak, Novo, Pedagogy - roles, what I built, key results; plus Stack, Recommendations, Education and Lab
+- [Lab](https://kunaldsoni.com/#lab-head): AI agents and products built solo with AI, with links to each live site or GitHub repo
+- [Recommendations](https://kunaldsoni.com/recommendations.html): What colleagues say, from LinkedIn
+- [About](https://kunaldsoni.com/about.html): Life beyond work - travel, food, books and documentaries
+- [CV (PDF)](https://kunaldsoni.com/Kunal-D-Soni-CV.pdf): Two-page A4 CV
 
 ## Elsewhere
 

@@ -2,7 +2,7 @@
 
 Personal site of Kunal D Soni - a software engineer. Work first (roles, stack, recommendations, education, Lab), with life (travel, food, books) on the About page and a downloadable CV.
 
-**Live site:** https://kunaldsoni.github.io/
+**Live site:** https://kunaldsoni.com/
 
 ## Structure
 
@@ -50,6 +50,8 @@ A tiny script in each page's `<head>` sets `<html data-time="...">`: the visitor
 
 ## Changing the site URL
 
-The repo is named `KunalDSoni.github.io`, so GitHub Pages serves it at the root:
-https://kunaldsoni.github.io/. All canonical / Open Graph / sitemap URLs use that address.
-If you add a custom domain, replace `https://kunaldsoni.github.io/` everywhere and add a `CNAME` file.
+GitHub Pages publishes `main` from the `KunalDSoni.github.io` repo, and the `CNAME` file serves it at
+https://kunaldsoni.com/ (DNS on Cloudflare: four A records to GitHub Pages' 185.199.108-111.153 and
+`www` as a CNAME to `kunaldsoni.github.io`, all DNS only). Every push to `main` goes live.
+All canonical / Open Graph / sitemap URLs use https://kunaldsoni.com/; to move domains, replace it
+everywhere and update `CNAME`.
