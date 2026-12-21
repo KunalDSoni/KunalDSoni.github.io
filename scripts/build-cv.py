@@ -49,7 +49,13 @@ def site_stack():
         tools = []
         for li in re.findall(r"<li>(.*?)</li>", body, re.S):
             li = re.sub(r'<span class="[^"]*__go"[^>]*>.*?</span>', "", li)  # drop the "domain ↗" hover label
-            tools.append(htmllib.unescape(re.sub(r"<[^>]+>", "", li)).strip())
+            name = htmllib.unescape(re.sub(r"<[^>]+>", "", li)).strip()
+            if not name:  # logo-only tools (AFS): take the name from the link's aria-label
+                m = re.search(r'aria-label="([^"]+?), opens', li)
+                name = htmllib.unescape(m.group(1)).strip() if m else ""
+            if not name:
+                sys.exit(f"index.html: a Stack tool in {label!r} has no name")
+            tools.append(name)
         groups.append((htmllib.unescape(label).strip(), tools))
     if not groups:
         sys.exit("index.html: no Stack groups found")

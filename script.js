@@ -90,10 +90,10 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
   const KEY = 'kds-mode';
   const THEME_COLOR = { morning: '#ffffff', night: '#0e1016' };
   // favicon follows the colour mode too: [background, letters]
-  const ICON_COLORS = { morning: ['#ffffff', '#2222EE'], night: ['#0e1016', '#9aabff'] };
+  const ICON_COLORS = { morning: ['#ffffff', '#0a3fd6'], night: ['#0e1016', '#6e8fff'] };
   const iconSvg = (bg, fg) => 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="' + bg +
-    '" stroke="' + fg + '" stroke-opacity=".35" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-family="Archivo, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="29" fill="' + fg + '" letter-spacing="-1">KS</text></svg>');
+    '" stroke="' + fg + '" stroke-opacity=".35" stroke-width="3"/><g transform="translate(4 16) scale(.6667)" fill="' + fg + '"><path d="M0 0H20L6 24L20 48H0Z"/><path d="M26 0H28A24 24 0 0 1 28 48H26Z"/><path d="M72 0A12 12 0 0 0 72 24Z"/><path d="M72 24A12 12 0 0 1 72 48Z"/></g></svg>');
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   const saved = () => { try { const m = localStorage.getItem(KEY); return m === 'night' || m === 'morning' ? m : null; } catch (e) { return null; } };
   let btn = null;
