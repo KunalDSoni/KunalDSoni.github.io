@@ -176,7 +176,14 @@ if (!reduceMotion) document.querySelectorAll('.svc').forEach(el => svcIO.observe
     cap.textContent = text;
     dlg.showModal();
   }
+  // Phones: a photo inside a link (book covers, garden path) shows the photo, not the site; the caption below still links out
+  const phone = window.matchMedia('(hover:none), (max-width:760px)');
   imgs.forEach(img => {
+    img.closest('.book-link')?.addEventListener('click', e => {
+      if (!phone.matches) return;
+      e.preventDefault();
+      if (e.target !== img) open(img); // tap on the white frame; the photo's own click opens itself
+    });
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', 'Open photo: ' + (img.alt || 'photo'));
