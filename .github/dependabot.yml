@@ -1,0 +1,11 @@
+version: 2
+# The site checks lock outside tools to exact commits; this offers one monthly
+# pull request with newer versions. Merging it is still a manual choice.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      site-checks:
+        patterns: ["*"]
