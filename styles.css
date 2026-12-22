@@ -1157,7 +1157,8 @@ html[data-time="night"] .life-photo__frame{box-shadow:0 6px 22px rgba(0,0,0,.45)
   .life-year__head--hero{gap:10px}
 }
 @media (max-width:560px){
-  .travel-videos{grid-template-columns:repeat(3,1fr);gap:10px}
+  /* minmax(0,…): a wide logo or long word in a caption must not stretch its column */
+  .travel-videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .travel-videos .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
   .travel-videos .life-photo__frame{padding:5px}
   .travel-videos[style*="repeat("] .life-photo__frame{padding:6px 6px 26px}
@@ -1711,6 +1712,13 @@ html.lb-lock{overflow:hidden}
 .logo-ferrari-world{display:block;height:92px;width:auto}
 @media (max-width:560px){
   .logo-ferrari-world{height:56px}
+  /* two logos side by side (WeWork x Hub71) share the narrow column instead of spilling out */
+  .life-photo figcaption.logo-pair{gap:4px!important;padding:0}
+  .logo-pair .life-mark-link{flex:0 1 92px;min-width:0}
+  .logo-pair .life-mark-link:last-child{flex-basis:62px}
+  /* same row: keep the single logo in scale and every caption on one line */
+  .travel-videos:has(.logo-pair) figcaption:not(.logo-pair) .logo-burj-khalifa{max-width:18vw}
+  .travel-videos:has(.logo-pair) figcaption{min-height:44px;display:flex;align-items:center;justify-content:center}
   .life-year--hero .life-photo figcaption .life-mark-link__go{font-size:12px}
 }
 .travel-videos[style*="repeat("] .life-photo:nth-child(3){grid-column:auto;max-width:none;margin:0}
@@ -2431,3 +2439,4 @@ html[data-time="night"] .travel-videos--four .life-photo--path figcaption{color:
 /* Frappuccino: captioned the way the Starbucks menu writes it - bold drink name */
 .life-photo figcaption.menu-cap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0 6px}
 .menu-cap__name{font-family:'Switzer',sans-serif;font-weight:700;font-size:19px;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+@media (max-width:560px){.life-photo figcaption.menu-cap{padding:0 2px}.menu-cap__name{font-size:min(19px,3.7vw)}}
