@@ -31,7 +31,7 @@ def csp_for(html):
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
-        "connect-src https://noembed.com",
+        "connect-src 'self' https://noembed.com",
         "frame-src https://www.youtube-nocookie.com",
         "base-uri 'self'",
         "form-action 'none'",

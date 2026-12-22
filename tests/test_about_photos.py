@@ -54,6 +54,12 @@ class AboutPhotos(unittest.TestCase):
     def test_no_jpg_photos(self):
         self.assertEqual([img for img in self.images if re.search(r"\.jpe?g", img)], [])
 
+    def test_gallery_copies_stay_lazy(self):
+        """cloneNode() on a lazy <img> makes Chrome download it at once: 39 photos instead of a few."""
+        page = (ROOT / "about.html").read_text(encoding="utf-8")
+        gallery_script = page[page.index("'.photo-marquee__track').forEach"):].split("</script>")[0]
+        self.assertNotIn("cloneNode(true)", gallery_script)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,7 +34,7 @@ class Policy(unittest.TestCase):
         self.assertEqual(
             version_assets.csp_for(""),
             "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-            "font-src 'self'; media-src 'self'; connect-src https://noembed.com; "
+            "font-src 'self'; media-src 'self'; connect-src 'self' https://noembed.com; "
             "frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'none'")
 
 
