@@ -52,20 +52,38 @@ def has_gps(data):
     return any(_tiff_has_gps(data[m.start():]) for m in re.finditer(rb"II\*\0|MM\0\*", data))
 
 
+# Inside picture data, FF 00 is a plain FF and FF D0-D7 are resync marks; any other marker ends the scan
+SCAN_END = re.compile(rb"\xff+[^\x00\xd0-\xd7\xff]", re.S)
+
+
 def _strip_jpeg(data):
+    """Walk the file part by part. Whatever follows the main picture (phones add previews there) is dropped."""
     out, pos, orientation = [data[:2]], 2, 1
-    while data[pos + 1] != 0xDA:  # 0xDA: the picture itself starts here
-        marker, size = data[pos + 1], 2 + struct.unpack_from(">H", data, pos + 2)[0]
-        body = data[pos + 4:pos + size]
+    while True:
+        if data[pos] != 0xFF:
+            raise ValueError("not a readable JPEG")
+        while data[pos + 1] == 0xFF:  # legal padding before a marker
+            pos += 1
+        marker = data[pos + 1]
+        if marker == 0xD9:
+            out.append(data[pos:pos + 2])
+            break
+        end = pos + 2 + struct.unpack_from(">H", data, pos + 2)[0]
+        if marker == 0xDA:
+            scan_end = SCAN_END.search(data, end)
+            if not scan_end:
+                raise ValueError("the picture is cut short")
+            end = scan_end.start()
+        body = data[pos + 4:end]
         if marker == 0xE1 and body.startswith(b"Exif\0\0"):
             orientation = _orientation(body[6:])
         if marker not in (0xE1, 0xED, 0xFE) and not (marker == 0xE2 and body.startswith(b"MPF\0")):
-            out.append(data[pos:pos + size])
-        pos += size
+            out.append(data[pos:end])
+        pos = end
     if orientation != 1:
         exif = b"Exif\0\0MM\0*" + struct.pack(">IHHHIHHI", 8, 1, ORIENTATION, 3, 1, orientation, 0, 0)
         out.insert(1, b"\xff\xe1" + struct.pack(">H", len(exif) + 2) + exif)
-    return b"".join(out) + data[pos:]
+    return b"".join(out)
 
 
 def _strip_png(data):
@@ -94,12 +112,16 @@ def _strip_webp(data):
 
 
 def strip(data):
-    if data[:2] == b"\xff\xd8":
-        return _strip_jpeg(data)
-    if data[:8] == b"\x89PNG\r\n\x1a\n":
-        return _strip_png(data)
-    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
-        return _strip_webp(data)
+    """The same picture without metadata. Raises ValueError if the file is damaged."""
+    try:
+        if data[:2] == b"\xff\xd8":
+            return _strip_jpeg(data)
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            return _strip_png(data)
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            return _strip_webp(data)
+    except (IndexError, struct.error):
+        raise ValueError("the file is damaged or cut short") from None
     return data
 
 
@@ -110,15 +132,20 @@ def _tracked(suffixes):
 
 def main(args):
     if args == ["--strip"]:
-        changed = 0
+        changed = failed = 0
         for path in _tracked(IMAGES):
             data = path.read_bytes()
-            clean = strip(data)
+            try:
+                clean = strip(data)
+            except ValueError as problem:
+                print(f"left alone: {path} - {problem}; export the photo again")
+                failed += 1
+                continue
             if clean != data:
                 path.write_bytes(clean)
                 changed += 1
         print("metadata removed from", changed, "images")
-        return 0
+        return 1 if failed else 0
     if args == ["--check"]:
         found = [p for p in _tracked(IMAGES + VIDEOS) if has_gps(p.read_bytes())]
         for path in found:

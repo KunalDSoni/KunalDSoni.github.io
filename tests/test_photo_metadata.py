@@ -1,7 +1,9 @@
 """Photos are built byte by byte here, so no image library is needed."""
 import pathlib
 import struct
+import subprocess
 import sys
+import tempfile
 import unittest
 import zlib
 
@@ -89,6 +91,26 @@ class Jpeg(unittest.TestCase):
         self.assertEqual(strip(jpeg(comment, iptc, mpf)), jpeg())
 
 
+    def test_second_embedded_image_goes(self):
+        """Phones append a preview or HDR image, with its own location data, after the main one."""
+        src = jpeg() + jpeg(app1(tiff()))
+        self.assertTrue(has_gps(src))
+        self.assertEqual(strip(src), jpeg())
+
+    def test_every_scan_of_a_progressive_jpeg_is_kept(self):
+        table = b"\xff\xc4\x00\x06\xff\xd9ab"  # its contents look like an end marker
+        scans = b"\xff\xda\x00\x04\x01\x02one\xff\x00\xff\xd0two" + table + SCAN
+        self.assertEqual(strip(b"\xff\xd8" + app1(tiff()) + scans), b"\xff\xd8" + scans)
+
+    def test_fill_bytes_are_accepted(self):
+        self.assertEqual(strip(b"\xff\xd8\xff\xff" + app1(tiff()) + ICC + SCAN), jpeg(ICC))
+
+    def test_damaged_file_is_a_clear_error(self):
+        for src in (jpeg(app1(tiff()))[:40], b"\xff\xd8\xff\xe1\x00", b"\xff\xd8junk junk", png() + b"\0\0", webp((b"VP8 ", b"pix")) + b"xx"):
+            with self.subTest(src=src[:12]), self.assertRaises(ValueError):
+                strip(src)
+
+
 class OtherFormats(unittest.TestCase):
     def test_png(self):
         src = png((b"eXIf", tiff()), (b"tEXt", b"a\0b"), (b"iTXt", b"c"), (b"zTXt", b"d"), (b"iCCP", b"colour"))
@@ -109,6 +131,22 @@ class OtherFormats(unittest.TestCase):
     def test_strip_is_idempotent(self):
         for src in (jpeg(app1(tiff(orientation=6)), ICC), png((b"eXIf", tiff())), webp((b"VP8 ", b"pix"), (b"EXIF", tiff()))):
             self.assertEqual(strip(strip(src)), strip(src))
+
+
+class CommandLine(unittest.TestCase):
+    def test_one_damaged_photo_does_not_stop_the_rest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = pathlib.Path(folder)
+            (repo / "a-damaged.jpg").write_bytes(b"\xff\xd8junk")
+            (repo / "b-good.jpg").write_bytes(jpeg(app1(tiff())))
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(["git", "add", "."], cwd=repo, check=True)
+            script = pathlib.Path(__file__).resolve().parent.parent / "scripts" / "photo_metadata.py"
+            run = subprocess.run([sys.executable, str(script), "--strip"], cwd=repo, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 1)
+            self.assertIn("a-damaged.jpg", run.stdout)
+            self.assertEqual((repo / "b-good.jpg").read_bytes(), jpeg())
+            self.assertEqual((repo / "a-damaged.jpg").read_bytes(), b"\xff\xd8junk")
 
 
 if __name__ == "__main__":
