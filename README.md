@@ -34,6 +34,12 @@ After editing `styles.css`, `script.js` or an inline `<script>`, run `python3 sc
 (`styles.css?v=<hash>`) and visitors don't get a cached copy. It also refreshes each page's
 Content-Security-Policy, which lists the inline scripts allowed to run: skip it and an edited one won't run. CI fails if you forget.
 
+## Adding a photo
+
+1. Make web copies with `scripts/photo-sizes.cjs` (setup is in the file's header): full size, a middle size, and a phone copy of 320-400px.
+2. List them in `srcset`, smallest first, with each file's real width; the full-screen viewer opens the last one.
+3. Run `python3 scripts/photo_metadata.py --strip` to remove camera and location data. CI fails if a photo still says where it was taken.
+
 ## Checks
 
 `.github/workflows/site-checks.yml` runs on every push: HTML validation (`html-validate`),
