@@ -51,4 +51,6 @@ jobs:
           test -f sitemap.xml && test -f 404.html && test -f Kunal-D-Soni-CV.pdf
           python3 scripts/version-assets.py
           git diff --exit-code -- '*.html' || { echo "::error::CSS/JS version tags are stale - run: python3 scripts/version-assets.py"; exit 1; }
+          python3 -m unittest discover -s tests
+          python3 scripts/photo_metadata.py --check
           if grep -nE 'href="#"' *.html; then echo "::error::Placeholder href=\"#\" links found"; exit 1; fi
