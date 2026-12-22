@@ -59,6 +59,22 @@ A tiny script in each page's `<head>` sets `<html data-time="...">`: the visitor
 
 GitHub Pages publishes `main` from the `KunalDSoni.github.io` repo, and the `CNAME` file serves it at
 https://kunaldsoni.com/ (DNS on Cloudflare: four A records to GitHub Pages' 185.199.108-111.153 and
-`www` as a CNAME to `kunaldsoni.github.io`, all DNS only). Every push to `main` goes live.
+`www` as a CNAME to `kunaldsoni.github.io`, all proxied; mail records stay DNS only). Every push to
+`main` goes live.
 All canonical / Open Graph / sitemap URLs use https://kunaldsoni.com/; to move domains, replace it
 everywhere and update `CNAME`.
+
+Cloudflare sits in front of GitHub Pages and adds what Pages can't:
+
+- **HTTPS:** Always Use HTTPS on, TLS 1.2 or newer, encryption mode Full. Not Full (strict): GitHub can
+  fail to renew its certificate behind the proxy, and strict would then take the site down.
+- **Headers** (Transform Rule "Security headers"): HSTS, `nosniff`, no framing, referrer and permissions
+  policies. The rest of the content policy is the meta tag stamped by `scripts/version-assets.py`.
+- **Browser caching** (Cache Rules): one year for fonts and for the CSS, JS and CV links with `?v=`; one
+  week for everything else in `assets/`; GitHub's 10 minutes for the rest. If you replace a photo, give
+  it a new file name, or returning visitors may see the old one for up to a week.
+- **No analytics script** (Configuration Rule): Cloudflare adds one by default, and the content policy
+  would block it.
+
+To take Cloudflare out of the path, set the four A records and `www` back to "DNS only". Visitors'
+browsers will still insist on HTTPS for as long as the HSTS `max-age` says.
