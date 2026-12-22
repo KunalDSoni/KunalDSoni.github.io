@@ -30,8 +30,9 @@ Then visit http://localhost:8000.
 
 ## Updating CSS or JS
 
-After editing `styles.css` or `script.js`, run `python3 scripts/version-assets.py` so every page links the new version
-(`styles.css?v=<hash>`) and visitors don't get a cached copy. CI fails if you forget.
+After editing `styles.css`, `script.js` or an inline `<script>`, run `python3 scripts/version-assets.py` so every page links the new version
+(`styles.css?v=<hash>`) and visitors don't get a cached copy. It also refreshes each page's
+Content-Security-Policy, which lists the inline scripts allowed to run: skip it and an edited one won't run. CI fails if you forget.
 
 ## Checks
 
