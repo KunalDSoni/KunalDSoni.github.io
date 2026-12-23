@@ -1,0 +1,62 @@
+name: Clear Cloudflare copy
+
+# Cloudflare stores the site's pages and files. After each publish this clears its copies,
+# then checks that visitors get the new version. If a clear is ever missed, pages correct themselves within a day.
+# The key can only clear stored copies. It lives in the "cloudflare" environment, which only main can use.
+# (GitHub does not start workflow_run jobs after its own Pages publish, hence page_build.)
+on:
+  page_build:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer publish takes over from an older one still being checked
+concurrency:
+  group: clear-cache
+  cancel-in-progress: true
+
+jobs:
+  clear:
+    if: github.ref == 'refs/heads/main' && github.event.build.status != 'errored'
+    runs-on: ubuntu-latest
+    environment: cloudflare
+    timeout-minutes: 5
+    steps:
+      - name: Clear, then check the live site
+        env:
+          PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.event.build.commit || github.sha }}
+        run: |
+          files="index.html about.html recommendations.html styles.css script.js"
+          work=$(mktemp -d)
+          for file in $files; do
+            curl -fsS --max-time 20 --retry 3 "https://raw.githubusercontent.com/$REPO/$COMMIT/$file" > "$work/$file"
+          done
+          problem=""
+          for try in 1 2 3 4 5 6 7 8; do
+            [ "$try" = 1 ] || sleep 10
+            # The key goes in through stdin, so it never appears in a command line
+            if ! printf 'Authorization: Bearer %s' "$PURGE_TOKEN" | curl -fsS --max-time 20 -o /dev/null -X POST -H @- -H 'Content-Type: application/json' --data '{"purge_everything":true}' "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache"; then
+              problem="Cloudflare refused the clear: check the key and the zone"
+              echo "Try $try: $problem"
+              continue
+            fi
+            sleep 5
+            old=""
+            for file in $files; do
+              address="https://kunaldsoni.com/$file"
+              [ "$file" = index.html ] && address="https://kunaldsoni.com/"
+              curl -fsS --max-time 20 -A kunaldsoni-publish-check "$address" | cmp -s - "$work/$file" || old="$old $file"
+            done
+            if [ -z "$old" ]; then
+              echo "Live site matches $COMMIT"
+              exit 0
+            fi
+            problem="Not up to date yet:$old"
+            echo "Try $try: $problem"
+          done
+          echo "::error::$problem"
+          exit 1
