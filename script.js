@@ -942,7 +942,7 @@ function onThemeChange(cb) {
   const swaps = names.map(el => {
     const box = span('city-swap', '');
     box.append(span('city-swap__from', el.textContent), span('city-swap__to', el.dataset.orig, el.dataset.lang, el.dataset.dir));
-    el.textContent = ''; el.append(box);
+    el.textContent = ''; el.append(box); el.classList.add('is-live');
     return box;
   });
   const fit = (box, which) => { box.style.width = Math.ceil(box.querySelector('.city-swap__' + which).scrollWidth) + 'px'; };

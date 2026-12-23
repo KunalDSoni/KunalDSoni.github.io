@@ -2339,6 +2339,9 @@ main:has(> .closing:last-child){padding-bottom:0}
 }
 
 /* Hero cities: each English name turns directly into its own script, in place (see script.js) */
+/* Until the script takes over, a hidden copy of the coming word (::after) keeps the space for the wider of the two, so lines never re-wrap */
+.city__name[data-orig]:not(.is-live){display:inline-grid;justify-items:center;vertical-align:bottom}
+.city__name[data-orig]:not(.is-live)::after{content:attr(data-orig);height:0;overflow:hidden;visibility:hidden;white-space:nowrap}
 .city-swap{display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:unsafe center;vertical-align:bottom;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
 .city-swap>span{grid-area:1/1;white-space:nowrap;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
 .city-swap__to{opacity:0;transform:translateY(.35em);filter:blur(3px)}

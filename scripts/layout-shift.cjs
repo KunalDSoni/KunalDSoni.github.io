@@ -2,6 +2,7 @@
 /* How much a page jumps while it loads: node scripts/layout-shift.cjs <url>
    Opens it at four screen sizes at once, waits for the opening animations, and prints the total shift
    with its three largest causes. Exits 1 if any size reaches 0.02.
+   script.js is held back a little, as on a slow connection, so the page always paints before it runs.
    Needs Google Chrome, and puppeteer-core installed outside this repo:
      npm install --prefix ~/.photo-tools puppeteer-core
      NODE_PATH=~/.photo-tools/node_modules node scripts/layout-shift.cjs http://localhost:8124/ */
@@ -9,6 +10,7 @@ const puppeteer = require('puppeteer-core');
 
 const LIMIT = 0.02;
 const WAIT = 11000;
+const SCRIPT_DELAY = 700;
 const SIZES = [[390, 844, 3], [768, 1024, 2], [1280, 800, 1], [1440, 900, 2]];
 
 // Runs in the page before anything else
@@ -30,6 +32,11 @@ async function measure(browser, url, [width, height, deviceScaleFactor]) {
   const phone = width < 700;
   await page.setViewport({ width, height, deviceScaleFactor, isMobile: phone, hasTouch: phone });
   await page.evaluateOnNewDocument(record);
+  await page.setRequestInterception(true);
+  page.on('request', request => {
+    const late = new URL(request.url()).pathname.endsWith('/script.js');
+    setTimeout(() => request.continue().catch(() => {}), late ? SCRIPT_DELAY : 0);
+  });
   const answer = await page.goto(url, { waitUntil: 'load' });
   if (!answer.ok()) throw new Error(`${url} answered ${answer.status()}`);
   await new Promise(done => setTimeout(done, WAIT));
