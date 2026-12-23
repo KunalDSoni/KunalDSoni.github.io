@@ -1,6 +1,12 @@
 # Kunal D Soni
 
-> Software engineer with 12 years building fintech and edtech products - payments, banking and the quality behind them - in the UAE, US and India. Four fintechs and one edtech, built from scratch with teams across four continents.
+> Product manager and QA lead in fintech payments, based in Abu Dhabi, UAE. 12 years building payments, remittance, payroll and banking products in the UAE, US and India. Open to product manager and QA roles.
+
+## Roles
+
+- Product manager: BOTIM at Astratech (Product Manager, Digital Payments & Remittance, from 2025) and Dopay (Product Manager, from 2022). At BOTIM, onboarding conversion rose from 9.7% to 18.8% and retention from 51% to 63%.
+- QA lead: Mintoak (Lead Product Quality, from 2021), Novo (Product Automation & Payments Specialist, from 2019) and Pedagogy (QA & Release Engineering, from 2017). 250+ production releases; UPI, card, POS and ACH payments; Selenium, Appium, Playwright, Cypress, Postman, JMeter and k6.
+- Contact: kunal@kunaldsoni.com
 
 ## Pages
 
