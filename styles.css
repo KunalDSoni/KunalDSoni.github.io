@@ -2441,12 +2441,3 @@ html[data-time="night"] .travel-videos--four .life-photo--path figcaption{color:
 .life-photo figcaption.menu-cap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0 6px}
 .menu-cap__name{font-family:'Switzer',sans-serif;font-weight:700;font-size:19px;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
 @media (max-width:560px){.life-photo figcaption.menu-cap{padding:0 2px}.menu-cap__name{font-size:min(19px,3.7vw)}}
-
-/* Hero: CV, Email and LinkedIn right under the headline, in the closing links' style ("More about me ↗", "CV ↓").
-   Tall enough to tap comfortably on phones. */
-.hero-links{display:flex;flex-wrap:wrap;gap:0 28px;margin:-6px 0 14px}
-.hero-links__link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:700 14px/1 var(--mono);text-decoration:none;text-underline-offset:5px;transition:color .2s}
-.hero-links__arrow{margin-left:.35em;color:var(--accent);font-weight:400;transition:transform .2s ease}
-.hero-links__link:hover,.hero-links__link:focus-visible{color:var(--accent);text-decoration:underline}
-.hero-links__link:hover .hero-links__arrow,.hero-links__link:focus-visible .hero-links__arrow{transform:translate(2px,-2px)}
-@media (prefers-reduced-motion:reduce){.hero-links__arrow{transition:none}.hero-links__link:is(:hover,:focus-visible) .hero-links__arrow{transform:none}}
