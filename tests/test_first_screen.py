@@ -6,14 +6,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 class HomeFirstScreen(unittest.TestCase):
-    def test_cv_and_contact_links_sit_below_the_hero(self):
+    @classmethod
+    def setUpClass(cls):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         start, end = page.index('id="swim-title"'), page.index('id="work-head"')
-        hero, rest = page[start:end], page[end:]
-        for target in ("Kunal-D-Soni-CV.pdf?v=", "mailto:kunal@kunaldsoni.com", "linkedin.com/in/kunaldsoni"):
+        cls.hero, cls.rest = page[start:end], page[end:]
+
+    def test_email_and_linkedin_icons_close_the_hero(self):
+        self.assertLess(self.hero.rindex('<p class="swim__intro'), self.hero.index('<p class="reach">'))
+        reach = self.hero[self.hero.index('<p class="reach">'):]
+        for target in ("mailto:kunal@kunaldsoni.com", "linkedin.com/in/kunaldsoni"):
             with self.subTest(link=target):
-                self.assertNotIn(target, hero)
-                self.assertIn(target, rest)
+                self.assertRegex(reach, rf'href="[^"]*{re.escape(target)}[^"]*"[^>]* aria-label="')
+
+    def test_cv_sits_below_the_hero(self):
+        self.assertNotIn("Kunal-D-Soni-CV.pdf", self.hero)
+        self.assertIn("Kunal-D-Soni-CV.pdf?v=", self.rest)
 
 
 class AboutFirstPhoto(unittest.TestCase):

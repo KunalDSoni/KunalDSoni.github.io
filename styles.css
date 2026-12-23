@@ -2444,3 +2444,39 @@ html[data-time="night"] .travel-videos--four .life-photo--path figcaption{color:
 .life-photo figcaption.menu-cap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0 6px}
 .menu-cap__name{font-family:'Switzer',sans-serif;font-weight:700;font-size:19px;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
 @media (max-width:560px){.life-photo figcaption.menu-cap{padding:0 2px}.menu-cap__name{font-size:min(19px,3.7vw)}}
+
+/* Hero, after the last line: Email and LinkedIn as thin-line icons, drawn like the fish swimming around them.
+   Hover or focus: the envelope opens and a blue fish leaps out, the "in" draws itself again, and the arrow
+   flies off and comes back round. The address shows underneath. */
+.reach{display:flex;gap:28px;margin:22px 0 0 -4px}
+.reach__link{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);text-decoration:none;border-radius:4px;outline-offset:4px;transition:color .2s}
+.reach__link:hover,.reach__link:focus-visible{color:var(--accent)}
+.reach svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.reach__icon{width:34px;height:34px;overflow:visible}
+.reach__body{fill:var(--paper)}
+.reach__flap{transform-origin:16px 8px;transition:transform .35s var(--ease)}
+.reach__fish{stroke:var(--accent);stroke-width:1.2;opacity:0;transform:translate(16px,17px) rotate(-90deg)}
+.reach__dot{fill:var(--accent);stroke:none}
+.reach__n{stroke-dasharray:1}
+.reach__arrow{width:15px;height:15px;overflow:hidden;color:var(--accent)}
+.reach__label{position:absolute;left:4px;top:100%;margin-top:9px;white-space:nowrap;pointer-events:none;font:600 11px/1 var(--mono);color:var(--accent);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .3s var(--ease)}
+.reach__link:hover .reach__label,.reach__link:focus-visible .reach__label{opacity:1;transform:none}
+.reach__link:hover .reach__flap,.reach__link:focus-visible .reach__flap{transform:scaleY(-1)}
+/* one address at a time when one link is focused and the other hovered */
+.reach:hover .reach__link:not(:hover) .reach__label{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .reach__link:is(:hover,:focus-visible) .reach__fish{animation:reach-leap .9s .12s var(--ease) both}
+  .reach__link:is(:hover,:focus-visible) .reach__dot{animation:reach-hop .45s var(--ease)}
+  .reach__link:is(:hover,:focus-visible) .reach__n{animation:reach-draw .6s var(--ease)}
+  .reach__link:is(:hover,:focus-visible) .reach__arrow svg{animation:reach-fly .5s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){.reach__flap,.reach__label{transition:none}}
+@keyframes reach-leap{
+  0%{opacity:0;transform:translate(16px,17px) rotate(-90deg)}
+  15%{opacity:1}
+  55%{opacity:1;transform:translate(21px,-9px) rotate(-40deg)}
+  100%{opacity:1;transform:translate(30px,-3px) rotate(14deg)}
+}
+@keyframes reach-hop{40%{transform:translateY(-3px)}}
+@keyframes reach-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes reach-fly{49%{transform:translate(110%,-110%)}50%{transform:translate(-110%,110%)}}
