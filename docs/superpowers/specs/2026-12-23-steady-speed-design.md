@@ -48,9 +48,9 @@ Create the Cloudflare key and paste it into GitHub (Claude must not handle it); 
 - The whole store is cleared on each publish: simpler and safer than working out what changed.
 
 ## To confirm while building
-- GitHub's documentation does not say a job can follow its automatic "pages build and deployment" run. If it cannot, run on push to `main` and wait until the new version is live.
+- The job starts on GitHub's `page_build` event, which other public sites use for this. If it does not start here, run on push to `main` and wait until the new version is live.
 - How Cloudflare combines overlapping cache rules, so the existing browser times survive.
-- GitHub Pages serves the `.well-known` folder.
+- GitHub Pages serves the `.well-known` folder once `_config.yml` includes it (it is left out by default).
 
 ## Checking it worked
 - Pages and files report a stored copy on the second visit, and again after 30 quiet minutes.

@@ -88,13 +88,15 @@ Shown at about 140px wide. High-density screens need the existing 300px copy, so
 - Consumes: GitHub environment `cloudflare`, limited to `main`, holding secret `CLOUDFLARE_PURGE_TOKEN` and variable `CLOUDFLARE_ZONE_ID`.
 
 The job:
-- Triggers: `workflow_run` on `pages build and deployment`, `completed`; and `workflow_dispatch`. Runs only for `main`, and only if the publish succeeded.
+- Triggers: `page_build` and `workflow_dispatch`. Not `workflow_run`: public run histories show it never fires for GitHub's own Pages publish. Runs only on `main`; skipped when `github.event.build.status` is `errored`. The published commit is `github.event.build.commit`, or `github.sha` when run by hand.
+- `page_build` can fire slightly before the new version is live, so the retries below matter.
 - `permissions: contents: read`; no `uses:` lines; `concurrency` group `clear-cache` with `cancel-in-progress: true`; `timeout-minutes: 5`.
 - One shell step. Up to 8 tries, 15 seconds apart: POST `{"purge_everything":true}` to `/client/v4/zones/$ZONE_ID/purge_cache`, wait 5 seconds, then compare `index.html`, `about.html`, `recommendations.html`, `styles.css` and `script.js` on the live site with the same files at the published commit on `raw.githubusercontent.com`. All equal: succeed. Out of tries: fail, naming the files that differ.
 - Commit, token and zone reach the shell through `env:` only, and the token is never printed. The live requests use the user agent `kunaldsoni-publish-check`, which names itself and is not on the human-check list.
 
 - [ ] **Step 1: Write failing tests** that read the workflow text, and run its shell step with fake `curl` and `sleep` commands placed first on `PATH`:
   - `test_no_outside_code`: no `uses:`; permissions are exactly `contents: read`
+  - `test_trigger`: `page_build` and `workflow_dispatch` are present, `workflow_run` is not
   - `test_no_expressions_in_shell`: the shell step contains no `${{`
   - `test_succeeds_when_live_matches`: exit 0 after one clear
   - `test_retries_until_live_matches`: old content twice, then new: exit 0 after three clears
@@ -103,7 +105,7 @@ The job:
 - [ ] **Step 2:** Run them (FAIL), write the workflow, run them again (PASS). Commit.
 - [ ] **Step 3: Publish Tasks 1 to 4.** Run all tests, `npx --yes html-validate@9.7.2 "*.html"` and `scripts/photo_metadata.py --check` side by side. Rebase on `origin/main`. Show Kunal before and after, ask to publish, then push to `main`.
 - [ ] **Step 4: Key.** With Kunal's yes, create the environment and the zone variable. Kunal creates a Cloudflare token (Zone, Cache Purge, Purge; `kunaldsoni.com` only) and saves it as the secret.
-- [ ] **Step 5: See it work.** Run the job by hand. Expected: success, and a photo that reported `HIT` reports `MISS` next. Confirm at the next publish that it starts by itself. If it does not, replace `workflow_run` with `push` on `main` and raise the tries to 16 and the timeout to 8 minutes, then test again.
+- [ ] **Step 5: See it work.** Run the job by hand. Expected: success, and a photo that reported `HIT` reports `MISS` next. Confirm at the next publish that it starts by itself. If it does not, replace `page_build` with `push` on `main` and raise the tries to 16 and the timeout to 8 minutes, then test again.
 
 ### Task 5: Turn on storage at Cloudflare
 
