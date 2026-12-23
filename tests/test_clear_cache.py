@@ -17,10 +17,12 @@ url="${@: -1}"
 echo "$*" >> "$FAKE_DIR/calls"
 case "$url" in
   https://api.cloudflare.com/*)
-    [ "$CLEAR_REFUSED" = 1 ] && exit 22
+    [ "$(cat "$count" 2>/dev/null || echo 0)" -ge "$REFUSE_AFTER" ] && exit 22
     echo $(( $(cat "$count" 2>/dev/null || echo 0) + 1 )) > "$count"
     echo '{"success":true}' ;;
-  https://raw.githubusercontent.com/*) echo "new ${url##*/}" ;;
+  https://raw.githubusercontent.com/*)
+    [ "$RAW_DOWN" = 1 ] && exit 22
+    echo "new ${url##*/}" ;;
   https://kunaldsoni.com/*)
     file="${url##*/}"
     if [ "$(cat "$count" 2>/dev/null || echo 0)" -ge "$LIVE_AFTER" ] || [ "$file" != about.html ]; then
@@ -39,14 +41,14 @@ class ClearCache(unittest.TestCase):
         cls.text = WORKFLOW.read_text(encoding="utf-8")
         cls.shell = textwrap.dedent(cls.text.split("run: |\n", 1)[1])
 
-    def run_job(self, live_after=1, refused=False):
+    def run_job(self, live_after=1, refuse_after=99, raw_down=False):
         with tempfile.TemporaryDirectory() as folder:
             for name, code in (("curl", FAKE_CURL), ("sleep", "#!/bin/bash\n")):
                 path = pathlib.Path(folder, name)
                 path.write_text(code)
                 path.chmod(path.stat().st_mode | stat.S_IXUSR)
             env = {"PATH": f"{folder}:{os.environ['PATH']}", "FAKE_DIR": folder, "LIVE_AFTER": str(live_after),
-                   "CLEAR_REFUSED": "1" if refused else "0", "PURGE_TOKEN": "test-purge-value", "ZONE_ID": "zone",
+                   "REFUSE_AFTER": str(refuse_after), "RAW_DOWN": "1" if raw_down else "0", "PURGE_TOKEN": "test-purge-value", "ZONE_ID": "zone",
                    "REPO": "owner/site", "COMMIT": "abc123"}
             done = subprocess.run(["bash", "-e", "-c", self.shell], env=env, capture_output=True, text=True, timeout=60)
             clears = pathlib.Path(folder, "clears")
@@ -71,14 +73,21 @@ class ClearCache(unittest.TestCase):
     def test_no_expressions_in_shell(self):
         self.assertNotIn("${{", self.shell)
 
+    def test_skipped_runs_do_not_stop_a_running_one(self):
+        """Set for the whole workflow, a failed publish would cancel the previous good publish's check."""
+        before_jobs, jobs = self.text.split("\njobs:\n")
+        self.assertNotIn("concurrency:", before_jobs)
+        self.assertIn("    concurrency:\n      group: clear-cache\n      cancel-in-progress: true\n", jobs)
+
     def test_succeeds_when_live_matches(self):
+        """The second clear drops anything stored just before the new version went live."""
         code, output, clears, calls = self.run_job(live_after=1)
-        self.assertEqual((code, clears), (0, 1), output)
+        self.assertEqual((code, clears), (0, 2), output)
         self.assertIn("https://raw.githubusercontent.com/owner/site/abc123/index.html", calls)
 
     def test_retries_until_live_matches(self):
         code, output, clears, _ = self.run_job(live_after=3)
-        self.assertEqual((code, clears), (0, 3), output)
+        self.assertEqual((code, clears), (0, 4), output)
 
     def test_fails_when_never_updated(self):
         code, output, clears, _ = self.run_job(live_after=99)
@@ -86,9 +95,21 @@ class ClearCache(unittest.TestCase):
         self.assertIn("about.html", output)
 
     def test_fails_when_clear_refused(self):
-        code, output, clears, _ = self.run_job(refused=True)
+        code, output, clears, _ = self.run_job(refuse_after=0)
         self.assertEqual((code, clears), (1, 0), output)
         self.assertNotIn("test-purge-value", output)
+
+    def test_fails_when_last_clear_refused(self):
+        code, output, clears, _ = self.run_job(refuse_after=1)
+        self.assertEqual((code, clears), (1, 1), output)
+
+    def test_clears_even_when_it_cannot_check(self):
+        code, output, clears, _ = self.run_job(raw_down=True)
+        self.assertEqual((code, clears), (1, 8), output)
+        self.assertIn("could not download", output)
+
+    def test_key_never_in_a_command_line(self):
+        self.assertNotIn("test-purge-value", self.run_job()[3])
 
     def test_live_checks_say_who_they_are(self):
         _, _, _, calls = self.run_job()

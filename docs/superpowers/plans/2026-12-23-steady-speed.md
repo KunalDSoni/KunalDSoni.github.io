@@ -103,8 +103,8 @@ The job:
   - `test_fails_when_never_updated`: exit 1 after 8 clears, output names the file
   - `test_fails_when_clear_refused`: Cloudflare answers 403: exit 1, and the token is not in the output
 - [ ] **Step 2:** Run them (FAIL), write the workflow, run them again (PASS). Commit.
-- [ ] **Step 3: Publish Tasks 1 to 4.** Run all tests, `npx --yes html-validate@9.7.2 "*.html"` and `scripts/photo_metadata.py --check` side by side. Rebase on `origin/main`. Show Kunal before and after, ask to publish, then push to `main`.
-- [ ] **Step 4: Key.** With Kunal's yes, create the environment and the zone variable. Kunal creates a Cloudflare token (Zone, Cache Purge, Purge; `kunaldsoni.com` only) and saves it as the secret.
+- [ ] **Step 3: Publish Tasks 1 to 4.** First, with Kunal's yes, create the GitHub environment `cloudflare` limited to `main`: otherwise the first run creates it without that limit. Run all tests, `npx --yes html-validate@9.7.2 "*.html"` and `scripts/photo_metadata.py --check` side by side. Rebase on `origin/main`. Show Kunal before and after, ask to publish, then push to `main`.
+- [ ] **Step 4: Key.** Check the environment is still limited to `main`, then add the zone variable. Kunal creates a Cloudflare token (Zone, Cache Purge, Purge; `kunaldsoni.com` only) and saves it as the secret.
 - [ ] **Step 5: See it work.** Run the job by hand. Expected: success, and a photo that reported `HIT` reports `MISS` next. Confirm at the next publish that it starts by itself. If it does not, replace `page_build` with `push` on `main` and raise the tries to 16 and the timeout to 8 minutes, then test again.
 
 ### Task 5: Turn on storage at Cloudflare

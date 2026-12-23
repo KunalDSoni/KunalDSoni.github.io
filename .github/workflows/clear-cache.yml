@@ -11,16 +11,16 @@ on:
 permissions:
   contents: read
 
-# A newer publish takes over from an older one still being checked
-concurrency:
-  group: clear-cache
-  cancel-in-progress: true
-
 jobs:
   clear:
     if: github.ref == 'refs/heads/main' && github.event.build.status != 'errored'
     runs-on: ubuntu-latest
     environment: cloudflare
+    # A newer publish takes over from an older one still being checked. Set here, not for the whole file,
+    # so a run that is skipped (a failed publish) stops nothing
+    concurrency:
+      group: clear-cache
+      cancel-in-progress: true
     timeout-minutes: 5
     steps:
       - name: Clear, then check the live site
@@ -32,18 +32,22 @@ jobs:
         run: |
           files="index.html about.html recommendations.html styles.css script.js"
           work=$(mktemp -d)
-          for file in $files; do
-            curl -fsS --max-time 20 --retry 3 "https://raw.githubusercontent.com/$REPO/$COMMIT/$file" > "$work/$file"
-          done
+          # The key goes in through stdin, so it never appears in a command line
+          clear() {
+            printf 'Authorization: Bearer %s' "$PURGE_TOKEN" | curl -fsS --max-time 20 -o /dev/null -X POST -H @- -H 'Content-Type: application/json' --data '{"purge_everything":true}' "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache"
+          }
+          # The published files to compare with; kept once downloaded
+          download() {
+            for file in $files; do
+              [ -s "$work/$file" ] || curl -fsS --max-time 20 "https://raw.githubusercontent.com/$REPO/$COMMIT/$file" > "$work/$file" || { rm -f "$work/$file"; return 1; }
+            done
+          }
+          refused="Cloudflare refused the clear: check the key and the zone"
           problem=""
           for try in 1 2 3 4 5 6 7 8; do
-            [ "$try" = 1 ] || sleep 10
-            # The key goes in through stdin, so it never appears in a command line
-            if ! printf 'Authorization: Bearer %s' "$PURGE_TOKEN" | curl -fsS --max-time 20 -o /dev/null -X POST -H @- -H 'Content-Type: application/json' --data '{"purge_everything":true}' "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache"; then
-              problem="Cloudflare refused the clear: check the key and the zone"
-              echo "Try $try: $problem"
-              continue
-            fi
+            [ -z "$problem" ] || { echo "Try $((try - 1)): $problem"; sleep 10; }
+            if ! clear; then problem="$refused"; continue; fi
+            if ! download; then problem="Cleared, but could not download the published files to check against"; continue; fi
             sleep 5
             old=""
             for file in $files; do
@@ -51,12 +55,11 @@ jobs:
               [ "$file" = index.html ] && address="https://kunaldsoni.com/"
               curl -fsS --max-time 20 -A kunaldsoni-publish-check "$address" | cmp -s - "$work/$file" || old="$old $file"
             done
-            if [ -z "$old" ]; then
-              echo "Live site matches $COMMIT"
-              exit 0
-            fi
-            problem="Not up to date yet:$old"
-            echo "Try $try: $problem"
+            if [ -n "$old" ]; then problem="Not up to date, or not reachable:$old"; continue; fi
+            # Clear once more: a visitor may have had an old page stored just before the new version went live
+            if ! clear; then problem="$refused"; break; fi
+            echo "Live site matches $COMMIT"
+            exit 0
           done
           echo "::error::$problem"
           exit 1
