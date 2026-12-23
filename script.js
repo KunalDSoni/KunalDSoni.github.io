@@ -925,7 +925,7 @@ function onThemeChange(cb) {
 // ---------------------------------------------------------------------------
 // Hero intro: places open in English, then one by one each word turns directly into its own script
 // (Ahmedabad → અમદાવાદ, Mumbai → मुंबई, India → भारत, Spain → España…): the English fades up and out while the original
-// fades in, and the word's width glides between the two so the sentence never jumps.
+// fades in, and the word's width glides between the two. Every word keeps its line from the start, so nothing jumps.
 // After that, hovering or focusing a place shows its English name in a small label under it (the wiki label sits above).
 // Reduced motion: the swap happens after the same pause, without the fades.
 (function(){
@@ -956,8 +956,42 @@ function onThemeChange(cb) {
     label.setAttribute('aria-hidden', 'true');
     el.closest('.city')?.appendChild(label);
   };
+  const now = box => fit(box, box.classList.contains('is-swapped') ? 'to' : 'from');
+  // Lay the text out with every word at its wider size, then hold those line breaks: no word can change line later
+  const holdLines = () => {
+    const text = swaps[0].closest('p');
+    if (!text) return;
+    const widths = swaps.map(b => Math.max(...[...b.children].map(w => Math.ceil(w.scrollWidth))));
+    swaps.forEach((b, i) => { b.style.transition = 'none'; b.style.width = widths[i] + 'px'; });
+    const breaks = [];
+    let last = -Infinity;
+    const place = (left, node, offset) => { if (left < last) breaks.push([node, offset]); last = left; };
+    text.childNodes.forEach(node => {
+      if (node.nodeName === 'BR') { last = -Infinity; return; }
+      if (node.nodeType === Node.ELEMENT_NODE) { place(node.getBoundingClientRect().left, node); return; }
+      for (const word of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index); range.setEnd(node, word.index + word[0].length);
+        place(range.getBoundingClientRect().left, node, word.index);
+      }
+    });
+    breaks.reverse().forEach(([node, offset]) => {
+      const br = document.createElement('br'); br.className = 'city-break';
+      (offset ? node.splitText(offset) : node).before(br);
+    });
+    swaps.forEach(now);
+    text.getBoundingClientRect(); // apply the widths before the glide comes back
+    swaps.forEach(b => { b.style.transition = ''; });
+    const width = window.innerWidth;
+    const release = () => {
+      if (window.innerWidth === width) return; // phones: the address bar only changes the height
+      text.querySelectorAll('.city-break').forEach(br => br.remove());
+      window.removeEventListener('resize', release);
+    };
+    window.addEventListener('resize', release, { passive: true });
+  };
   const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-  ready.then(() => swaps.forEach(b => fit(b, 'from')));
+  ready.then(holdLines);
   setTimeout(() => {
     swaps.forEach((b, i) => setTimeout(() => { fit(b, 'to'); b.classList.add('is-swapped'); }, still ? 0 : i * 560));
     setTimeout(() => swaps.forEach(settle), still ? 0 : swaps.length * 560 + 1400);
