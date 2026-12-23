@@ -1,0 +1,4 @@
+Contact: mailto:kunal@kunaldsoni.com
+Expires: 2027-12-22T00:00:00Z
+Preferred-Languages: en
+Canonical: https://kunaldsoni.com/.well-known/security.txt

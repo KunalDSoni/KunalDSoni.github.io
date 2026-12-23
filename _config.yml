@@ -1,0 +1,2 @@
+# GitHub Pages leaves out folders that start with a dot; security.txt lives in one
+include: [".well-known"]
