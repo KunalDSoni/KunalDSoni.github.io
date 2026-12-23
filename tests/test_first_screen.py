@@ -6,11 +6,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 class HomeFirstScreen(unittest.TestCase):
-    def test_cv_and_contact_links_follow_the_headline(self):
+    def test_contact_links_follow_the_headline(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         intro = page[page.index('id="swim-title"'):page.index('id="work-head"')]
         self.assertLess(intro.index('class="hero-links"'), intro.index('<p class="swim__intro'))
-        for target in ("Kunal-D-Soni-CV.pdf?v=", "mailto:kunal@kunaldsoni.com", "linkedin.com/in/kunaldsoni"):
+        for target in ("mailto:kunal@kunaldsoni.com", "linkedin.com/in/kunaldsoni"):
             with self.subTest(link=target):
                 self.assertIn(target, intro)
 

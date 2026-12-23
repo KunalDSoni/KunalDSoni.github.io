@@ -2449,5 +2449,4 @@ html[data-time="night"] .travel-videos--four .life-photo--path figcaption{color:
 .hero-links__arrow{margin-left:.35em;color:var(--accent);font-weight:400;transition:transform .2s ease}
 .hero-links__link:hover,.hero-links__link:focus-visible{color:var(--accent);text-decoration:underline}
 .hero-links__link:hover .hero-links__arrow,.hero-links__link:focus-visible .hero-links__arrow{transform:translate(2px,-2px)}
-.hero-links__link:hover .hero-links__arrow--down,.hero-links__link:focus-visible .hero-links__arrow--down{transform:translateY(3px)}
 @media (prefers-reduced-motion:reduce){.hero-links__arrow{transition:none}.hero-links__link:is(:hover,:focus-visible) .hero-links__arrow{transform:none}}
