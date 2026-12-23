@@ -1061,6 +1061,9 @@ function onThemeChange(cb) {
     spy();
   }
 
+  // Links shared before the anchors were shortened (the CV PDF has one) still land, on the clean address
+  const renamed = { '#lab-head': '#lab', '#stack-head': '#stack' }[location.hash];
+  if (renamed) history.replaceState(history.state, '', renamed);
   const id = decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (target) {
