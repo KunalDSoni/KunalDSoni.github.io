@@ -1,2 +1,4 @@
 # GitHub Pages leaves out folders that start with a dot; security.txt lives in one
 include: [".well-known"]
+# Working notes are not part of the site, and {{ in one stops the build
+exclude: ["docs"]

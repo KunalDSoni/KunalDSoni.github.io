@@ -20,6 +20,12 @@ class SecurityContact(unittest.TestCase):
         self.assertIn('include: [".well-known"]', (ROOT / "_config.yml").read_text(encoding="utf-8"))
 
 
+class SiteBuild(unittest.TestCase):
+    def test_working_notes_are_left_out(self):
+        """GitHub's site builder reads {{ in a note as a template tag; one stopped a publish on 2026-12-23."""
+        self.assertIn('exclude: ["docs"]', (ROOT / "_config.yml").read_text(encoding="utf-8"))
+
+
 class LinkedPhotos(unittest.TestCase):
     def test_no_photo_hidden_from_screen_readers(self):
         page = (ROOT / "about.html").read_text(encoding="utf-8")
