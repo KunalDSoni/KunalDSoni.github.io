@@ -2425,6 +2425,12 @@ html[data-time="night"] .travel-videos--four .life-photo--path figcaption{color:
   .nav__menu:has(.nav__link:hover) .nav__link:not(:hover){opacity:.35}
   .nav__link:hover .nr__l{transform:translateY(-22px)}
 }
+/* ...and the same roll and fade when scrolling reaches a link's section (script.js marks it aria-current="location"), on touch screens too.
+   The letters keep the ink colour so the blue copy is seen rolling in */
+.nav__link{transition:color .2s,opacity .3s}
+.nav__link[aria-current="location"] .nr{color:var(--ink)}
+.nav__link[aria-current="location"] .nr__l{transform:translateY(-22px)}
+.nav__menu:has([aria-current="location"]) .nav__link:not([aria-current="location"]):not(:hover):not(:focus-visible){opacity:.35}
 @media (prefers-reduced-motion:reduce){.nr__l{transition:none}}
 
 /* Food: thali and poha side by side */
