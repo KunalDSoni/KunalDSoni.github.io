@@ -646,11 +646,28 @@ function fishColours(host) {
   const c = { ink: col('var(--muted)'), accent: col('var(--accent)'), paper: col('var(--paper)') };
   probe.remove(); return c;
 }
+// the fish swim in fixed steps, 60 a second, so they go at the same speed on every screen (60 Hz, 120 Hz, battery
+// saver). tick(now) runs the steps that are due and returns how far it is into the next one (0-1), so faster screens
+// can draw the fish in between. After a pause it carries on from where it was instead of catching up.
+function swimClock(step) {
+  const STEP = 1000 / 60, MOST = 100;
+  let last = 0, due = 0;
+  return {
+    reset() { last = 0; },
+    tick(now) {
+      if (last) due += Math.min(MOST, Math.max(0, now - last));
+      last = now;
+      while (due >= STEP) { step(); due -= STEP; }
+      return due / STEP;
+    }
+  };
+}
 // one tiny outlined fish, nose along its heading; the lead fish is drawn in the accent
-function drawFish(ctx, f, c) {
+// k: how far between its last two steps to draw it (1 = where it is now); floor: the lowest it may be drawn
+function drawFish(ctx, f, c, k = 1, floor = Infinity) {
   const ang = Math.atan2(f.vy, f.vx), s = 4.2 * f.size;
-  const flick = Math.sin(f.tail) * 0.35;
-  ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+  const flick = Math.sin(f.pt + (f.tail - f.pt) * k) * 0.35;
+  ctx.save(); ctx.translate(f.px + (f.x - f.px) * k, Math.min(floor, f.py + (f.y - f.py) * k)); ctx.rotate(ang);
   ctx.beginPath();
   ctx.moveTo(s * 1.6, 0);                                   // nose
   ctx.quadraticCurveTo(s * 0.6, -s * 0.9, -s * 0.9, 0);     // back
@@ -714,6 +731,7 @@ function onThemeChange(cb) {
     const cell = VIEW, cols = Math.ceil(w / cell) + 1, grid = new Map();
     for (const f of fish) { const k = ((f.y / cell) | 0) * cols + ((f.x / cell) | 0); (grid.get(k) || grid.set(k, []).get(k)).push(f); }
     for (const f of fish) {
+      f.px = f.x; f.py = f.y; f.pt = f.tail;
       let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
       const gx = (f.x / cell) | 0, gy = (f.y / cell) | 0;
       for (let y = gy - 1; y <= gy + 1; y++) for (let x = gx - 1; x <= gx + 1; x++) {
@@ -747,16 +765,19 @@ function onThemeChange(cb) {
       f.x += f.vx; f.y += f.vy;
       f.tail += 0.18 + sp * 0.08;
     }
-    ctx.clearRect(0, 0, w, h);
-    for (const f of fish) drawFish(ctx, f, c);
   }
-  function loop() { step(); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
-  function start() { if (!raf && !still) raf = requestAnimationFrame(loop); }
-  function settle() { for (let i = 0; i < 200; i++) step(); }
+  function draw(k) {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of fish) drawFish(ctx, f, c, k);
+  }
+  const clock = swimClock(step);
+  function loop(now) { draw(clock.tick(now)); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!raf && !still) { clock.reset(); raf = requestAnimationFrame(loop); } }
+  function settle() { for (let i = 0; i < 200; i++) step(); draw(1); }
 
   resize(); settle();
   if (!still) start();
-  onThemeChange(() => { c = fishColours(area); if (still) step(); });
+  onThemeChange(() => { c = fishColours(area); if (still) draw(1); });
   let rt; window.addEventListener('resize', () => { setNav(); clearTimeout(rt); rt = setTimeout(() => { resize(); settle(); }, 150); });
   area.addEventListener('pointermove', e => { const r = area.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   area.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
@@ -807,12 +828,17 @@ function onThemeChange(cb) {
       });
     });
   }
+  // the floor is the window bottom or the top of what follows the content (the About link, then the footer),
+  // whichever is higher: fish never swim over them
+  function floorNow() {
+    const foot = document.querySelector('.about-more') || document.querySelector('.foot');
+    return Math.min(h, foot ? foot.getBoundingClientRect().top - 12 : h);
+  }
   function step() {
     const y = window.scrollY, dy = Math.max(-40, Math.min(40, y - lastY)); lastY = y;
-    // the floor is the window bottom or the top of what follows the content (the About link, then the footer),
-    // whichever is higher: fish never swim over them
-    const foot = document.querySelector('.about-more') || document.querySelector('.foot'), floor = Math.min(h, foot ? foot.getBoundingClientRect().top - 12 : h);
+    const floor = floorNow();
     for (const f of fish) {
+      f.px = f.x; f.py = f.y; f.pt = f.tail;
       let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
       for (const o of fish) {
         if (o === f || o.lane !== f.lane) continue;
@@ -839,15 +865,19 @@ function onThemeChange(cb) {
       f.y = Math.max(top, Math.min(Math.max(top, floor), f.y + f.vy));
       f.tail += 0.18 + sp * 0.08;
     }
-    ctx.clearRect(0, 0, w, h);
-    for (const f of fish) drawFish(ctx, f, c);
   }
-  function loop() { step(); raf = on && !document.hidden ? requestAnimationFrame(loop) : 0; }
+  function draw(k) {
+    const floor = Math.max(top, floorNow());
+    ctx.clearRect(0, 0, w, h);
+    for (const f of fish) drawFish(ctx, f, c, k, floor);
+  }
+  const clock = swimClock(step);
+  function loop(now) { draw(clock.tick(now)); raf = on && !document.hidden ? requestAnimationFrame(loop) : 0; }
   function update() {
     on = lanes.length > 0 && intro.getBoundingClientRect().bottom < 0;
     canvas.classList.toggle('is-on', on);
     if (!on) { cancelAnimationFrame(raf); raf = 0; return; }
-    if (still) step(); else if (!raf) raf = requestAnimationFrame(loop);
+    if (still) { step(); draw(1); } else if (!raf) { clock.reset(); raf = requestAnimationFrame(loop); }
   }
   // re-seed only when the lanes really moved (a resize), not when the page just got taller (images loading)
   function refit() {
@@ -864,7 +894,7 @@ function onThemeChange(cb) {
   new ResizeObserver(later).observe(main);
   window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   document.addEventListener('visibilitychange', update);
-  onThemeChange(() => { c = fishColours(document.body); if (still && on) step(); });
+  onThemeChange(() => { c = fishColours(document.body); if (still && on) draw(1); });
 })();
 
 // KDS mark: the hover flip is pure CSS; this plays the same flip on every page load and reload

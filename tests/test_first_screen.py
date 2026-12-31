@@ -12,10 +12,10 @@ class HomeFirstScreen(unittest.TestCase):
         start, end = page.index('id="swim-title"'), page.index('id="work-head"')
         cls.hero, cls.rest = page[start:end], page[end:]
 
-    def test_email_and_linkedin_icons_close_the_hero(self):
+    def test_contact_icons_close_the_hero(self):
         self.assertLess(self.hero.rindex('<p class="swim__intro'), self.hero.index('<p class="reach">'))
         reach = self.hero[self.hero.index('<p class="reach">'):]
-        for target in ("mailto:kunal@kunaldsoni.com", "linkedin.com/in/kunaldsoni"):
+        for target in ("mailto:hello@kunaldsoni.com", "linkedin.com/in/kunaldsoni", "github.com/kunaldsoni", "wa.me/971529397033"):
             with self.subTest(link=target):
                 self.assertRegex(reach, rf'href="[^"]*{re.escape(target)}[^"]*"[^>]* aria-label="')
 

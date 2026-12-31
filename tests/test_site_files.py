@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 class SecurityContact(unittest.TestCase):
     def test_security_contact(self):
         text = (ROOT / ".well-known/security.txt").read_text(encoding="utf-8")
-        self.assertIn("Contact: mailto:kunal@kunaldsoni.com\n", text)
+        self.assertIn("Contact: mailto:hello@kunaldsoni.com\n", text)
         self.assertIn("Canonical: https://kunaldsoni.com/.well-known/security.txt\n", text)
         expires = datetime.datetime.fromisoformat(re.search(r"^Expires: (\S+)$", text, re.M).group(1).replace("Z", "+00:00"))
         left = expires - datetime.datetime.now(datetime.timezone.utc)
