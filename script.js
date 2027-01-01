@@ -1133,3 +1133,9 @@ function onThemeChange(cb) {
       [...text].map((ch, i) => '<span class="nr__l" style="--i:' + i + '">' + esc(ch) + '</span>').join('') + '</span>';
   });
 })();
+
+/* Footer: keep the copyright year current. Only moves forward, in case a visitor's clock is behind */
+document.querySelectorAll('[data-year]').forEach(el => {
+  const year = new Date().getFullYear();
+  if (year > Number(el.textContent)) el.textContent = year;
+});
